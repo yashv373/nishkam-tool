@@ -1,0 +1,31 @@
+SBY 11:50:04 [case] Removing directory '/foss/designs/nishkam_formal245/cases/formal-assume-dec/assume-on-y__m2/case'.
+SBY 11:50:04 [case] Copy '/foss/designs/nishkam_formal245/cases/formal-assume-dec/assume-on-y__m2/dut.v' to '/foss/designs/nishkam_formal245/cases/formal-assume-dec/assume-on-y__m2/case/src/dut.v'.
+SBY 11:50:04 [case] Copy '/foss/designs/nishkam_formal245/cases/formal-assume-dec/assume-on-y__m2/chk.v' to '/foss/designs/nishkam_formal245/cases/formal-assume-dec/assume-on-y__m2/case/src/chk.v'.
+SBY 11:50:04 [case] Copy '/foss/designs/nishkam_formal245/cases/formal-assume-dec/assume-on-y__m2/top.v' to '/foss/designs/nishkam_formal245/cases/formal-assume-dec/assume-on-y__m2/case/src/top.v'.
+SBY 11:50:04 [case] engine_0: smtbmc
+SBY 11:50:04 [case] base: starting process "cd case/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:50:04 [case] base: finished (returncode=0)
+SBY 11:50:04 [case] prep: starting process "cd case/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:50:05 [case] prep: finished (returncode=0)
+SBY 11:50:05 [case] smt2: starting process "cd case/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 11:50:05 [case] smt2: finished (returncode=0)
+SBY 11:50:05 [case] engine_0.basecase: starting process "cd case; yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 11:50:05 [case] engine_0.induction: starting process "cd case; yosys-smtbmc --presat --unroll -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 11:50:05 [case] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 11:50:05 [case] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 11:50:05 [case] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 11:50:05 [case] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 11:50:05 [case] engine_0.induction: ##   0:00:00  Status: passed
+SBY 11:50:05 [case] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 11:50:05 [case] engine_0.basecase: ##   0:00:00  Assumptions are unsatisfiable!
+SBY 11:50:05 [case] engine_0.basecase: ##   0:00:00  Status: PREUNSAT
+SBY 11:50:05 [case] engine_0.induction: finished (returncode=0)
+SBY 11:50:05 [case] engine_0.induction: Status returned by engine for induction: pass
+SBY 11:50:05 [case] engine_0.basecase: finished (returncode=1)
+SBY 11:50:05 [case] engine_0.basecase: Status returned by engine for basecase: ERROR
+SBY 11:50:05 [case] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:50:05 [case] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:50:05 [case] summary: engine_0 (smtbmc) returned ERROR for basecase
+SBY 11:50:05 [case] summary: engine_0 (smtbmc) returned pass for induction
+SBY 11:50:05 [case] summary: engine_0 did not produce any traces
+SBY 11:50:05 [case] DONE (ERROR, rc=16)

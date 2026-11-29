@@ -1,0 +1,65 @@
+SBY 11:49:53 [case] Removing directory '/foss/designs/nishkam_formal245/cases/formal-assert-max/too-strong__m3/case'.
+SBY 11:49:53 [case] Copy '/foss/designs/nishkam_formal245/cases/formal-assert-max/too-strong__m3/dut.v' to '/foss/designs/nishkam_formal245/cases/formal-assert-max/too-strong__m3/case/src/dut.v'.
+SBY 11:49:53 [case] Copy '/foss/designs/nishkam_formal245/cases/formal-assert-max/too-strong__m3/chk.v' to '/foss/designs/nishkam_formal245/cases/formal-assert-max/too-strong__m3/case/src/chk.v'.
+SBY 11:49:53 [case] Copy '/foss/designs/nishkam_formal245/cases/formal-assert-max/too-strong__m3/top.v' to '/foss/designs/nishkam_formal245/cases/formal-assert-max/too-strong__m3/case/src/top.v'.
+SBY 11:49:53 [case] engine_0: smtbmc
+SBY 11:49:53 [case] base: starting process "cd case/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:49:53 [case] base: finished (returncode=0)
+SBY 11:49:53 [case] prep: starting process "cd case/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:49:53 [case] prep: finished (returncode=0)
+SBY 11:49:53 [case] smt2: starting process "cd case/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 11:49:54 [case] smt2: finished (returncode=0)
+SBY 11:49:54 [case] engine_0.basecase: starting process "cd case; yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 11:49:54 [case] engine_0.induction: starting process "cd case; yosys-smtbmc --presat --unroll -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 11:49:54 [case] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 11:49:54 [case] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 11:49:54 [case] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 11:49:54 [case] engine_0.basecase: ##   0:00:00  BMC failed!
+SBY 11:49:54 [case] engine_0.basecase: ##   0:00:00  Assert failed in top.c: chk.v:3.11-3.24 (_witness_.check_assert_chk_v_3_2)
+SBY 11:49:54 [case] engine_0.basecase: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 11:49:54 [case] engine_0.basecase: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 11:49:54 [case] engine_0.basecase: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 11:49:54 [case] engine_0.basecase: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 11:49:54 [case] engine_0.basecase: ##   0:00:00  Status: failed
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 17..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 16..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 15..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 14..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 13..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 9..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 7..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 5..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Trying induction in step 0..
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Temporal induction failed!
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Assert failed in top.c: chk.v:3.11-3.24 (_witness_.check_assert_chk_v_3_2)
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Writing trace to VCD file: engine_0/trace_induct.vcd
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_induct_tb.v
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Writing trace to constraints file: engine_0/trace_induct.smtc
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace_induct.yw
+SBY 11:49:54 [case] engine_0.induction: ##   0:00:00  Status: failed
+SBY 11:49:54 [case] engine_0.induction: finished (returncode=1)
+SBY 11:49:54 [case] engine_0.induction: Status returned by engine for induction: FAIL
+SBY 11:49:54 [case] engine_0.basecase: finished (returncode=1)
+SBY 11:49:54 [case] engine_0.basecase: Status returned by engine for basecase: FAIL
+SBY 11:49:54 [case] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:49:54 [case] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:49:54 [case] summary: engine_0 (smtbmc) returned FAIL for basecase
+SBY 11:49:54 [case] summary: engine_0 (smtbmc) returned FAIL for induction
+SBY 11:49:54 [case] summary: counterexample trace [basecase]: case/engine_0/trace.vcd
+SBY 11:49:54 [case] summary:   failed assertion top.c._witness_.check_assert_chk_v_3_2 at chk.v:3.11-3.24
+SBY 11:49:54 [case] summary: counterexample trace [induction]: case/engine_0/trace_induct.vcd
+SBY 11:49:54 [case] summary:   failed assertion top.c._witness_.check_assert_chk_v_3_2 at chk.v:3.11-3.24
+SBY 11:49:54 [case] DONE (FAIL, rc=2)

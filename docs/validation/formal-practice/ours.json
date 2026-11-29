@@ -1,0 +1,527 @@
+[
+ {
+  "problem": "formal-assert-max",
+  "answer": "reference",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "reference",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "reference",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "reference",
+  "design": "m3",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "only-y-a",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "only-y-a",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "only-y-a",
+  "design": "m2",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "only-y-a",
+  "design": "m3",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "empty",
+  "design": "good",
+  "verdict": "RULE",
+  "error": "I cannot see an assert(...) in your code yet. Put your assertion inside the ifdef FORMAL block."
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "empty",
+  "design": "m1",
+  "verdict": "RULE",
+  "error": "I cannot see an assert(...) in your code yet. Put your assertion inside the ifdef FORMAL block."
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "empty",
+  "design": "m2",
+  "verdict": "RULE",
+  "error": "I cannot see an assert(...) in your code yet. Put your assertion inside the ifdef FORMAL block."
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "empty",
+  "design": "m3",
+  "verdict": "RULE",
+  "error": "I cannot see an assert(...) in your code yet. Put your assertion inside the ifdef FORMAL block."
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "too-strong",
+  "design": "good",
+  "verdict": "FAIL",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "too-strong",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "too-strong",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assert-max",
+  "answer": "too-strong",
+  "design": "m3",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "reference",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "reference",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "reference",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "reference",
+  "design": "m3",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "no-assume",
+  "design": "good",
+  "verdict": "FAIL",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "no-assume",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "no-assume",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "no-assume",
+  "design": "m3",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assert-holds-without-assume",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assert-holds-without-assume",
+  "design": "m1",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assert-holds-without-assume",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assert-holds-without-assume",
+  "design": "m3",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assume-too-much",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assume-too-much",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assume-too-much",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assume-too-much",
+  "design": "m3",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assume-on-y",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assume-on-y",
+  "design": "m1",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assume-on-y",
+  "design": "m2",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-assume-dec",
+  "answer": "assume-on-y",
+  "design": "m3",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-counter-max",
+  "answer": "reference",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-counter-max",
+  "answer": "reference",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-counter-max",
+  "answer": "reference",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-counter-max",
+  "answer": "9",
+  "design": "good",
+  "verdict": "FAIL",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-counter-max",
+  "answer": "9",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-counter-max",
+  "answer": "9",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-counter-max",
+  "answer": "12",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-counter-max",
+  "answer": "12",
+  "design": "m1",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-counter-max",
+  "answer": "12",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "reference",
+  "design": "good",
+  "verdict": "REACHED",
+  "error": ""
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "reference",
+  "design": "m1",
+  "verdict": "UNREACHED",
+  "error": "Your cover was not reached in the first 20 cycles of the good design. Either that state cannot happen, or the condition is not written the way you meant."
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "reference",
+  "design": "m2",
+  "verdict": "UNREACHED",
+  "error": "Your cover was not reached in the first 20 cycles of the good design. Either that state cannot happen, or the condition is not written the way you meant."
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "covers-empty",
+  "design": "good",
+  "verdict": "REACHED",
+  "error": ""
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "covers-empty",
+  "design": "m1",
+  "verdict": "REACHED",
+  "error": ""
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "covers-empty",
+  "design": "m2",
+  "verdict": "REACHED",
+  "error": ""
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "unreachable",
+  "design": "good",
+  "verdict": "UNREACHED",
+  "error": "Your cover was not reached in the first 20 cycles of the good design. Either that state cannot happen, or the condition is not written the way you meant."
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "unreachable",
+  "design": "m1",
+  "verdict": "UNREACHED",
+  "error": "Your cover was not reached in the first 20 cycles of the good design. Either that state cannot happen, or the condition is not written the way you meant."
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "unreachable",
+  "design": "m2",
+  "verdict": "UNREACHED",
+  "error": "Your cover was not reached in the first 20 cycles of the good design. Either that state cannot happen, or the condition is not written the way you meant."
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "two-covers",
+  "design": "good",
+  "verdict": "RULE",
+  "error": "Write exactly one cover(...) line inside the ifdef FORMAL block."
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "two-covers",
+  "design": "m1",
+  "verdict": "RULE",
+  "error": "Write exactly one cover(...) line inside the ifdef FORMAL block."
+ },
+ {
+  "problem": "formal-cover-full",
+  "answer": "two-covers",
+  "design": "m2",
+  "verdict": "RULE",
+  "error": "Write exactly one cover(...) line inside the ifdef FORMAL block."
+ },
+ {
+  "problem": "formal-induction",
+  "answer": "reference",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-induction",
+  "answer": "reference",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-induction",
+  "answer": "reference",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-induction",
+  "answer": "only-q-255",
+  "design": "good",
+  "verdict": "BOUNDED",
+  "error": ""
+ },
+ {
+  "problem": "formal-induction",
+  "answer": "only-q-255",
+  "design": "m1",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-induction",
+  "answer": "only-q-255",
+  "design": "m2",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-induction",
+  "answer": "q-199",
+  "design": "good",
+  "verdict": "BOUNDED",
+  "error": ""
+ },
+ {
+  "problem": "formal-induction",
+  "answer": "q-199",
+  "design": "m1",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-induction",
+  "answer": "q-199",
+  "design": "m2",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-onehot-fsm",
+  "answer": "reference",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-onehot-fsm",
+  "answer": "reference",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-onehot-fsm",
+  "answer": "reference",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-onehot-fsm",
+  "answer": "at-most-one",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-onehot-fsm",
+  "answer": "at-most-one",
+  "design": "m1",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ },
+ {
+  "problem": "formal-onehot-fsm",
+  "answer": "at-most-one",
+  "design": "m2",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-onehot-fsm",
+  "answer": "not-zero-only",
+  "design": "good",
+  "verdict": "PROVED",
+  "error": ""
+ },
+ {
+  "problem": "formal-onehot-fsm",
+  "answer": "not-zero-only",
+  "design": "m1",
+  "verdict": "MISSED",
+  "error": ""
+ },
+ {
+  "problem": "formal-onehot-fsm",
+  "answer": "not-zero-only",
+  "design": "m2",
+  "verdict": "CAUGHT",
+  "error": "Your assertion failed on the good design. A real check should hold on a correct design. The last column of the table is where it fails. Is a rule missing, or an input you must tell the tool about?"
+ }
+]

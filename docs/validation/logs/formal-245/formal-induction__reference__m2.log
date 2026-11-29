@@ -1,0 +1,40 @@
+SBY 11:51:14 [case] Removing directory '/foss/designs/nishkam_formal245/cases/formal-induction/reference__m2/case'.
+SBY 11:51:14 [case] Copy '/foss/designs/nishkam_formal245/cases/formal-induction/reference__m2/dut.v' to '/foss/designs/nishkam_formal245/cases/formal-induction/reference__m2/case/src/dut.v'.
+SBY 11:51:14 [case] Copy '/foss/designs/nishkam_formal245/cases/formal-induction/reference__m2/chk.v' to '/foss/designs/nishkam_formal245/cases/formal-induction/reference__m2/case/src/chk.v'.
+SBY 11:51:14 [case] Copy '/foss/designs/nishkam_formal245/cases/formal-induction/reference__m2/top.v' to '/foss/designs/nishkam_formal245/cases/formal-induction/reference__m2/case/src/top.v'.
+SBY 11:51:14 [case] engine_0: smtbmc
+SBY 11:51:14 [case] base: starting process "cd case/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 11:51:15 [case] base: finished (returncode=0)
+SBY 11:51:15 [case] prep: starting process "cd case/model; yosys -ql design_prep.log design_prep.ys"
+SBY 11:51:15 [case] prep: finished (returncode=0)
+SBY 11:51:15 [case] smt2: starting process "cd case/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 11:51:15 [case] smt2: finished (returncode=0)
+SBY 11:51:15 [case] engine_0.basecase: starting process "cd case; yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 11:51:15 [case] engine_0.induction: starting process "cd case; yosys-smtbmc --presat --unroll -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 11:51:15 [case] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 11:51:15 [case] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 11:51:15 [case] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY 11:51:15 [case] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY 11:51:15 [case] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 11:51:15 [case] engine_0.induction: ##   0:00:00  Status: passed
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  BMC failed!
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Assert failed in top.c: chk.v:5.5-5.23 (_witness_.check_assert_chk_v_5_9)
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 11:51:15 [case] engine_0.basecase: ##   0:00:00  Status: failed
+SBY 11:51:15 [case] engine_0.basecase: finished (returncode=1)
+SBY 11:51:15 [case] engine_0.basecase: Status returned by engine for basecase: FAIL
+SBY 11:51:15 [case] engine_0.induction: terminating process
+SBY 11:51:15 [case] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 11:51:15 [case] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 11:51:15 [case] summary: engine_0 (smtbmc) returned FAIL for basecase
+SBY 11:51:15 [case] summary: counterexample trace [basecase]: case/engine_0/trace.vcd
+SBY 11:51:15 [case] summary:   failed assertion top.c._witness_.check_assert_chk_v_5_9 at chk.v:5.5-5.23 step 1
+SBY 11:51:15 [case] DONE (FAIL, rc=2)

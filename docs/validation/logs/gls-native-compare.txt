@@ -1,0 +1,60 @@
+== shreg4
+A browser RTL vs native Icarus RTL: 0/2 differ
+B browser RTL vs Verilator RTL: 2/2 differ [tb.dut.dout first@0 x/0 at 1 time(s), ends equal; tb.dut.s first@0 xxxx/0000 at 1 time(s), ends equal]
+C browser netlist, browser Icarus vs native Icarus (all signals incl. cells): 0/56 differ; still x at the end on both sides: 8 signal(s) (tb.dut._0_.notifier,tb.dut._0_.gf180mcu_fd_sc_mcu7t5v0__dffrnq_inst.notifier,...)
+D browser gates vs LibreLane-netlist gates, native Icarus (ports): 0/1 differ
+E RTL vs gates, browser flow (browser netlist): 0/1 differ
+F RTL vs gates, native flow (LibreLane netlist, native Icarus): 0/1 differ
+G Verilator gates (LibreLane netlist) vs native Icarus gates: 18/18 differ [tb.dut.dout first@0 x/1 at 20 time(s), ends equal; tb.dut.dout first@0 x/1 at 20 time(s), ends equal; tb.dut.dout first@0 x/1 at 20 time(s), ends equal]
+H internal registers, RTL vs gates, browser flow: 0/1 registers differ | s[4]: 3 bits, equal at every time
+I internal registers, RTL vs gates, native flow: 0/1 registers differ | s[4]: 3 bits, equal at every time
+== counter
+A browser RTL vs native Icarus RTL: 0/1 differ
+B browser RTL vs Verilator RTL: 1/1 differ [tb.dut.q first@0 xxxx/0000 at 1 time(s), ends equal]
+C browser netlist, browser Icarus vs native Icarus (all signals incl. cells): 0/132 differ; still x at the end on both sides: 8 signal(s) (tb.dut._18_.notifier,tb.dut._18_.gf180mcu_fd_sc_mcu7t5v0__dffq_inst.notifier,...)
+D browser gates vs LibreLane-netlist gates, native Icarus (ports): 0/1 differ
+E RTL vs gates, browser flow (browser netlist): 0/1 differ
+F RTL vs gates, native flow (LibreLane netlist, native Icarus): 0/1 differ
+G Verilator gates (LibreLane netlist) vs native Icarus gates: 1/1 differ [tb.dut.q first@0 xxxx/1111 at 1 time(s), ends equal]
+H internal registers, RTL vs gates, browser flow: 0/0 registers differ
+I internal registers, RTL vs gates, native flow: 0/0 registers differ
+== counter-bug
+A browser RTL vs native Icarus RTL: 0/1 differ
+B browser RTL vs Verilator RTL: 1/1 differ [tb.dut.q first@0 xxxx/0000 at 1 time(s), ends equal]
+C browser netlist, browser Icarus vs native Icarus (all signals incl. cells): 0/137 differ; still x at the end on both sides: 8 signal(s) (tb.dut._18_.notifier,tb.dut._18_.gf180mcu_fd_sc_mcu7t5v0__dffq_inst.notifier,...)
+D browser gates vs LibreLane-netlist gates, native Icarus (ports): 0/2 differ
+E RTL vs gates, browser flow (browser netlist): 1/1 differ [tb.dut.q first@5 0000/0010 at 17 time(s), ends different]
+F RTL vs gates, native flow (LibreLane netlist, native Icarus): 1/1 differ [tb.dut.q first@5 0000/0010 at 17 time(s), ends different]
+G Verilator gates (LibreLane netlist) vs native Icarus gates: 1/6 differ [tb.dut.q first@0 xxxx/1111 at 1 time(s), ends equal]
+H internal registers, RTL vs gates, browser flow: 0/0 registers differ
+I internal registers, RTL vs gates, native flow: 0/0 registers differ
+== counter-noreset
+A browser RTL vs native Icarus RTL: 0/1 differ; still x at the end on both sides: 1 signal(s) (tb.dut.q)
+B browser RTL vs Verilator RTL: 1/1 differ [tb.dut.q first@0 xxxx/0000 at 41 time(s), ends different]
+C browser netlist, browser Icarus vs native Icarus (all signals incl. cells): 0/132 differ; still x at the end on both sides: 112 signal(s) (tb.dut.q,tb.dut._8_,...)
+D browser gates vs LibreLane-netlist gates, native Icarus (ports): 0/1 differ; still x at the end on both sides: 1 signal(s) (tb.dut.q)
+E RTL vs gates, browser flow (browser netlist): 0/1 differ; still x at the end on both sides: 1 signal(s) (tb.dut.q)
+F RTL vs gates, native flow (LibreLane netlist, native Icarus): 0/1 differ; still x at the end on both sides: 1 signal(s) (tb.dut.q)
+G Verilator gates (LibreLane netlist) vs native Icarus gates: 1/1 differ [tb.dut.q first@0 xxxx/1111 at 41 time(s), ends different]
+H internal registers, RTL vs gates, browser flow: 0/0 registers differ
+I internal registers, RTL vs gates, native flow: 0/0 registers differ
+== tiny8
+A browser RTL vs native Icarus RTL: 0/14 differ
+B browser RTL vs Verilator RTL: 14/14 differ [tb.dut.a first@0 xxxxxxxx/00000000 at 1 time(s), ends equal; tb.dut.b first@0 xxxxxxxx/00000000 at 1 time(s), ends equal; tb.dut.imm first@0 xxxxxxxx/00000110 at 1 time(s), ends equal]
+C browser netlist, browser Icarus vs native Icarus (all signals incl. cells): 0/2952 differ; still x at the end on both sides: 96 signal(s) (tb.dut._376_.notifier,tb.dut._376_.gf180mcu_fd_sc_mcu7t5v0__dffrnq_inst.notifier,...)
+D browser gates vs LibreLane-netlist gates, native Icarus (ports): 0/2 differ
+E RTL vs gates, browser flow (browser netlist): 0/2 differ
+F RTL vs gates, native flow (LibreLane netlist, native Icarus): 0/2 differ
+G Verilator gates (LibreLane netlist) vs native Icarus gates: 300/300 differ [tb.dut.out first@0 xxxxxxxx/11111111 at 1 time(s), ends equal; tb.dut.pc first@0 xxxxxxxx/11111111 at 1 time(s), ends equal; tb.dut.r0[0] first@0 x/1 at 1 time(s), ends equal]
+H internal registers, RTL vs gates, browser flow: 0/4 registers differ | r0[8]: 8 bits, equal at every time | r1[8]: 8 bits, equal at every time | r2[8]: 8 bits, equal at every time | r3[8]: 8 bits, equal at every time
+I internal registers, RTL vs gates, native flow: 0/4 registers differ | r0[8]: 8 bits, equal at every time | r1[8]: 8 bits, equal at every time | r2[8]: 8 bits, equal at every time | r3[8]: 8 bits, equal at every time
+== tiny8-bug
+A browser RTL vs native Icarus RTL: 0/14 differ
+B browser RTL vs Verilator RTL: 14/14 differ [tb.dut.a first@0 xxxxxxxx/00000000 at 1 time(s), ends equal; tb.dut.b first@0 xxxxxxxx/00000000 at 1 time(s), ends equal; tb.dut.imm first@0 xxxxxxxx/00000110 at 1 time(s), ends equal]
+C browser netlist, browser Icarus vs native Icarus (all signals incl. cells): 0/2957 differ; still x at the end on both sides: 96 signal(s) (tb.dut._376_.notifier,tb.dut._376_.gf180mcu_fd_sc_mcu7t5v0__dffrnq_inst.notifier,...)
+D browser gates vs LibreLane-netlist gates, native Icarus (ports): 0/3 differ
+E RTL vs gates, browser flow (browser netlist): 1/2 differ [tb.dut.out first@75 00000110/00000100 at 2 time(s), ends different]
+F RTL vs gates, native flow (LibreLane netlist, native Icarus): 1/2 differ [tb.dut.out first@75 00000110/00000100 at 2 time(s), ends different]
+G Verilator gates (LibreLane netlist) vs native Icarus gates: 305/305 differ [tb.dut.fault_inv_n first@0 x/0 at 1 time(s), ends equal; tb.dut.fault_inv_n first@0 x/0 at 1 time(s), ends equal; tb.dut.fault_inv_n first@0 x/0 at 1 time(s), ends equal]
+H internal registers, RTL vs gates, browser flow: 2/4 registers differ | r0[8]: 8 bits, 40 differing time(s), first t=25 rtl 01100000 gate 00100000 (bits 0,1,2,3,4,5,6,7) | r1[8]: 8 bits, equal at every time | r2[8]: 8 bits, 2 differing time(s), first t=55 rtl 01100000 gate 00100000 (bits 0,1,2,3,4,5,6,7) | r3[8]: 8 bits, equal at every time
+I internal registers, RTL vs gates, native flow: 2/4 registers differ | r0[8]: 8 bits, 40 differing time(s), first t=25 rtl 01100000 gate 00100000 (bits 0,1,2,3,4,5,6,7) | r1[8]: 8 bits, equal at every time | r2[8]: 8 bits, 2 differing time(s), first t=55 rtl 01100000 gate 00100000 (bits 0,1,2,3,4,5,6,7) | r3[8]: 8 bits, equal at every time

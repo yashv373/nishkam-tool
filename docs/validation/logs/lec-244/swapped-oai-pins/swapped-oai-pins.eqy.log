@@ -1,0 +1,22 @@
+EQY 10:46:51 [swappedoaipins] read_gold: starting process "yosys -ql swappedoaipins/gold.log swappedoaipins/gold.ys"
+EQY 10:46:51 [swappedoaipins] read_gold: finished (returncode=0)
+EQY 10:46:51 [swappedoaipins] read_gate: starting process "yosys -ql swappedoaipins/gate.log swappedoaipins/gate.ys"
+EQY 10:46:51 [swappedoaipins] read_gate: finished (returncode=0)
+EQY 10:46:51 [swappedoaipins] combine: starting process "yosys -ql swappedoaipins/combine.log swappedoaipins/combine.ys"
+EQY 10:46:51 [swappedoaipins] combine: finished (returncode=0)
+EQY 10:46:51 [swappedoaipins] partition: starting process "cd swappedoaipins; yosys -ql partition.log partition.ys"
+EQY 10:46:51 [swappedoaipins] partition: finished (returncode=0)
+EQY 10:46:51 [swappedoaipins] run: starting process "make -C swappedoaipins -f strategies.mk"
+EQY 10:46:51 [swappedoaipins] run: make: Entering directory '/tmp/nishkam_lec/swapped-oai-pins/swappedoaipins'
+EQY 10:46:51 [swappedoaipins] run: Running strategy 'sby' on 'pin.y'..
+EQY 10:46:52 [swappedoaipins] run: Could not prove equivalence of partition 'pin.y' using strategy 'sby': partitions not equivalent
+EQY 10:46:52 [swappedoaipins] run: make -f strategies.mk summary
+EQY 10:46:52 [swappedoaipins] run: make[1]: Entering directory '/tmp/nishkam_lec/swapped-oai-pins/swappedoaipins'
+EQY 10:46:52 [swappedoaipins] run: make[1]: Leaving directory '/tmp/nishkam_lec/swapped-oai-pins/swappedoaipins'
+EQY 10:46:52 [swappedoaipins] run: make: Leaving directory '/tmp/nishkam_lec/swapped-oai-pins/swappedoaipins'
+EQY 10:46:52 [swappedoaipins] run: finished (returncode=0)
+EQY 10:46:52 [swappedoaipins] Warning: Failed to prove equivalence for 1/1 partitions:
+EQY 10:46:52 [swappedoaipins] Failed to prove equivalence of partition pin.y
+EQY 10:46:52 [swappedoaipins] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:52 [swappedoaipins] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:52 [swappedoaipins] DONE (FAIL, rc=2)

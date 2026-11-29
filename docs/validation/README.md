@@ -26,8 +26,8 @@ Two place-and-route flows exist in Studio:
 | RTL grader | Yosys miter + k-induction | native Yosys 0.64 | 12 references proven, 29 wrong designs fail, same in both (42 cases); a design differing only after cycle 45 passes as "first 40 cycles" (section 10) | CDC problems, x-handling, unreachable-state fallback |
 | OpenCDC CDC check, early (section 20) | OpenCDC 4101730 (WebAssembly, 5.2 MB) | native OpenCDC 4101730 | same output on all 13 cases (the 13-case runs, scripts and logs are archived in `logs/opencdc/`; the repo selftest covers 2 cases); agrees with our CDC grader on 8 of 13 | grader integration; the 5 differences; in-browser click-through |
 | No-arithmetic rule, adder problems (section 21) | Yosys 0.68.1207 (WebAssembly) | none (Node run only) | all 24 adder checks as expected (log `logs/grader/grader.validation-2026-11-23.txt`; all 140 checks of that run as expected); `+`, `-` and `/` rejected on all 4 problems | network depth and cell count; native Yosys |
-| Gate-level simulation, early (section 23, Node + one Edge page run) | Icarus 14.0 (devel) WebAssembly + stripped gf180 models | native Icarus 14.0 (devel) + the PDK's own models | all signals, all time steps identical on 3 designs and 1 seeded fault | timing models, multi-clock, latches |
-| Equivalence check, early (section 24) | Yosys 0.68.1207 WebAssembly | native Yosys 0.64 (two model sources) and EQY | same verdicts on 4 cases; on gf180mcuD, tiny8 (236 cells) gave no verdict in either (issue #200); #200 was fixed on main (28fda34, 2026-11-22) and tiny8 shows `proven` in sections 28 and 29; the gf180 tiny8 equivalence step was re-run after the fix on 2026-11-23 and is `proven` in the browser and native (section 24, logs `logs/lec-tiny8-2026-11-23/`) | anything above 13 cells proven in this section's runs (before the #200 fix); more fault kinds |
+| Gate-level simulation, early (section 23, Node + one Edge page run on `counter10`) | Icarus 14.0 (devel) WebAssembly + stripped gf180 models | native Icarus 14.0 (devel) + the PDK's own models | all signals, all time steps identical on 3 designs and 6 cases; warnings (x to the end, runs of different length) are shown as warnings, not as a match (#243) | timing models, multi-clock, latches, Verilator on gates; the Studio stage is still early |
+| Equivalence check, early (section 24) | Yosys 0.68.1207 WebAssembly | native Yosys 0.64 (two model sources) and EQY | same verdicts on 18 cases (section 24); no changed netlist is reported proven; a match with init values or with an output that can be x after reset is shown as "bounded" with the reason (#244); tiny8 (236 cells) proven in the browser and native | designs larger than tiny8, latches, multiple clocks, differences beyond 40 cycles, EQY setup not tuned |
 | OpenSTA + OpenROAD on sha1 (6.8k cells) and a two-clock FIFO (2.9k cells) (section 25, Node only, 14 GB heap) | OpenSTA defec0b, OpenROAD 6f3f28c | native sta 3.1.0, native OpenROAD 6f3f28c | 0 differing STA lines (sha1 2026-11-21; afifo re-run 2026-11-24 after the clock-group fix: 21,286 lines in 2 reports); both route to 0 violations; placement differs (49% of cells elsewhere on afifo, 60% on sha1), HPWL native -0.30% (afifo) and +0.27% (sha1) against browser | native DRC/LVS, why placement differs, an in-page run (the default heap ran out on sha1 in Node) |
 | Scan + ATPG, early (section 27) | Yosys 0.68.1207 + `dft-core.js` + Quaigh 0.0.6 (WASM) | native Quaigh 0.0.6 + native Difetto (`difetto.so` + `nl2bench` 0.13.0 on gf180mcuD) | on the same `.bench` (re-run with both flows' files), faults and coverage match native Quaigh on all 6 designs on both sides, simulated outputs match byte for byte, pattern counts equal or close (random fill differs) (c17 bench, counter, acc, s27, s298, s344); scan-flop counts match Difetto on all 6; 4 bugs found (#194, #201, #202, #203); #194 is fixed on main (`fd28be1`), so `s344` now runs through WASM Kissat and matches native; #201, #202 and #203 were fixed in the code afterwards (`c4525e8`, `3f91a61`, `be9aa93`); re-run 2026-11-24 in Node and in Edge: all six designs reach 100% with equivalence proven on the five with flops (#201 and #202 verified fixed, #203 not re-checked in the page) | silicon/gf180 cell coverage in Studio, full LibreLane `DifettoPNR`/`BoundaryScan`/`DifettoTest`, SAT-ATPG path beyond these 6 small designs, multi-clock/negedge/large designs, Chrome/Firefox/Safari |
 | SkyWater `sky130A` digital flow (`sky130_fd_sc_hd`, section 28; Node + Edge) | Studio browser stack (`@yowasp/yosys` 0.68.1207, Icarus `a275a9a`, OpenROAD `6f3f28c-viz`, OpenSTA `defec0b`, Magic `bed8d4f`, Netgen `3cb047b`) + open_pdks `7b70722` | native LibreLane 3.0.2 Classic in `hpretl/iic-osic-tools:chipathon26` (`tiny8`, `counter10`) + native KLayout 0.30.8 DRC | 0 TritonRoute DRC, 0 Magic DRC, Netgen LVS match, LEC proven, GLS 0 mismatches (`shreg4`, `counter10`), 9-corner STA run (`nom/min/max` × `ss/tt/ff`), setup order ss < tt < ff shown with 3 corners printed for `tiny8` and `counter10` (tiny8 corner tables and run logs stored 2026-11-24 in `logs/pdk-flow-2026-11-24/` and `logs/pdk-native-2026-11-24/`; counter10 and shreg4 logs are not stored); on `tiny8` `nom_tt_025C_1v80` setup slack is 12.100 ns (Studio) / 11.847 ns (LibreLane Classic, re-run 2026-11-24) vs 12.265 ns native; native KLayout `sky130A_mr.drc` on the browser GDS: 0 on `counter10` and `tiny8` (an earlier `tiny8` layout had 3 `nsdm.1`/`psdm.1` implant flags, so it depends on the layout); Edge `counter` passes all 13 stages with KLayout 3D (11 layers) and cell delay lookup; an Edge `counter10` run with 18 stage chips passed is also shown (13 chips by default, 18 with the five optional stages ticked; section 28) | large designs (>500 cells), macros, SRAM, multi-clock, native-vs-browser STA on identical SPEF/netlist, analog `sky130A` SPICE in Analog Lab, Chrome/Firefox/Safari |
@@ -1336,112 +1336,174 @@ Studio can run `test_*.py` files with a small cocotb-compatible subset: our own 
 
 Not validated: no side-by-side run against real cocotb with Icarus in the gf180 container has been done yet. That comparison (same tests, same pass/fail and failure messages, screenshots, numbers table) will be added here before any validation claim is made. Only the built-in selftest (`node web/studio/engines/cocotb.selftest.mjs`: one passing, one failing test) has run.
 
-## 23. Gate-level simulation in Studio (early, issue #188)
+## 23. Gate-level simulation in Studio (early, issue #188, rechecked in #243)
 
-**Claimed:** for three small designs and one seeded-broken netlist, the browser gives the same simulation values as native Icarus on the same netlist, signal by signal and time step by time step. Nothing about timing is claimed.
+**Claimed:** for 3 designs and 3 derived cases (6 runs), Studio's zero-delay gate simulation (Icarus WebAssembly, gf180 cell models) gives the same waveform as native Icarus on the same netlist, and the same output values as native Icarus on a netlist made by LibreLane's own Yosys step. Where a fault is seeded, both flows show it at the same time with the same values, in the outputs and in the internal registers. Nothing about timing is claimed.
 
-**What is checked.** The Studio stage "Gate-level simulation (early)" runs the learner's testbench twice in Icarus: once on the RTL and once on the netlist from Synthesis with the gf180 cell models (zero delay), then compares the two waveforms. Here the same netlist and the same testbench are also run by native Icarus with the PDK's own models, and the four waveforms are compared value by value (`docs/validation/gls-compare.mjs`).
+**What is checked.** The Studio stage "Gate-level simulation (early)" runs the testbench twice in Icarus, on the RTL and on the netlist from Synthesis, and compares the two waveforms. Here the same is done by the traditional flow and all waveforms are compared value by value (`gls-native-compare.mjs`, reading the VCD files with the page's own `parseVcd` and `diffVcd`). The comparison walks every time stamp where either file changes the signal, so a signal that differs at any moment is found, and it also checks that both runs end at the same time.
 
-**Designs and testbenches** (all in `gls-compare.mjs`, so the numbers can be repeated):
-| Design | What it is | Cells after Synthesis | Testbench |
+**Code fixes made on the way (found by an adversary review).** The first version of this section counted `x = x` as a match, counted one port twice (`tb.q` and `tb.dut.q`), counted testbench inputs, did not check the run end time and gave a wrong hint when the RTL is unknown at time 0. `gls-core.js` now counts each port once, leaves out testbench-driven regs, lists signals still unknown on both sides at the end (`summary.unknown`, counted in `summary.warnings`), flags runs of different length (`summary.endMismatch`), and the hint says the RTL starts unknown when reset is low from time 0. Five tests in `gls.selftest.mjs` fail on the old code. The Studio headline and stage label now show these warnings as warnings, not as a match (`glsSoftNote` and `glsStageLabel` in `stages.js`, used by `app.js`), and the headline and console line use the singular for one signal ("1 shared signal").
+
+**Shared-signal count (counter10, #243).** The count is the signals both runs have that the testbench does not drive. For counter10 that is 1: `q`, the only design signal (`clk`, `rst` and `en` are testbench inputs, so they are left out). A naming patch was measured and not kept: when several names share one VCD id, prefer the 3-level design name (`tb.dut.q`) over a pin inside a cell. The count is 1 with and without it, so it changes nothing here and no selftest case was added for it.
+
+**Designs and testbenches** (`docs/validation/gls-compare.mjs`; reset is pulsed 1 to 0 so an asynchronous reset sees a falling edge):
+| Case | What it is | Cells, browser Yosys / LibreLane Yosys | Testbench |
 |---|---|---|---|
-| shreg4 | 4-bit shift register, async reset | 4 | reset, 32 data bits, a second reset pulse, 8 more bits |
-| counter | 4-bit counter, sync reset | 13 | reset, count, reset again, count |
-| counter-bug | the counter netlist with its first `xor2` changed to `xnor2` by hand | 13 | same testbench (negative control) |
-| tiny8 | the `squeeze-tiny8` CPU, 48 flip-flops | 236 | a 7-instruction loop fed from a small ROM by `pc`, reset in the middle |
+| shreg4 | 4-bit shift register, async reset | 4 / 4 | reset pulse, 32 data bits, second reset pulse, 8 more bits |
+| counter | 4-bit counter, sync reset | 13 / 12 | reset, count, reset, count |
+| tiny8 | the `squeeze-tiny8` CPU, 48 flip-flops | 236 / 287 | 7-instruction loop from a small ROM, reset pulse, a second reset in the middle |
+| counter-bug (derived) | counter, an inverter put on the D pin of the flop of `q[1]` (not the top bit) | 14 / 13 | same as counter |
+| tiny8-bug (derived) | tiny8, an inverter on the D pin of the flop of the internal register `r0[1]` | 237 / 288 | same as tiny8 |
+| counter-noreset (derived) | counter, reset never asserted | 13 / 12 | 400 time units, `rst = 0` all the time |
 
-**How our browser flow was run.** The same WebAssembly files the page loads, run in Node: Yosys `@yowasp/yosys` 0.68.1207 for Synthesis, Icarus Verilog "14.0 (devel)" (`web/vendor/icarus/a275a9a/`, from verisim a275a9a, the exact Icarus commit is not recorded in `SOURCE.md`), and the stripped gf180 models `web/vendor/gf180mcu/sim-7b70722/gf180mcu_fd_sc_mcu7t5v0.sim.v` (from open_pdks 7b70722; `SOURCE.md` there says what was removed). The stage code is `web/studio/engines/gls-core.js` (`glsRun`). Command, from a folder with `@yowasp/yosys@0.68.1207` in `node_modules`:
+The seeded fault is the same described edit in both flows (`gls-fault.mjs`: add one `inv_1` on that flop's D input); the netlists differ inside, so a gate-for-gate "same cell" is not possible.
+
+**How our browser flow was run.** The WebAssembly files the page loads, in Node: Yosys `@yowasp/yosys` 0.68.1207 (Synthesis), Icarus Verilog 14.0 (devel) built from verisim a275a9a (`web/vendor/icarus/a275a9a/`; the `vvp.wasm` prints "14.0 (devel) (c7530db)"), stripped gf180 models `web/vendor/gf180mcu/sim-7b70722/gf180mcu_fd_sc_mcu7t5v0.sim.v` (open_pdks 7b70722). Stage code: `web/studio/engines/gls-core.js` (`glsRun`). Command, from a folder with `@yowasp/yosys@0.68.1207` in `node_modules`: `node docs/validation/gls-compare.mjs build <outdir>` (log: `logs/gls-build.txt`).
+
+**How the traditional flow was run.** Container `gf180`, image `hpretl/iic-osic-tools:chipathon26` (digest b3a75470...), Yosys 0.64, LibreLane v3.0.2, Icarus 14.0 (devel) (s20251012-145-g9b0d46b4-dirty), Verilator 5.046. Script: `docs/validation/gls-native.sh <outdir>` (files go in and out with `docker cp`, one container call at a time). Steps:
+1. Netlist from LibreLane: `librelane --to Yosys.Synthesis config.json` (`DESIGN_NAME`, `VERILOG_FILES`, `CLOCK_PORT=clk`, `CLOCK_PERIOD=40`, PDK gf180mcuD, library gf180mcu_fd_sc_mcu7t5v0); the netlist is `runs/*/*-yosys-synthesis/<top>.nl.v`.
+2. Simulation with the PDK's own full models `.../gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v` and `gf180mcu_fd_sc_mcu7t5v0.v`:
 ```
-node docs/validation/gls-compare.mjs build <outdir>
+iverilog -g2012 -DFUNCTIONAL -o rtl.vvp <top>.v tb.v && vvp -n rtl.vvp
+iverilog -g2012 -DFUNCTIONAL -o g.vvp tb.v native-netlist.v primitives.v gf180mcu_fd_sc_mcu7t5v0.v && vvp -n g.vvp      (also with the browser's netlist.v)
+verilator --binary --timing -Wno-fatal --trace -DFUNCTIONAL --top-module tb tb.v <top>.v
+verilator ... tb.v native-netlist.v primitives.v cells_nostrength.v          (cells_nostrength.v = the PDK file with `buf (weak0, weak1)` changed to `buf`)
 ```
-**How the traditional flow was run.** Image `hpretl/iic-osic-tools:chipathon26`, Icarus Verilog 14.0 (devel) (s20251012-145-g9b0d46b4-dirty), the PDK's own models `gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v` and `primitives.v` (full files, not stripped), same netlist and testbench files copied from the browser run. The container `gf180` would not start on 2026-11-21 (port 8080 was in use on the PC), so a second container `gf180v` was created from the same image with the same mount and no ports; the tool versions are the same.
-```
-iverilog -g2012 -DFUNCTIONAL -o gate.vvp tb.v netlist.v primitives.v gf180mcu_fd_sc_mcu7t5v0.v && vvp -n gate.vvp
-```
-`-DFUNCTIONAL` removes the timing blocks of the PDK models (it is the zero-delay setting, the same as our stripped file) and no power pins are defined. Script: `docs/validation/gls-compare.sh`. Then `node docs/validation/gls-compare.mjs compare <outdir>` reads the VCD files with our own parser (`parseVcd` and `diffVcd`) and lists every signal that is in both files.
+`-DFUNCTIONAL` removes the timing blocks (zero delay, same as our stripped file). Then `node docs/validation/gls-native-compare.mjs <outdir>` (raw output: `logs/gls-native-compare.txt`; run times and cell counts: `logs/gls-times-cells.txt`; script output: `logs/gls-native-run.txt`).
 
-**Numbers.**
+**Numbers.** Entries are "signals that differ / signals compared" (each port counted once, testbench inputs left out). "Ports" are the outputs of the design (shreg4 `dout`; counter `q`; tiny8 `pc`, `out`); the two netlists differ inside, so only these can be compared across them. "Registers" compares the RTL registers with the same registers in the gates, rebuilt from the single bits (`r0[0]`...`r0[7]`) the netlist has.
 
-| Design | Run | Signals compared (top level only) | Value changes in the browser file | Signals that differ | Signals in only one file |
-|---|---|---|---|---|---|
-| shreg4 | RTL | 11 (11) | 379 | 0 | 0 |
-| shreg4 | gates | 65 (10) | 1811 | 0 | 0 |
-| counter | RTL | 6 (6) | 208 | 0 | 0 |
-| counter | gates | 137 (15) | 2496 | 0 | 0 |
-| counter-bug | RTL | 6 (6) | 208 | 0 | 0 |
-| counter-bug | gates | 137 (15) | 2970 | 0 | 0 |
-| tiny8 | RTL | 22 (22) | 654 | 0 | 0 |
-| tiny8 | gates | 2960 (198) | 31229 | 0 | 0 |
+| Case | A: browser RTL vs native Icarus RTL | C: same browser netlist, browser vs native Icarus, all signals incl. cell pins | D: browser gates vs LibreLane-netlist gates (ports) | E: RTL vs gates, browser flow (what Studio shows) | F: RTL vs gates, native flow | H / I: internal registers RTL vs gates, browser / native |
+|---|---|---|---|---|---|---|
+| shreg4 | 0/2 | 0/56 | 0/1 | 0/1 | 0/1 | 0/1 / 0/1 |
+| counter | 0/1 | 0/132 | 0/1 | 0/1 | 0/1 | no register apart from `q` |
+| tiny8 | 0/14 | 0/2952 | 0/2 | 0/2 | 0/2 | 0/4 / 0/4 (`r0`..`r3`) |
+| counter-bug | 0/1 | 0/137 | 0/1 | 1/1: `q` differs from time 5, 17 time stamps, RTL 0000, gates 0010 | same: time 5, 17, 0000 / 0010 | no register apart from `q` |
+| tiny8-bug | 0/14 | 0/2957 | 0/2 | 1/2: `out` from time 75, RTL 00000110, gates 00000100 | same, same time, same values | 2/4 / 2/4: `r0` (40 time stamps, first at 25: 01100000 vs 00100000) and `r2` (first at 55) differ, in both flows, same values |
+| counter-noreset | 0/1, `q` x to the end | 0/132 | 0/1, `q` x to the end | 0/1, `q` x to the end (listed as a warning) | same | no register apart from `q` |
 
-Verdict: **match** on all 8 pairs of files. "Signals compared" counts the testbench and design signals and also the signals inside every cell model; all of them agree at every time step. The negative control: the page code reports the seeded fault in the counter (`q` is `1001` where the RTL has `0001` from time 15), and native Icarus gives exactly the same wrong values (0 differences between the two gate runs).
+Verdicts:
+- **Match:** A, C, D, the E and F fault lists and the H / I lists, on all 6 cases. A seeded fault is found at the same time with the same values in the browser and in the native flow, in an output and (tiny8-bug) in internal registers.
+- **No-reset case:** RTL and gates are both still unknown (x) at the end, in all four runs. Since x equals x, this is no proof of anything; `diffVcd` lists it as "unknown at the end" (a warning) instead of a clean match. Nothing is claimed about real silicon.
+- **Reset pulse (x at time 0):** with reset pulsed 1 to 0 at time 2, RTL and gates agree from time 0 on in all the clean cases; the earlier "x against 0 at time 0" differences came from reset being low from time 0 in the first testbenches.
+- **Verilator RTL vs Icarus RTL (B): differs, explained.** Verilator has no x, so unknown starts as 0. shreg4 `dout` and `s`, counter `q` and 14 signals of tiny8 differ at time 0 only (RTL x, Verilator 0); counter-noreset `q` differs at 41 time stamps (Icarus x for the whole run, Verilator counts 0, 1, 2...). Raw lines: `logs/gls-native-compare.txt` column B.
+- **Verilator on the gate netlist (G): runs, but not usable as a check.** With the PDK files as shipped Verilator 5.046 stops (`%Error-UNSUPPORTED ... gf180mcu_fd_sc_mcu7t5v0.v:13625: Strength specifier on this gate type`, `buf (weak0, weak1)`; same error with `-v`). With that one strength specifier removed in a copy it compiles and runs. Compared with native Icarus on the same LibreLane netlist: counter, tiny8 and tiny8-bug differ only at time 0 (x against the start value, ends equal); counter-noreset differs at 41 time stamps (2-state); **shreg4 `dout` differs at 20 time stamps until time 425**: the Verilator run shows the data 30 time units (three clocks) earlier than Icarus and than the RTL, which looks like the flip-flops passing data through in one clock edge (a race between the models' internal assignments). We did not find the exact cause. So Verilator was not used to confirm the gate results.
+- **Cell counts differ** (counter 13 vs 12, tiny8 236 vs 287): LibreLane's Yosys step and the browser script map slightly differently. Both netlists give the same outputs in these testbenches; this does not show they are equivalent for all inputs (that is the LEC section).
 
-What the Studio page itself shows for these runs (RTL against gates, in the browser): counter 0 of 6 signals differ; shreg4 2 of 10 (`dout`) and tiny8 6 of 10 (`instr`, `pc`, `out`) differ at time 0 only. At time 0 the RTL signals are still unknown (x) and the gates already show 0, most likely because the testbench starts with the reset low and there is no falling edge to trigger the reset in the RTL. Native Icarus shows the same x at time 0 in the RTL file, so this is the simulator's rule and not a browser difference; the page's hint text for this case says the signal is unknown until reset.
+**Run time** (one run each in ms, a shared machine, so rough; native numbers include loading the full PDK model file, the browser numbers are Node + WebAssembly with a cold start for the first case):
+| Case | Browser RTL | Browser gates | Icarus RTL | Icarus gates (LibreLane netlist) | Icarus gates (browser netlist) | Verilator RTL | Verilator gates |
+|---|---|---|---|---|---|---|---|
+| shreg4 | 294 | 436 | 25 | 49 | 47 | 11 | 7 |
+| counter | 136 | 305 | 13 | 48 | 43 | 7 | 9 |
+| counter-bug | 134 | 302 | 13 | 50 | 42 | 9 | 7 |
+| counter-noreset | 132 | 317 | 15 | 45 | 46 | 9 | 8 |
+| tiny8 | 151 | 724 | 15 | 95 | 93 | 8 | 11 |
+| tiny8-bug | 146 | 741 | 13 | 107 | 82 | 8 | 9 |
 
-**In a page.** Studio in Edge (Playwright, `msedge`, the page served from the repo's `web/`, `?mock`), example design `counter`, stage "Gate-level simulation (early)" ticked, Run: the stage passed, "RTL and gates match on all 8 shared signals", RTL run 55 ms, gate run 358 ms, no console errors. Screenshot:
+The browser is 5 to 10 times slower than native Icarus (and tens of times slower than Verilator, whose compile step is not counted); still under a second here.
 
-![Studio GLS tab, counter, Edge](img/gls-counter.png)
+![Raw output of the comparison script](img/gls-native-compare.png)
+
+Earlier screenshot of the page itself (taken before the counting fixes; it says "8 shared signals" and will say fewer now): ![Studio GLS tab, counter, Edge](img/gls-counter.png). No new in-page screenshot was taken in #243.
 
 **What is NOT validated.**
-- Timing: the models used are zero delay on both sides. The PDK models with their `specify` blocks (real delays, setup and hold checks, `notifier`) were not run. Setup and hold violations are not modelled in the page.
-- Only 3 designs, all with simple clocks and one async or one sync reset; no latches, no multi-clock design, no X-propagation test beyond time 0, no `$random` testbench.
-- Different Icarus builds on the two sides (14.0 devel, the WebAssembly one has no recorded commit). The values were the same, but a corner case of Icarus is not excluded.
-- The stage's hint texts and the "Show logic" cone view are not part of this comparison.
-- The page text of the stage still says "Not validated against a native flow yet"; it should change once this section is accepted (not changed here).
-- One Edge run on the `counter` example; the other designs were not clicked through in a page.
+- Timing: both sides are zero delay. The models' `specify` blocks, SDF, setup and hold checks were not run.
+- Verilator on gates (does not match Icarus on shreg4; cause not found).
+- 3 designs and 3 derived cases only: no latches, no multi-clock design, no `$random` testbench, no tri-state or power-pin models; one seeded fault per design, one kind (an inverter on a flop D input).
+- The browser Icarus (commit c7530db inside the `.wasm`) and the native one (9b0d46b4) are different builds; the values were the same, but a corner case is not excluded. `web/vendor/icarus/SOURCE.md` does not record c7530db (deferred; outside this change).
+- `@yowasp/yosys` is not declared in a `package.json`; the build step needs it installed by hand (deferred).
+- The two netlists were compared at the outputs and in the registers, with these testbenches, not for all inputs.
+- Studio's page: in Edge, `counter` (earlier, before the fixes) and `counter10` (#243) were run with Run All; on `counter10` the GLS headline reads "RTL and gates match on all 1 shared signal" (the singular, after the fix in this change). The warning cases (x at the end, different run lengths) were not clicked through in a page. The stage text still says "Not validated against a native flow yet".
+- Only the `counter` example was clicked through in a page (before the fixes).
 
-## 24. Equivalence check (LEC) in Studio (early, issue #189)
+## 24. Equivalence check (LEC) in Studio (early, issues #189, #244)
 
-**Claimed:** on two small designs the browser proves the synthesized netlist equal to the RTL, and on two netlists with one gate changed it finds the difference. Native Yosys (two ways of reading the cell functions) and EQY give the same verdicts on all four. On the 48-flip-flop CPU (tiny8) the browser stage gives no verdict at all in 1000 seconds; this is a recorded limit (issue #200), not a pass. **Update:** #200 was fixed on main in commit 28fda34 (2026-11-22, internal registers are now paired by name); its message reports tiny8 proven in 2.5 s, and sections 28 and 29 show `proven` for tiny8 on sky130A and ihp-sg13g2. The numbers in the table below were measured before that fix. **Re-run 2026-11-23:** gf180mcuD tiny8 is now `proven` for the equivalence step in the browser (Node WebAssembly, 48 of 48 points, 3.2 s; `lec.selftest.mjs` PASS) and in native Yosys 0.64 (same `equiv.ys`, our models: 48 of 48, real 3.2 s; PDK liberty variant: 48 of 48). Logs in `logs/lec-tiny8-2026-11-23/`. Only the equivalence step was re-run on tiny8: the miter and bounded steps, EQY, and the tiny8-bug case after the fix were not.
+**Claimed:** Studio's stage "Equivalence check (early)" says "proven" only for a netlist that matches the RTL for every input sequence, says "differs" with a counterexample when it finds a difference, and says "bounded" (not proven) when it cannot decide. On 18 cases the browser and native Yosys 0.64 gave the same verdict on every case, with our cell models and with the PDK's liberty file; none of the changed netlists came back "proven". Limits are listed at the end.
 
-**What is checked.** Studio's stage "Equivalence check (early)" (`web/studio/engines/lec-core.js`, `lecRun`) reads the RTL and the Synthesis netlist with the gf180 cell models, then runs, in this order: (1) Yosys `equiv_make / equiv_simple / equiv_induct` (pairs registers and outputs by name); if something is not proven, (2) a miter with `sat -tempinduct` (reset held on cycle 1); if that does not finish a proof, (3) a bounded `sat -seq 40` search, which gives a counterexample or the weaker verdict "bounded". The verdicts are "proven", "differs" or "bounded".
+**What changed because of #244 (read this first).** An adversarial review of the first draft of this section claimed Studio could say "proven" for a wrong netlist. Each claim was turned into a concrete case and run on the code as it was (`web/studio/engines/lec-core.js` at 3e52a3e) before anything was changed:
 
-**Designs.**
-| Case | What it is | Cells (Yosys) |
+| Claim | Concrete case | Old code | Real? |
+|---|---|---|---|
+| Outputs missing, renamed or resized in the netlist are skipped and the rest is called proven | RTL with outputs `q`, `p`; netlist with `p` renamed, `p` dropped, a 4-bit output cut to 2 bits, an input renamed (selftest "port mismatch") | Yosys stops with "Can't match gold port ... to a gate port"; the stage returns that error, never "proven" | **No.** The cases stay as regression tests. |
+| x in the RTL hides differences (`-ignore_gold_x`, undefined start state) | RTL: a flop with no reset that toggles (`q <= ~q`), output `q`; netlist: a flop that holds (`q <= q`) | **"proven"** (miter and induction; the RTL output is never defined, so it is never compared) | **Yes.** |
+| RTL `init` values are ignored | RTL `reg q = 1'b0; q <= q` against a netlist whose flop starts at 1 (a netlist from Studio's synthesis does not carry init values) | **"proven"** by the equiv flow | **Yes** (the RTL then only behaves as written because of its init value). Async reset to 1 against 0 is caught ("differs"), so the async-reset part of the claim is **not** real. |
+| `reset-later` does not test a later reset | the seeded case | the counterexample was at cycle 1 with an undefined bit in the netlist output (`0x00`) | **Yes, the claim about the case is right** (see findings). |
+
+**Fixes (in `lec-core.js`).** After a proof (equiv flow or miter induction) two more checks run, and the verdict stays "proven" only if both pass: (1) the RTL has no `init` attributes (Yosys `select -count a:init` on the elaborated RTL); (2) no RTL output bit can be undefined (x) after the first cycle, checked by a bounded `sat -seq 40` on the RTL alone with reset held on cycle 1 and undefined start state. If either fails, the verdict is "bounded" with a `reason` field ("the RTL sets initial values ..." or "an RTL output can be undefined (x) after reset ..."). The bounded miter search now ignores the first time step (`-prove-skip 1`; this option cannot be combined with `-tempinduct`, so the induction run is unchanged). New regression cases are in `web/studio/engines/lec.selftest.mjs` (all pass; before the change the toggle case and the init case failed). The page (`app.js`) now shows the reason as the headline of such a result ("Bounded, not proven: ..."), and does not print the "no difference in the first N cycles" sentence for it (#244).
+
+**What is checked.** `lec-core.js` (`lecRun`) reads the RTL and the Synthesis netlist with the gf180 cell models and runs, in order: (1) Yosys `equiv_make / equiv_simple / equiv_induct` (registers and outputs paired by name); if something is not proven, (2) a miter with `sat -tempinduct` (reset on cycle 1); if induction does not finish, (3) a bounded `sat -seq 40` search. A "proven" from (1) or (2) goes through the two checks above. Verdicts: "proven", "differs" (counterexample VCD), "bounded" (not a proof).
+
+**Cases (18).** `docs/validation/lec-compare.mjs` (RTL inside the file; tiny8 from `web/problems.js`). "Netlist text change" edits the synthesized netlist; "other RTL" means the gate side is the synthesis of a changed design.
+
+| Case | Gate side | Expected |
 |---|---|---|
-| shreg4 | 4-bit shift register, async reset | 4 |
-| counter | 4-bit counter, sync reset | 13 |
-| counter-bug | counter netlist with its first `xor2` changed to `xnor2` | 13 |
-| tiny8 | the `squeeze-tiny8` CPU | 236 |
-| tiny8-bug | tiny8 netlist with its first `nand2` changed to `nor2` | 236 |
+| shreg4, counter, acnt-asyncrst, intreg, fsm, tiny8 (236 cells), deep-diff-same (8-bit counter, output at q==200) | synthesis of the same RTL | proven (7 cases) |
+| counter-bug / tiny8-bug | first `xor2` to `xnor2` / first `nand2` to `nor2` (netlist text) | differs |
+| swapped-mux-pins / swapped-oai-pins | `I0`,`I1` of a `mux2` / `A1`,`B` of an `oai21` swapped (netlist text) | differs |
+| stuck-const | output bit 0 tied to 0 (other RTL) | differs |
+| wrong-reset-value | one flop resets to 1 instead of 0 (other RTL) | differs |
+| reset-later | reset ignored when the count is 3 (other RTL) | differs (see findings) |
+| seq-3-vs-4-stage | 3-stage against 4-stage delay line | differs |
+| deep-diff-200-vs-201 | output at q==201 instead of 200 (first difference about cycle 200) | not provable; "bounded" expected |
+| unreset-toggle-vs-hold | RTL flop without reset toggles; netlist flop holds (other RTL) | not "proven" |
+| rtl-init-0-vs-1 | RTL init 0 hold; netlist of RTL with init 1 hold | not "proven" |
 
-The changed gates are edits of the netlist text (`lec-compare.mjs`). A changed gate could be hidden by other logic; both changes here are visible at the outputs, as the results show.
+**How our browser flow was run.** `lec-core.js` with `@yowasp/yosys` 0.68.1207 (WebAssembly) under Node, one process per case, from a folder where `node_modules/@yowasp/yosys` resolves: `node <repo>/docs/validation/lec-compare.mjs build <outdir> <case>`. Cell models: `web/vendor/gf180mcu/sim-7b70722/gf180mcu_fd_sc_mcu7t5v0.yosys.v` (UDPs rewritten, see its `SOURCE.md`). The same code Studio runs; the page itself was not clicked for the new cases.
 
-**How our browser flow was run.** The Studio code (`lec-core.js`, `lecRun`) with Yosys `@yowasp/yosys` 0.68.1207 in WebAssembly, under Node, one process per case. The cell models are `web/vendor/gf180mcu/sim-7b70722/gf180mcu_fd_sc_mcu7t5v0.yosys.v` (the PDK's functional models with the four UDP primitives rewritten as ordinary modules; `SOURCE.md` there). Script: `node docs/validation/lec-compare.mjs build <outdir> [case]`; it also writes, for each case, the exact Yosys scripts the code uses.
+**How the traditional flow was run.** Container `gf180`, image `hpretl/iic-osic-tools:chipathon26` (digest `sha256:b3a754709b6d...a9b4`), Yosys 0.64 (git 6d2c445ae), EQY and SBY from `/foss/tools/bin`, Yices 2.7.0, Icarus 14.0. `LIM=300 bash docs/validation/lec-compare.sh <outdir>` (one case at a time, 300 s per step; takes the docker lock; links the EQY plug-ins first) runs, per case:
+1. the page's scripts (`equiv.ys`, `miter_ind.ys`, `miter_bmc.ys`) in native Yosys with the same models file, plus the two post-proof checks (`init.ys`, `defined.ys`), decided with the same rules as `lecRun`;
+2. the same with `read_liberty -overwrite -ignore_miss_func -ignore_miss_dir -setattr liberty_cell gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00.lib` instead of our models;
+3. `eqy -f <case>.eqy` (RTL gold; netlist plus liberty gate; strategy `sby`, depth 5, engine `smtbmc yices`; no `flatten` in the config, so the liberty cells stay as sub-modules and EQY partitions on outputs only; a tuned EQY setup was not tried).
+EQY needed the plug-ins `eqy_combine.so`, `eqy_partition.so`, `eqy_recode.so` linked from `/foss/tools/yosys/share/yosys/plugins/` into `/foss/tools/bin/` (container install detail).
+Counterexample replay: `docs/validation/lec-replay.mjs gen` writes, per native `cex_x.vcd`, a testbench that drives the RTL and the netlist (with our models file) with the same inputs; `iverilog`/`vvp` prints both outputs; `report` finds the first step where both are known and differ. The browser and native verdicts are not fully independent: the native side runs the scripts `lec-core.js` writes and uses its parsers; only Yosys's engine version and the cell-function source (models file or liberty) differ, and the replay (Icarus, event simulation) is independent of the SAT engine but uses our models file.
 
-**How the traditional flow was run.** Image `hpretl/iic-osic-tools:chipathon26`, native Yosys 0.64 (git 6d2c445ae). Three ways, all in `docs/validation/lec-compare.sh`:
-1. The same scripts as the page (equiv, miter with induction, bounded miter), same netlist, same models file. This isolates the Yosys version (0.64 against 0.68.1207).
-2. The same scripts, but the cell functions come from the PDK's own liberty file (`read_liberty -overwrite -ignore_miss_func -ignore_miss_dir -setattr liberty_cell gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00.lib`) instead of our models file. This is independent of our model rewrite.
-3. EQY (`eqy`, SBY 0.64) with RTL as gold and netlist plus liberty as gate, strategy `sby`, depth 5, engine `smtbmc yices`.
-The container `gf180` would not start on 2026-11-21 (port 8080 in use), so a second container `gf180v` from the same image was used. EQY did not work as installed: its three plug-in files (`eqy_combine.so`, `eqy_partition.so`, `eqy_recode.so`) are in `/foss/tools/yosys/share/yosys/plugins/` but EQY looks in `/foss/tools/bin/`; they were linked there (as root, in `gf180v` only). The default engine `bitwuzla` in our first EQY file is not installed in the image, so `yices` was used. Both facts are about the container, not about Studio.
+**Numbers.** One run per case. Browser time is the wall time of `lecRun` (WebAssembly already loaded); native per-step time was not recorded; EQY is the wall time of `eqy`.
 
-**Numbers.** One run each.
+| Case | Browser | Native Yosys, our models | Native Yosys, PDK liberty | EQY | Icarus replay of the counterexample | Result |
+|---|---|---|---|---|---|---|
+| shreg4 | proven, equiv, 0.3 s | proven, equiv | proven, equiv | PASS, 2 s | n/a | match |
+| counter | proven, equiv, 0.4 s | proven, equiv | proven, equiv | PASS, 1 s | n/a | match |
+| acnt-asyncrst | proven, equiv, 0.3 s | proven, equiv | proven, equiv | PASS, 2 s | n/a | match |
+| intreg | proven, equiv, 0.3 s | proven, equiv | proven, equiv | PASS, 2 s | n/a | match |
+| fsm | proven, miter, 0.9 s | proven, miter | proven, miter | PASS, 1 s | n/a | match |
+| tiny8 | proven, equiv, 48 points, 7.2 s | proven, equiv, 48 points | proven, equiv, 48 points | unknown, 8 s | n/a | match (EQY inconclusive) |
+| deep-diff-same | proven, equiv, 0.5 s | proven, equiv | proven, equiv | unknown, 2 s | n/a | match (EQY inconclusive) |
+| counter-bug | differs, `q` cycle 2, 1.4 s | differs, `q` cycle 2 | differs, `q` cycle 2 | FAIL, 2 s | step 2, `q` 0001 against 1001 | match |
+| tiny8-bug | differs, first listed `pc` cycle 38, 52.0 s | differs, `out` cycle 39 | differs, `pc` cycle 39 | FAIL, 4 s | step 39, `out` 10000100 against 00000100 | verdict match; first listed output and cycle differ by one |
+| swapped-mux-pins | differs, `y` cycle 1, 0.8 s | differs, cycle 1 | differs, cycle 1 | FAIL, 1 s | step 1, `y` 1 against 0 | match |
+| swapped-oai-pins | differs, `y` cycle 1, 0.8 s | differs, cycle 1 | differs, cycle 1 | FAIL, 2 s | step 1, `y` 1 against 0 | match |
+| stuck-const | differs, `y` cycle 2, 2.1 s | differs, cycle 2 | differs, cycle 7 | FAIL, 3 s | step 2, `y` 0001 against 0000 | verdict match; the cycle is the SAT solver's choice |
+| wrong-reset-value | differs, `y` cycle 1, 0.8 s | differs, cycle 1 | differs, cycle 1 | FAIL, 1 s | step 1, `y` 0 against 1 | match |
+| seq-3-vs-4-stage | differs, `y` cycle 4, 0.9 s | differs, cycle 4 | differs, cycle 4 | FAIL, 1 s | step 4, `y` 1 against 0 | match |
+| reset-later | differs, `q` cycle 1, 1.7 s | differs, cycle 1 | differs, cycle 1 | FAIL, 1 s | **no difference in the replay** | verdict match; counterexample not replayable |
+| deep-diff-200-vs-201 | **bounded**, 12.1 s | bounded | bounded | unknown, 1 s | n/a | match; real difference not found |
+| unreset-toggle-vs-hold | **bounded** (RTL output can be undefined), 0.4 s | bounded (x check) | bounded (x check) | **PASS (wrongly)**, 2 s | n/a | match; EQY calls it equivalent |
+| rtl-init-0-vs-1 | **bounded** (RTL init values), 0.3 s | bounded (init check) | bounded (init check) | FAIL, 2 s | step 0, `y` 0 against 1 | match |
 
-| Case | Browser stage | Native Yosys 0.64, same scripts and models | Native Yosys 0.64, PDK liberty | EQY | Result |
-|---|---|---|---|---|---|
-| shreg4 | proven (equiv, 1 point, 0.3 s) | proven (equiv, 1 point) | proven (equiv, 1 point) | PASS | match |
-| counter | proven (equiv, 4 points, 0.2 s) | proven (equiv, 4 points) | proven (equiv, 4 points) | PASS | match |
-| counter-bug | differs at cycle 2, output `q` (1.5 s) | differs at cycle 2, `q` | differs at cycle 2, `q` | FAIL (partition `counter.q`) | match |
-| tiny8-bug | differs at cycle 39, output `out` (77 s) | differs at cycle 39, `out` | differs at cycle 39, first listed output `pc` | FAIL (partition `tiny8.out`) | match on the verdict and the cycle; the liberty variant lists `pc` first instead of `out` at the same cycle |
-| tiny8 | no verdict after 1000 s (stopped) | no verdict: induction and bounded search each stopped after 420 s | no verdict, same stops | ended with an error, not analysed | see below |
-| tiny8, after #200 fix (2026-11-23, equiv step only) | proven (equiv, 48 points, 3.2 s) | proven (equiv, 48 points, 3.2 s) | proven (equiv, 48 points) | not run | match (both proven) |
+![Browser verdicts, 18 cases](img/lec-cases-browser.png)
+![Browser against native, EQY and the Icarus replay](img/lec-cases-native.png)
 
-For tiny8 the first step (equiv) pairs only the 16 output bits (`pc`, `out`) and proves none of them, because the register file (`r0` to `r3`) is not paired by name after synthesis; the induction step that follows then does not finish. Native Yosys behaves the same way on the same script. Reported as issue #200 (the page has no time limit and shows nothing while it runs).
-
-![Browser against native verdicts](img/term-lec.png)
-
-**In a page.** Studio in Edge (Playwright `msedge`, page from the repo's `web/`, `?mock`), example `counter`, stage "Equivalence check (early)" ticked, Run: "Proven: the netlist does the same as your RTL", 4 points matched by name (1.6 s), no console errors. The same page with the cell model of `xnor2` replaced by an OR (intercepted in the browser, so the netlist is untouched but the model is wrong): "The netlist differs from your RTL on 1 output", difference found at cycle 2 (4.6 s), no console errors.
-
-![Studio LEC tab, counter, Edge](img/lec-counter.png)
-![Studio LEC tab, counter with a wrong cell model, Edge](img/lec-counter-seeded.png)
+**Findings.**
+- **Wrong "proven" verdicts that existed before the fix:** two kinds, both from RTL that is not fully defined: (a) an RTL output that never becomes defined (flop without reset) compared as "equal" to anything (case unreset-toggle-vs-hold was "proven"); (b) RTL init values compared against a netlist that cannot carry them (case rtl-init-0-vs-1 was "proven"). Both are now "bounded" with a reason. Port mismatches were never a problem (Yosys stops with an error).
+- **No changed netlist is reported as proven** in the browser (9 changed designs plus the 2 above). All 7 equivalent designs are "proven" in the browser and in both native runs, and none of them trips the new checks.
+- **"Bounded" is the only way a real difference is missed, and it is labelled.** `deep-diff-200-vs-201` differs first at about cycle 200; neither induction nor the 40-cycle search sees it.
+- **`reset-later` does not test a later reset.** The netlist ignores reset when the count is 3, but the first counterexample (browser and native) is at cycle 1: the netlist output is `0x00` because "reset and count is not 3" is undefined at power-up. The verdict "differs" is right (the netlist is not reliably reset from an unknown state, and it also ignores a later reset at count 3), but the counterexample is an undefined-state witness and does not replay in Icarus. A case whose only difference shows after a later reset was not found: any reset-ignoring bug is visible from the unknown starting state first. Not fixed.
+- The same x effect can make an equivalent design with a guard on an unreachable state look different in the miter path; the one such case tried (guard `q != 7` on a counter that wraps at 5) was proven by the equiv flow, so the miter path was not exercised for it.
+- **EQY (depth 5, no flatten, one setup) is not a reference for "proven":** it says unknown on 3 cases (tiny8, deep-diff-same, deep-diff-200-vs-201), and it passes unreset-toggle-vs-hold, which Studio now refuses to call proven. A different EQY setup was not tried.
+- The stuck-const counterexample cycle differs between the three runs (2, 2, 7) and the tiny8-bug first output differs; these are different valid counterexamples, and the replay confirms them.
+- Timing: the new post-proof checks add about 4 s to tiny8 (3.3 s before, 7.2 s here; selftest 11 to 15 s including synthesis). The tiny8-bug miter took 52 s here (80 s on 2026-11-23).
 
 **What is NOT validated.**
-- Larger designs: before the #200 fix tiny8 (236 cells) did not finish and only designs of up to 13 cells had a proof in the browser. After the fix, tiny8 is proven in the equivalence step on gf180mcuD (browser and native, 2026-11-23); the miter and bounded steps on tiny8 were not re-run. There is no time limit in the stage (issue #200).
-- Only two kinds of seeded fault (an xor changed to an xnor, a nand changed to a nor). Not tested: a fault only reachable after a long sequence, a flip-flop with the wrong reset, a clock-enable or latch fault, a wrong reset polarity.
-- The "bounded" verdict was not produced by any case here.
-- The model rewrite for Yosys (`gf180mcu_fd_sc_mcu7t5v0.yosys.v`) is not compared flop by flop against the PDK's own Icarus models; the liberty run above (same verdicts) is a partial check of it for the two flops used (`dffq`, `dffrnq`) only.
-- Different Yosys versions on the two sides (0.68.1207 and 0.64); same verdicts here.
-- One Edge run per verdict (counter); the other cases were not clicked through in a page. Counterexample waveforms and the "Show logic" view are not compared.
-- The page text still says "Not validated against a native flow yet"; it should change once this section is accepted (not changed here).
+- The Studio page for the new cases: the reason headline was not clicked through for the 18 cases (the Edge run in section 23 is `counter10`, where the result is "proven"). Counterexample waveforms in Surfer and "Show logic" are not compared.
+- Designs larger than tiny8 (236 cells), memories, tri-states and `z`, latches, multiple or gated clocks. Only gf180mcuD and the cells these designs produce.
+- Differences that need more than 40 cycles. The x check is itself a 40-cycle search, not a proof.
+- Reset beyond the first cycle: reset is forced only on cycle 1; a design whose reset port is not named like `rst`, `reset`, `rst_n`, `nrst` gets none.
+- RTL that uses x as an intended don't-care: it now gives "bounded" whenever an output can be x after reset, even if the netlist is right.
+- Native per-step time; different Yosys versions (0.68.1207 and 0.64); one run per case.
+- The cell-model rewrite for Yosys against the PDK's own Icarus models (only the liberty variant checks it, and the replay uses the rewritten models).
+- The page text still says "Not validated against a native flow yet"; change it once this section is accepted (not changed here).
+
+Reproduce: `docs/validation/lec-compare.mjs` (build, compare), `lec-compare.sh`, `lec-replay.mjs`, `lec-image.py`; probe script of the claims `logs/lec-244/probe-claims.mjs`; logs in `docs/validation/logs/lec-244/` (long Yosys logs cut to their last 80 lines); selftest `node web/studio/engines/lec.selftest.mjs` (ALL OK).
 
 ## 25. OpenSTA and OpenROAD on two bigger open designs, one with two clocks (issue #192; extends sections 4 and 8.x)
 

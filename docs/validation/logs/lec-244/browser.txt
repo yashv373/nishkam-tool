@@ -1,0 +1,18 @@
+shreg4 {"verdict":"proven","method":"equiv","points":4,"proven":4,"unproven":[],"ms":321}
+counter {"verdict":"proven","method":"equiv","points":4,"proven":4,"unproven":[],"ms":355}
+tiny8 {"verdict":"proven","method":"equiv","points":48,"proven":48,"unproven":[],"ms":7186}
+counter-bug {"verdict":"differs","method":"miter","points":4,"proven":3,"unproven":["q[3]"],"firstDiff":"q cycle 2","ms":1380}
+tiny8-bug {"verdict":"differs","method":"miter","points":48,"proven":35,"unproven":["pc[7]","pc[6]","pc[5]","pc[4]","pc[3]","pc[2]","pc[1]","pc[0]","out[7]","r0[7]","r3[7]","r1[7]","r2[7]"],"firstDiff":"pc cycle 38","ms":51999}
+fsm {"verdict":"proven","method":"miter","points":3,"proven":0,"unproven":["y","st[0]","st[1]"],"ms":940}
+acnt-asyncrst {"verdict":"proven","method":"equiv","points":3,"proven":3,"unproven":[],"ms":347}
+intreg {"verdict":"proven","method":"equiv","points":2,"proven":2,"unproven":[],"ms":274}
+stuck-const {"verdict":"differs","method":"miter","points":8,"proven":7,"unproven":["y[0]"],"firstDiff":"y cycle 2","ms":2147}
+wrong-reset-value {"verdict":"differs","method":"miter","points":2,"proven":1,"unproven":["y"],"firstDiff":"y cycle 1","ms":777}
+reset-later {"verdict":"differs","method":"miter","points":4,"proven":3,"unproven":["q[2]"],"firstDiff":"q cycle 1","ms":1656}
+seq-3-vs-4-stage {"verdict":"differs","method":"miter","points":4,"proven":3,"unproven":["y"],"firstDiff":"y cycle 4","ms":900}
+deep-diff-200-vs-201 {"verdict":"bounded","method":"miter","points":9,"proven":8,"unproven":["y"],"ms":12113}
+deep-diff-same {"verdict":"proven","method":"equiv","points":9,"proven":9,"unproven":[],"ms":474}
+swapped-mux-pins {"verdict":"differs","method":"miter","points":1,"proven":0,"unproven":["y"],"firstDiff":"y cycle 1","ms":776}
+swapped-oai-pins {"verdict":"differs","method":"miter","points":1,"proven":0,"unproven":["y"],"firstDiff":"y cycle 1","ms":793}
+unreset-toggle-vs-hold {"verdict":"bounded","method":"miter","points":1,"proven":0,"unproven":["y"],"reason":"an RTL output can be undefined (x) after reset, and x in the RTL is skipped by the compare, so it could hide a difference","ms":448}
+rtl-init-0-vs-1 {"verdict":"bounded","method":"equiv","points":1,"proven":1,"unproven":[],"reason":"the RTL sets initial values (1 init attributes) that the gate netlist does not carry","ms":290}

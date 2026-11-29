@@ -1,0 +1,23 @@
+EQY 11:08:39 [unresettogglevshold] read_gold: starting process "yosys -ql unresettogglevshold/gold.log unresettogglevshold/gold.ys"
+EQY 11:08:40 [unresettogglevshold] read_gold: finished (returncode=0)
+EQY 11:08:40 [unresettogglevshold] read_gate: starting process "yosys -ql unresettogglevshold/gate.log unresettogglevshold/gate.ys"
+EQY 11:08:40 [unresettogglevshold] read_gate: finished (returncode=0)
+EQY 11:08:40 [unresettogglevshold] combine: starting process "yosys -ql unresettogglevshold/combine.log unresettogglevshold/combine.ys"
+EQY 11:08:40 [unresettogglevshold] combine: finished (returncode=0)
+EQY 11:08:40 [unresettogglevshold] partition: starting process "cd unresettogglevshold; yosys -ql partition.log partition.ys"
+EQY 11:08:40 [unresettogglevshold] partition: finished (returncode=0)
+EQY 11:08:40 [unresettogglevshold] Warning: Partition t.y contains 1 unused gate inputs.
+EQY 11:08:40 [unresettogglevshold] run: starting process "make -C unresettogglevshold -f strategies.mk"
+EQY 11:08:40 [unresettogglevshold] run: make: Entering directory '/tmp/nishkam_lec/unreset-toggle-vs-hold/unresettogglevshold'
+EQY 11:08:40 [unresettogglevshold] run: Running strategy 'sby' on 't.y'..
+EQY 11:08:41 [unresettogglevshold] run: Proved equivalence of partition 't.y' using strategy 'sby'
+EQY 11:08:41 [unresettogglevshold] run: make -f strategies.mk summary
+EQY 11:08:41 [unresettogglevshold] run: make[1]: Entering directory '/tmp/nishkam_lec/unreset-toggle-vs-hold/unresettogglevshold'
+EQY 11:08:41 [unresettogglevshold] run: make[1]: Leaving directory '/tmp/nishkam_lec/unreset-toggle-vs-hold/unresettogglevshold'
+EQY 11:08:41 [unresettogglevshold] run: make: Leaving directory '/tmp/nishkam_lec/unreset-toggle-vs-hold/unresettogglevshold'
+EQY 11:08:41 [unresettogglevshold] run: finished (returncode=0)
+EQY 11:08:41 [unresettogglevshold] Successfully proved equivalence of partition t.y
+EQY 11:08:41 [unresettogglevshold] Successfully proved designs equivalent
+EQY 11:08:41 [unresettogglevshold] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 11:08:41 [unresettogglevshold] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 11:08:41 [unresettogglevshold] DONE (PASS, rc=0)

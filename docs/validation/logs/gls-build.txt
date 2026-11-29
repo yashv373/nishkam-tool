@@ -1,0 +1,8 @@
+shreg4 cells 4 | ours RTL vs gate in the page code: 0 differ of 1 | RTL ms 294 gate ms 436 | unknown at end 0 | end times 440/440
+counter cells 13 | ours RTL vs gate in the page code: 0 differ of 1 | RTL ms 136 gate ms 305 | unknown at end 0 | end times 332/332
+counter-bug fault: inverter inserted on the D input of the flop with Q = q[1] (D net _2_)
+counter-bug cells 13 | ours RTL vs gate in the page code: 1 differ of 1 | RTL ms 134 gate ms 302 | unknown at end 0 | end times 332/332
+counter-noreset cells 13 | ours RTL vs gate in the page code: 0 differ of 1 | RTL ms 132 gate ms 317 | unknown at end 1 | end times 400/400
+tiny8 cells 236 | ours RTL vs gate in the page code: 0 differ of 2 | RTL ms 151 gate ms 724 | unknown at end 0 | end times 836/836
+tiny8-bug fault: inverter inserted on the D input of the flop with Q = r0[1] (D net _72_)
+tiny8-bug cells 236 | ours RTL vs gate in the page code: 1 differ of 2 | RTL ms 146 gate ms 741 | unknown at end 0 | end times 836/836

@@ -1,0 +1,1 @@
+{"verdict":"bounded","method":"miter","points":1,"proven":0,"unproven":["y"],"reason":"an RTL output can be undefined (x) after reset, and x in the RTL is skipped by the compare, so it could hide a difference","ms":448}

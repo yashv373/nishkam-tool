@@ -1,0 +1,22 @@
+EQY 10:46:45 [swappedmuxpins] read_gold: starting process "yosys -ql swappedmuxpins/gold.log swappedmuxpins/gold.ys"
+EQY 10:46:45 [swappedmuxpins] read_gold: finished (returncode=0)
+EQY 10:46:45 [swappedmuxpins] read_gate: starting process "yosys -ql swappedmuxpins/gate.log swappedmuxpins/gate.ys"
+EQY 10:46:45 [swappedmuxpins] read_gate: finished (returncode=0)
+EQY 10:46:45 [swappedmuxpins] combine: starting process "yosys -ql swappedmuxpins/combine.log swappedmuxpins/combine.ys"
+EQY 10:46:45 [swappedmuxpins] combine: finished (returncode=0)
+EQY 10:46:45 [swappedmuxpins] partition: starting process "cd swappedmuxpins; yosys -ql partition.log partition.ys"
+EQY 10:46:45 [swappedmuxpins] partition: finished (returncode=0)
+EQY 10:46:45 [swappedmuxpins] run: starting process "make -C swappedmuxpins -f strategies.mk"
+EQY 10:46:45 [swappedmuxpins] run: make: Entering directory '/tmp/nishkam_lec/swapped-mux-pins/swappedmuxpins'
+EQY 10:46:45 [swappedmuxpins] run: Running strategy 'sby' on 'pin.y'..
+EQY 10:46:46 [swappedmuxpins] run: Could not prove equivalence of partition 'pin.y' using strategy 'sby': partitions not equivalent
+EQY 10:46:46 [swappedmuxpins] run: make -f strategies.mk summary
+EQY 10:46:46 [swappedmuxpins] run: make[1]: Entering directory '/tmp/nishkam_lec/swapped-mux-pins/swappedmuxpins'
+EQY 10:46:46 [swappedmuxpins] run: make[1]: Leaving directory '/tmp/nishkam_lec/swapped-mux-pins/swappedmuxpins'
+EQY 10:46:46 [swappedmuxpins] run: make: Leaving directory '/tmp/nishkam_lec/swapped-mux-pins/swappedmuxpins'
+EQY 10:46:46 [swappedmuxpins] run: finished (returncode=0)
+EQY 10:46:46 [swappedmuxpins] Warning: Failed to prove equivalence for 1/1 partitions:
+EQY 10:46:46 [swappedmuxpins] Failed to prove equivalence of partition pin.y
+EQY 10:46:46 [swappedmuxpins] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:46 [swappedmuxpins] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:46 [swappedmuxpins] DONE (FAIL, rc=2)

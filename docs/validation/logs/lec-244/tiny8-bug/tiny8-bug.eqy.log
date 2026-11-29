@@ -1,0 +1,25 @@
+EQY 10:48:13 [tiny8bug] read_gold: starting process "yosys -ql tiny8bug/gold.log tiny8bug/gold.ys"
+EQY 10:48:13 [tiny8bug] read_gold: finished (returncode=0)
+EQY 10:48:13 [tiny8bug] read_gate: starting process "yosys -ql tiny8bug/gate.log tiny8bug/gate.ys"
+EQY 10:48:13 [tiny8bug] read_gate: finished (returncode=0)
+EQY 10:48:13 [tiny8bug] combine: starting process "yosys -ql tiny8bug/combine.log tiny8bug/combine.ys"
+EQY 10:48:14 [tiny8bug] combine: finished (returncode=0)
+EQY 10:48:14 [tiny8bug] partition: starting process "cd tiny8bug; yosys -ql partition.log partition.ys"
+EQY 10:48:14 [tiny8bug] partition: finished (returncode=0)
+EQY 10:48:14 [tiny8bug] run: starting process "make -C tiny8bug -f strategies.mk"
+EQY 10:48:14 [tiny8bug] run: make: Entering directory '/tmp/nishkam_lec/tiny8-bug/tiny8bug'
+EQY 10:48:14 [tiny8bug] run: Running strategy 'sby' on 'tiny8.out'..
+EQY 10:48:15 [tiny8bug] run: Could not prove equivalence of partition 'tiny8.out' using strategy 'sby': partitions not equivalent
+EQY 10:48:15 [tiny8bug] run: Running strategy 'sby' on 'tiny8.pc'..
+EQY 10:48:17 [tiny8bug] run: Could not prove equivalence of partition 'tiny8.pc' using strategy 'sby': partitions not equivalent
+EQY 10:48:17 [tiny8bug] run: make -f strategies.mk summary
+EQY 10:48:17 [tiny8bug] run: make[1]: Entering directory '/tmp/nishkam_lec/tiny8-bug/tiny8bug'
+EQY 10:48:17 [tiny8bug] run: make[1]: Leaving directory '/tmp/nishkam_lec/tiny8-bug/tiny8bug'
+EQY 10:48:17 [tiny8bug] run: make: Leaving directory '/tmp/nishkam_lec/tiny8-bug/tiny8bug'
+EQY 10:48:17 [tiny8bug] run: finished (returncode=0)
+EQY 10:48:17 [tiny8bug] Warning: Failed to prove equivalence for 2/2 partitions:
+EQY 10:48:17 [tiny8bug] Failed to prove equivalence of partition tiny8.pc
+EQY 10:48:17 [tiny8bug] Failed to prove equivalence of partition tiny8.out
+EQY 10:48:17 [tiny8bug] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+EQY 10:48:17 [tiny8bug] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:03 (3)
+EQY 10:48:17 [tiny8bug] DONE (FAIL, rc=2)

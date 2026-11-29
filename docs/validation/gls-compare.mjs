@@ -3,6 +3,7 @@
 //   bash <repo>/docs/validation/gls-compare.sh <outdir>           native side: same netlist + testbench, native Icarus, the PDK's own models
 //   node <repo>/docs/validation/gls-compare.mjs compare <outdir>  value-by-value comparison of the VCD files
 import fs from "node:fs";
+import { seedFault } from "./gls-fault.mjs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 const [, , phase, out] = process.argv;
@@ -12,13 +13,13 @@ const { parseVcd, diffVcd, glsRun } = await import(E("gls-core.js"));
 export const DESIGNS = {
   shreg4: {
     v: "module shreg4(input clk, rst_n, din, output dout); reg [3:0] s; always @(posedge clk or negedge rst_n) if (!rst_n) s <= 0; else s <= {s[2:0], din}; assign dout = s[3]; endmodule\n",
-    tb: `module tb; reg clk = 0, rst_n = 0, din = 0; wire dout;
+    tb: `module tb; reg clk = 0, rst_n = 1, din = 0; wire dout;
   shreg4 dut(.clk(clk), .rst_n(rst_n), .din(din), .dout(dout));
   always #5 clk = ~clk;
   reg [31:0] pat = 32'b1011_0010_1110_0001_0110_1001_1100_0101;
   integer i;
   initial begin $dumpfile("d.vcd"); $dumpvars(0, tb);
-    #17 rst_n = 1;
+    #2 rst_n = 0; #15 rst_n = 1;   // reset pulses 1 to 0 so an async reset sees a falling edge
     for (i = 0; i < 32; i = i + 1) begin @(negedge clk); din = pat[i]; end
     #12 rst_n = 0; #7 rst_n = 1;
     for (i = 0; i < 8; i = i + 1) begin @(negedge clk); din = ~din; end
@@ -36,9 +37,16 @@ endmodule
 endmodule
 `,
   },
-  "counter-bug": { top: "counter", bug: ["xor2", "xnor2", "Z", "ZN"], get v() { return DESIGNS.counter.v; }, get tb() { return DESIGNS.counter.tb; } },   // counter with one xor2 in its netlist swapped for xnor2 (negative control)
+  "counter-bug": { top: "counter", fault: "q[1]", get v() { return DESIGNS.counter.v; }, get tb() { return DESIGNS.counter.tb; } },   // counter netlist with an inverter on the D pin of the q[1] flop (not the MSB)
+  // reset never asserted: flops start unknown (x), a classic gate-level difference (added for #243)
+  "counter-noreset": { top: "counter", get v() { return DESIGNS.counter.v; }, tb: `module tb; reg clk = 0, rst = 0; wire [3:0] q;
+  counter dut(.clk(clk), .rst(rst), .q(q));
+  always #5 clk = ~clk;
+  initial begin $dumpfile("d.vcd"); $dumpvars(0, tb); #400 $finish; end
+endmodule
+` },
   tiny8: {
-    tb: `module tb; reg clk = 0, rst_n = 0; reg [15:0] instr; wire [7:0] pc, out;
+    tb: `module tb; reg clk = 0, rst_n = 1; reg [15:0] instr; wire [7:0] pc, out;
   tiny8 dut(.clk(clk), .rst_n(rst_n), .instr(instr), .pc(pc), .out(out));
   always #5 clk = ~clk;
   // program: r0=6, r1=1, r2=0; loop: r2+=r0, r0-=r1, out=r2, jnz r0 loop (pc 3)
@@ -48,10 +56,11 @@ endmodule
     8'd6: instr = 16'h4003;  default: instr = 16'h0000;
   endcase
   initial begin $dumpfile("d.vcd"); $dumpvars(0, tb);
-    #23 rst_n = 1; #600 rst_n = 0; #13 rst_n = 1; #200 $finish; end
+    #2 rst_n = 0; #21 rst_n = 1; #600 rst_n = 0; #13 rst_n = 1; #200 $finish; end
 endmodule
 `,
   },
+  "tiny8-bug": { top: "tiny8", fault: "r0[1]", get v() { return DESIGNS.tiny8.v; }, get tb() { return DESIGNS.tiny8.tb; } },   // inverter on the D pin of the r0[1] flop (internal register)
 };
 
 if (phase === "build") {
@@ -66,13 +75,13 @@ if (phase === "build") {
     const dn = d.top || top, s = await Y.handle({ mode: "synth", files: { [dn + ".v"]: d.v }, options: { top: dn } }, nop);
     if (!s.ok) throw new Error("synth " + top);
     let nl = s.files["netlist.v"];
-    if (d.bug) { const [from, to, pf, pt] = d.bug, re = new RegExp("(gf180mcu_fd_sc_mcu7t5v0__)" + from + "(_\\d+ \\S+ \\([^;]*?)\\." + pf + "\\("); if (!re.test(nl)) throw new Error("no " + from); nl = nl.replace(re, `$1${to}$2.${pt}(`); }
+    if (d.fault) { const f = seedFault(nl, d.fault); nl = f.netlist; console.log(top, "fault:", f.edit); }
     const r = await glsRun({ files: { [dn + ".v"]: d.v, "tb.v": d.tb }, tb: "tb.v", netlist: nl, json: s.files["netlist.json"], models, sim: (f, o) => I.handle({ files: f, options: o }, nop) });
     if (!r.ok) throw new Error(top + ": " + r.summary.error);
     const dir = `${out}/${top}`; fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(`${dir}/${dn}.v`, d.v); fs.writeFileSync(`${dir}/tb.v`, d.tb); fs.writeFileSync(`${dir}/netlist.v`, nl); fs.writeFileSync(`${dir}/top`, dn);
     fs.writeFileSync(`${dir}/ours-rtl.vcd`, r.files["gls/rtl.vcd"]); fs.writeFileSync(`${dir}/ours-gate.vcd`, r.files["gls/gate.vcd"]);
-    console.log(top, "cells", s.summary.cells, "| ours RTL vs gate in the page code:", r.summary.mismatches, "differ of", r.summary.compared, "| gate sim ms", r.summary.msGate);
+    console.log(top, "cells", s.summary.cells, "| ours RTL vs gate in the page code:", r.summary.mismatches, "differ of", r.summary.compared, "| RTL ms", r.summary.msRtl, "gate ms", r.summary.msGate, "| unknown at end", r.summary.unknown.length, "| end times", r.summary.endT.join("/"));
   }
 } else if (phase === "rtlgate") {   // our RTL run against our gate run (what the Studio stage shows)
   for (const top of Object.keys(DESIGNS)) {

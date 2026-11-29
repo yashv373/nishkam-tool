@@ -1,0 +1,22 @@
+EQY 10:45:01 [counterbug] read_gold: starting process "yosys -ql counterbug/gold.log counterbug/gold.ys"
+EQY 10:45:01 [counterbug] read_gold: finished (returncode=0)
+EQY 10:45:01 [counterbug] read_gate: starting process "yosys -ql counterbug/gate.log counterbug/gate.ys"
+EQY 10:45:02 [counterbug] read_gate: finished (returncode=0)
+EQY 10:45:02 [counterbug] combine: starting process "yosys -ql counterbug/combine.log counterbug/combine.ys"
+EQY 10:45:02 [counterbug] combine: finished (returncode=0)
+EQY 10:45:02 [counterbug] partition: starting process "cd counterbug; yosys -ql partition.log partition.ys"
+EQY 10:45:02 [counterbug] partition: finished (returncode=0)
+EQY 10:45:02 [counterbug] run: starting process "make -C counterbug -f strategies.mk"
+EQY 10:45:02 [counterbug] run: make: Entering directory '/tmp/nishkam_lec/counter-bug/counterbug'
+EQY 10:45:02 [counterbug] run: Running strategy 'sby' on 'counter.q'..
+EQY 10:45:02 [counterbug] run: Could not prove equivalence of partition 'counter.q' using strategy 'sby': partitions not equivalent
+EQY 10:45:02 [counterbug] run: make -f strategies.mk summary
+EQY 10:45:02 [counterbug] run: make[1]: Entering directory '/tmp/nishkam_lec/counter-bug/counterbug'
+EQY 10:45:02 [counterbug] run: make[1]: Leaving directory '/tmp/nishkam_lec/counter-bug/counterbug'
+EQY 10:45:02 [counterbug] run: make: Leaving directory '/tmp/nishkam_lec/counter-bug/counterbug'
+EQY 10:45:02 [counterbug] run: finished (returncode=0)
+EQY 10:45:02 [counterbug] Warning: Failed to prove equivalence for 1/1 partitions:
+EQY 10:45:02 [counterbug] Failed to prove equivalence of partition counter.q
+EQY 10:45:02 [counterbug] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:45:02 [counterbug] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:45:02 [counterbug] DONE (FAIL, rc=2)

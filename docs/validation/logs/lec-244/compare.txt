@@ -1,0 +1,18 @@
+shreg4: browser proven (equiv, 4 points) | native, our models: proven (equiv, 4 points) | native, PDK liberty: proven (equiv, 4 points) | EQY: proven
+counter: browser proven (equiv, 4 points) | native, our models: proven (equiv, 4 points) | native, PDK liberty: proven (equiv, 4 points) | EQY: proven
+tiny8: browser proven (equiv, 48 points) | native, our models: proven (equiv, 48 points) | native, PDK liberty: proven (equiv, 48 points) | EQY: unknown
+counter-bug: browser differs (miter, 4 points, first q cycle 2) | native, our models: differs (cycle 2, q) | native, PDK liberty: differs (cycle 2, q) | EQY: not proven
+tiny8-bug: browser differs (miter, 48 points, first pc cycle 38) | native, our models: differs (cycle 39, out) | native, PDK liberty: differs (cycle 39, pc) | EQY: not proven
+fsm: browser proven (miter, 3 points) | native, our models: proven (miter + induction) | native, PDK liberty: proven (miter + induction) | EQY: proven
+acnt-asyncrst: browser proven (equiv, 3 points) | native, our models: proven (equiv, 3 points) | native, PDK liberty: proven (equiv, 3 points) | EQY: proven
+intreg: browser proven (equiv, 2 points) | native, our models: proven (equiv, 2 points) | native, PDK liberty: proven (equiv, 2 points) | EQY: proven
+stuck-const: browser differs (miter, 8 points, first y cycle 2) | native, our models: differs (cycle 2, y) | native, PDK liberty: differs (cycle 7, y) | EQY: not proven
+wrong-reset-value: browser differs (miter, 2 points, first y cycle 1) | native, our models: differs (cycle 1, y) | native, PDK liberty: differs (cycle 1, y) | EQY: not proven
+reset-later: browser differs (miter, 4 points, first q cycle 1) | native, our models: differs (cycle 1, q) | native, PDK liberty: differs (cycle 1, q) | EQY: not proven
+seq-3-vs-4-stage: browser differs (miter, 4 points, first y cycle 4) | native, our models: differs (cycle 4, y) | native, PDK liberty: differs (cycle 4, y) | EQY: not proven
+deep-diff-200-vs-201: browser bounded (miter, 9 points) | native, our models: bounded | native, PDK liberty: bounded | EQY: unknown
+deep-diff-same: browser proven (equiv, 9 points) | native, our models: proven (equiv, 9 points) | native, PDK liberty: proven (equiv, 9 points) | EQY: unknown
+unreset-toggle-vs-hold: browser bounded (miter, 1 points) | native, our models: bounded (proof not trusted: x) | native, PDK liberty: bounded (proof not trusted: x) | EQY: proven
+rtl-init-0-vs-1: browser bounded (equiv, 1 points) | native, our models: bounded (proof not trusted: init) | native, PDK liberty: bounded (proof not trusted: init) | EQY: not proven
+swapped-mux-pins: browser differs (miter, 1 points, first y cycle 1) | native, our models: differs (cycle 1, y) | native, PDK liberty: differs (cycle 1, y) | EQY: not proven
+swapped-oai-pins: browser differs (miter, 1 points, first y cycle 1) | native, our models: differs (cycle 1, y) | native, PDK liberty: differs (cycle 1, y) | EQY: not proven

@@ -1,0 +1,22 @@
+EQY 10:45:56 [deepdiffsame] read_gold: starting process "yosys -ql deepdiffsame/gold.log deepdiffsame/gold.ys"
+EQY 10:45:56 [deepdiffsame] read_gold: finished (returncode=0)
+EQY 10:45:56 [deepdiffsame] read_gate: starting process "yosys -ql deepdiffsame/gate.log deepdiffsame/gate.ys"
+EQY 10:45:56 [deepdiffsame] read_gate: finished (returncode=0)
+EQY 10:45:56 [deepdiffsame] combine: starting process "yosys -ql deepdiffsame/combine.log deepdiffsame/combine.ys"
+EQY 10:45:57 [deepdiffsame] combine: finished (returncode=0)
+EQY 10:45:57 [deepdiffsame] partition: starting process "cd deepdiffsame; yosys -ql partition.log partition.ys"
+EQY 10:45:57 [deepdiffsame] partition: finished (returncode=0)
+EQY 10:45:57 [deepdiffsame] run: starting process "make -C deepdiffsame -f strategies.mk"
+EQY 10:45:57 [deepdiffsame] run: make: Entering directory '/tmp/nishkam_lec/deep-diff-same/deepdiffsame'
+EQY 10:45:57 [deepdiffsame] run: Running strategy 'sby' on 'hit.y'..
+EQY 10:45:57 [deepdiffsame] run: Could not prove equivalence of partition 'hit.y' using strategy 'sby': equivalence unknown
+EQY 10:45:57 [deepdiffsame] run: make -f strategies.mk summary
+EQY 10:45:57 [deepdiffsame] run: make[1]: Entering directory '/tmp/nishkam_lec/deep-diff-same/deepdiffsame'
+EQY 10:45:57 [deepdiffsame] run: make[1]: Leaving directory '/tmp/nishkam_lec/deep-diff-same/deepdiffsame'
+EQY 10:45:57 [deepdiffsame] run: make: Leaving directory '/tmp/nishkam_lec/deep-diff-same/deepdiffsame'
+EQY 10:45:57 [deepdiffsame] run: finished (returncode=0)
+EQY 10:45:57 [deepdiffsame] Warning: Failed to prove equivalence for 1/1 partitions:
+EQY 10:45:57 [deepdiffsame] Failed to prove equivalence of partition hit.y
+EQY 10:45:57 [deepdiffsame] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:45:57 [deepdiffsame] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:45:57 [deepdiffsame] DONE (FAIL, rc=2)

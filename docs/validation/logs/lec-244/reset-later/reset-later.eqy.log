@@ -1,0 +1,22 @@
+EQY 10:46:15 [resetlater] read_gold: starting process "yosys -ql resetlater/gold.log resetlater/gold.ys"
+EQY 10:46:15 [resetlater] read_gold: finished (returncode=0)
+EQY 10:46:15 [resetlater] read_gate: starting process "yosys -ql resetlater/gate.log resetlater/gate.ys"
+EQY 10:46:16 [resetlater] read_gate: finished (returncode=0)
+EQY 10:46:16 [resetlater] combine: starting process "yosys -ql resetlater/combine.log resetlater/combine.ys"
+EQY 10:46:16 [resetlater] combine: finished (returncode=0)
+EQY 10:46:16 [resetlater] partition: starting process "cd resetlater; yosys -ql partition.log partition.ys"
+EQY 10:46:16 [resetlater] partition: finished (returncode=0)
+EQY 10:46:16 [resetlater] run: starting process "make -C resetlater -f strategies.mk"
+EQY 10:46:16 [resetlater] run: make: Entering directory '/tmp/nishkam_lec/reset-later/resetlater'
+EQY 10:46:16 [resetlater] run: Running strategy 'sby' on 'rl.q'..
+EQY 10:46:16 [resetlater] run: Could not prove equivalence of partition 'rl.q' using strategy 'sby': partitions not equivalent
+EQY 10:46:16 [resetlater] run: make -f strategies.mk summary
+EQY 10:46:16 [resetlater] run: make[1]: Entering directory '/tmp/nishkam_lec/reset-later/resetlater'
+EQY 10:46:16 [resetlater] run: make[1]: Leaving directory '/tmp/nishkam_lec/reset-later/resetlater'
+EQY 10:46:16 [resetlater] run: make: Leaving directory '/tmp/nishkam_lec/reset-later/resetlater'
+EQY 10:46:16 [resetlater] run: finished (returncode=0)
+EQY 10:46:16 [resetlater] Warning: Failed to prove equivalence for 1/1 partitions:
+EQY 10:46:16 [resetlater] Failed to prove equivalence of partition rl.q
+EQY 10:46:16 [resetlater] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:16 [resetlater] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:16 [resetlater] DONE (FAIL, rc=2)

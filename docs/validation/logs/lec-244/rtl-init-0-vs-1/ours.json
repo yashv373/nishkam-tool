@@ -1,0 +1,1 @@
+{"verdict":"bounded","method":"equiv","points":1,"proven":1,"unproven":[],"reason":"the RTL sets initial values (1 init attributes) that the gate netlist does not carry","ms":290}

@@ -1,0 +1,9 @@
+inverter inserted on the D input of the flop with Q = q[1] (D net _03_)
+inverter inserted on the D input of the flop with Q = r0[1] (D net _017_)
+shreg4 sim done
+counter sim done
+counter-bug sim done
+counter-noreset sim done
+tiny8 sim done
+tiny8-bug sim done
+exit 0

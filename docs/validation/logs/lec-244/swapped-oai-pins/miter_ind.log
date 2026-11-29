@@ -1,0 +1,1666 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.64 (git sha1 6d2c445ae, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)
+
+-- Executing script file `miter_ind.ys' --
+
+1. Executing Verilog-2005 frontend: pin.v
+Parsing SystemVerilog input from `pin.v' to AST representation.
+Generating RTLIL representation for module `\pin'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \pin
+
+2.2. Analyzing design hierarchy..
+Top module:  \pin
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pin.
+
+4. Executing FLATTEN pass (flatten design).
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pin..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pin..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6. Executing ASYNC2SYNC pass.
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pin..
+Renaming module \pin to \gold.
+
+8. Executing Verilog-2005 frontend: models.v
+Parsing SystemVerilog input from `models.v' to AST representation.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__udp_hn_iq_ff'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__udp_hn_iq_latch'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__udp_n_iq_ff'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__udp_n_iq_latch'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__addf_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__addf_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__addf_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__addf_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__addh_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__addh_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__addh_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__addh_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and2_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and2_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and2_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and2_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and3_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and3_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and3_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and3_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and4_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and4_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and4_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__and4_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__antenna'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__antenna_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi211_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi211_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi211_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi211_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi21_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi21_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi21_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi21_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi221_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi221_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi221_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi221_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi222_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi222_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi222_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi222_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi22_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi22_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi22_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__aoi22_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__buf_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__buf_12'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__buf_16'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__buf_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__buf_20'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__buf_3'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__buf_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__buf_8'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__buf_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__bufz_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__bufz_12'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__bufz_16'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__bufz_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__bufz_3'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__bufz_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__bufz_8'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__bufz_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_12'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_16'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_20'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_3'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_8'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_12'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_16'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_20'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_3'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_8'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnq_func'.
+models.v:541: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:541: Warning: Identifier `\MGM_CLK0' is implicitly declared.
+models.v:541: Warning: Identifier `\MGM_D0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnrnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnrnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnrnq_func'.
+models.v:568: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:568: Warning: Identifier `\MGM_P0' is implicitly declared.
+models.v:568: Warning: Identifier `\MGM_CLK0' is implicitly declared.
+models.v:568: Warning: Identifier `\MGM_D0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_func'.
+models.v:596: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:596: Warning: Identifier `\MGM_C0' is implicitly declared.
+models.v:596: Warning: Identifier `\MGM_P0' is implicitly declared.
+models.v:596: Warning: Identifier `\MGM_CLK0' is implicitly declared.
+models.v:596: Warning: Identifier `\MGM_D0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnsnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnsnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnsnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffnsnq_func'.
+models.v:623: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:623: Warning: Identifier `\MGM_C0' is implicitly declared.
+models.v:623: Warning: Identifier `\MGM_CLK0' is implicitly declared.
+models.v:623: Warning: Identifier `\MGM_D0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffq_func'.
+models.v:648: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:648: Warning: Identifier `\MGM_D0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffrnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffrnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffrnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffrnq_func'.
+models.v:674: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:674: Warning: Identifier `\MGM_P0' is implicitly declared.
+models.v:674: Warning: Identifier `\MGM_D0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffrsnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffrsnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffrsnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffrsnq_func'.
+models.v:701: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:701: Warning: Identifier `\MGM_C0' is implicitly declared.
+models.v:701: Warning: Identifier `\MGM_P0' is implicitly declared.
+models.v:701: Warning: Identifier `\MGM_D0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffsnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffsnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffsnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dffsnq_func'.
+models.v:727: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:727: Warning: Identifier `\MGM_C0' is implicitly declared.
+models.v:727: Warning: Identifier `\MGM_D0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlya_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlya_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlya_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlya_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyb_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyb_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyb_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyb_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyc_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyc_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyc_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyc_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyd_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyd_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyd_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__dlyd_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__endcap'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__endcap_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fill_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fill_16'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fill_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fill_32'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fill_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fill_64'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fill_8'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fill_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_16'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_32'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_64'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_8'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__filltie'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__filltie_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__hold'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__hold_func'.
+models.v:866: Warning: Identifier `\MGM_WB_0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__icgtn_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__icgtn_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__icgtn_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__icgtn_func'.
+models.v:890: Warning: Identifier `\MGM_D0' is implicitly declared.
+models.v:891: Warning: Identifier `\IQ3' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__icgtp_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__icgtp_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__icgtp_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__icgtp_func'.
+models.v:918: Warning: Identifier `\MGM_D0' is implicitly declared.
+models.v:919: Warning: Identifier `\IQ2' is implicitly declared.
+models.v:919: Warning: Identifier `\MGM_EN0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__inv_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__inv_12'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__inv_16'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__inv_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__inv_20'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__inv_3'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__inv_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__inv_8'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__inv_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__invz_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__invz_12'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__invz_16'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__invz_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__invz_3'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__invz_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__invz_8'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__invz_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latq_func'.
+models.v:1035: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:1035: Warning: Identifier `\MGM_D0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latrnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latrnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latrnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latrnq_func'.
+models.v:1060: Warning: Identifier `\IQ2' is implicitly declared.
+models.v:1060: Warning: Identifier `\MGM_C0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latrsnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latrsnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latrsnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latrsnq_func'.
+models.v:1086: Warning: Identifier `\IQ2' is implicitly declared.
+models.v:1086: Warning: Identifier `\MGM_C0' is implicitly declared.
+models.v:1086: Warning: Identifier `\MGM_P0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latsnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latsnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latsnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__latsnq_func'.
+models.v:1111: Warning: Identifier `\IQ2' is implicitly declared.
+models.v:1111: Warning: Identifier `\MGM_P0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__mux2_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__mux2_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__mux2_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__mux2_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__mux4_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__mux4_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__mux4_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__mux4_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand2_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand2_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand2_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand2_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand3_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand3_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand3_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand3_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand4_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand4_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand4_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nand4_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor2_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor2_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor2_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor2_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor3_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor3_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor3_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor3_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor4_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor4_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor4_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__nor4_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai211_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai211_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai211_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai211_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai21_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai21_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai21_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai21_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai221_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai221_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai221_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai221_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai222_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai222_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai222_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai222_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai22_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai22_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai22_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai22_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai31_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai31_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai31_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai31_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai32_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai32_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai32_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai32_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai33_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai33_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai33_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__oai33_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or2_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or2_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or2_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or2_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or3_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or3_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or3_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or3_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or4_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or4_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or4_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__or4_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffq_func'.
+models.v:1685: Warning: Identifier `\MGM_D0' is implicitly declared.
+models.v:1686: Warning: Identifier `\IQ1' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffrnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffrnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffrnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffrnq_func'.
+models.v:1723: Warning: Identifier `\MGM_D0' is implicitly declared.
+models.v:1724: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:1724: Warning: Identifier `\MGM_P0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_func'.
+models.v:1762: Warning: Identifier `\MGM_D0' is implicitly declared.
+models.v:1763: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:1763: Warning: Identifier `\MGM_C0' is implicitly declared.
+models.v:1763: Warning: Identifier `\MGM_P0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffsnq_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffsnq_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffsnq_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__sdffsnq_func'.
+models.v:1800: Warning: Identifier `\MGM_D0' is implicitly declared.
+models.v:1801: Warning: Identifier `\IQ1' is implicitly declared.
+models.v:1801: Warning: Identifier `\MGM_C0' is implicitly declared.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__tieh'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__tieh_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__tiel'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__tiel_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xnor2_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xnor2_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xnor2_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xnor2_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xnor3_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xnor3_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xnor3_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xnor3_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xor2_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xor2_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xor2_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xor2_func'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xor3_1'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xor3_2'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xor3_4'.
+Generating RTLIL representation for module `\gf180mcu_fd_sc_mcu7t5v0__xor3_func'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: netlist.v
+Parsing SystemVerilog input from `netlist.v' to AST representation.
+Generating RTLIL representation for module `\pin'.
+Successfully finished Verilog frontend.
+
+10. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1. Analyzing design hierarchy..
+Top module:  \pin
+Used module:     \gf180mcu_fd_sc_mcu7t5v0__mux2_1
+Used module:         \gf180mcu_fd_sc_mcu7t5v0__mux2_func
+Used module:     \gf180mcu_fd_sc_mcu7t5v0__xor2_1
+Used module:         \gf180mcu_fd_sc_mcu7t5v0__xor2_func
+Used module:     \gf180mcu_fd_sc_mcu7t5v0__oai21_1
+Used module:         \gf180mcu_fd_sc_mcu7t5v0__oai21_func
+Used module:     \gf180mcu_fd_sc_mcu7t5v0__nand2_1
+Used module:         \gf180mcu_fd_sc_mcu7t5v0__nand2_func
+
+10.2. Analyzing design hierarchy..
+Top module:  \pin
+Used module:     \gf180mcu_fd_sc_mcu7t5v0__mux2_1
+Used module:         \gf180mcu_fd_sc_mcu7t5v0__mux2_func
+Used module:     \gf180mcu_fd_sc_mcu7t5v0__xor2_1
+Used module:         \gf180mcu_fd_sc_mcu7t5v0__xor2_func
+Used module:     \gf180mcu_fd_sc_mcu7t5v0__oai21_1
+Used module:         \gf180mcu_fd_sc_mcu7t5v0__oai21_func
+Used module:     \gf180mcu_fd_sc_mcu7t5v0__nand2_1
+Used module:         \gf180mcu_fd_sc_mcu7t5v0__nand2_func
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xor3_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xor3_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xor3_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xor3_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xor2_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xor2_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xnor3_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xnor3_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xnor3_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xnor3_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xnor2_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xnor2_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xnor2_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__xnor2_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__tiel_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__tiel'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__tieh_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__tieh'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffsnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffsnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffsnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffsnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffrnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffrnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffrnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffrnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__sdffq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or4_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or4_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or4_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or4_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or3_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or3_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or3_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or3_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or2_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or2_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or2_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__or2_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai33_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai33_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai33_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai33_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai32_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai32_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai32_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai32_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai31_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai31_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai31_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai31_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai22_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai22_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai22_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai22_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai222_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai222_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai222_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai222_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai221_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai221_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai221_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai221_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai21_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai21_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai211_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai211_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai211_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__oai211_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor4_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor4_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor4_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor4_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor3_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor3_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor3_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor3_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor2_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor2_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor2_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nor2_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nand4_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nand4_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nand4_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nand4_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nand3_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nand3_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nand3_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nand3_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nand2_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__nand2_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__mux4_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__mux4_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__mux4_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__mux4_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__mux2_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__mux2_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latsnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latsnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latsnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latsnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latrsnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latrsnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latrsnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latrsnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latrnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latrnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latrnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latrnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__latq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__invz_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__invz_8'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__invz_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__invz_3'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__invz_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__invz_16'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__invz_12'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__invz_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__inv_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__inv_8'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__inv_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__inv_3'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__inv_20'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__inv_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__inv_16'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__inv_12'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__inv_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__icgtp_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__icgtp_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__icgtp_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__icgtp_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__icgtn_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__icgtn_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__icgtn_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__icgtn_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__hold_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__hold'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__filltie'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_8'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_64'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_32'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fillcap_16'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fill_8'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fill_64'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fill_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fill_32'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fill_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fill_16'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__fill_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__endcap'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyd_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyd_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyd_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyd_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyc_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyc_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyc_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyc_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyb_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyb_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyb_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlyb_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlya_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlya_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlya_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dlya_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffsnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffsnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffsnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffsnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffrsnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffrsnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffrsnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffrsnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffrnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffrnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffrnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffrnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnsnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnsnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnsnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnsnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnrnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnrnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnrnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnq_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnq_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnq_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__dffnq_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_8'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_3'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_20'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_16'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_12'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkinv_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_8'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_3'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_20'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_16'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_12'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__clkbuf_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__bufz_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__bufz_8'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__bufz_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__bufz_3'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__bufz_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__bufz_16'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__bufz_12'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__bufz_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__buf_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__buf_8'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__buf_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__buf_3'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__buf_20'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__buf_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__buf_16'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__buf_12'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__buf_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi22_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi22_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi22_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi22_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi222_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi222_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi222_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi222_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi221_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi221_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi221_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi221_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi21_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi21_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi21_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi21_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi211_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi211_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi211_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__aoi211_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__antenna'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and4_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and4_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and4_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and4_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and3_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and3_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and3_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and3_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and2_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and2_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and2_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__and2_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__addh_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__addh_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__addh_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__addh_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__addf_func'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__addf_4'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__addf_2'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__addf_1'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__udp_n_iq_latch'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__udp_n_iq_ff'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__udp_hn_iq_latch'.
+Removing unused module `\gf180mcu_fd_sc_mcu7t5v0__udp_hn_iq_ff'.
+Removed 289 unused modules.
+
+11. Executing PROC pass (convert processes to netlists).
+
+11.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+11.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+11.4. Executing PROC_INIT pass (extract init attributes).
+
+11.5. Executing PROC_ARST pass (detect async resets in processes).
+
+11.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+11.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+11.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+11.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+11.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+11.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gf180mcu_fd_sc_mcu7t5v0__mux2_1.
+Optimizing module gf180mcu_fd_sc_mcu7t5v0__nand2_1.
+Optimizing module gf180mcu_fd_sc_mcu7t5v0__oai21_func.
+Optimizing module gf180mcu_fd_sc_mcu7t5v0__xor2_func.
+Optimizing module gf180mcu_fd_sc_mcu7t5v0__xor2_1.
+Optimizing module gf180mcu_fd_sc_mcu7t5v0__nand2_func.
+Optimizing module gf180mcu_fd_sc_mcu7t5v0__mux2_func.
+Optimizing module gf180mcu_fd_sc_mcu7t5v0__oai21_1.
+Optimizing module pin.
+
+12. Executing FLATTEN pass (flatten design).
+Deleting now unused module gf180mcu_fd_sc_mcu7t5v0__mux2_1.
+Deleting now unused module gf180mcu_fd_sc_mcu7t5v0__nand2_1.
+Deleting now unused module gf180mcu_fd_sc_mcu7t5v0__oai21_func.
+Deleting now unused module gf180mcu_fd_sc_mcu7t5v0__xor2_func.
+Deleting now unused module gf180mcu_fd_sc_mcu7t5v0__xor2_1.
+Deleting now unused module gf180mcu_fd_sc_mcu7t5v0__nand2_func.
+Deleting now unused module gf180mcu_fd_sc_mcu7t5v0__mux2_func.
+Deleting now unused module gf180mcu_fd_sc_mcu7t5v0__oai21_1.
+<suppressed ~8 debug messages>
+
+13. Executing MEMORY pass.
+
+13.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+13.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+13.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+13.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+13.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+13.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pin..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~1 debug messages>
+
+13.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+13.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+13.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pin..
+
+13.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+13.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+14. Executing ASYNC2SYNC pass.
+
+15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pin..
+Renaming module \pin to \gate.
+
+16. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "gold" and gate cell "gate".
+
+16.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+16.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+17. Executing HIERARCHY pass (managing design hierarchy).
+
+17.1. Analyzing design hierarchy..
+Top module:  \miter
+
+17.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+18. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+No constraints for initial state found.
+
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 9:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 10:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 11:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 12:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 13:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 14:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 15:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 16:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 17:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 18:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 19:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 20:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 21:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 22:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 23:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 24:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 25:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 26:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 27:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 28:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 29:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 30:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 31:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 32:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 33:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 34:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 35:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 36:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 37:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 38:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 39:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 40:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+** Trying induction with length 1 **
+
+Setting up time step 41:
+Final constraint equation: { } = { }
+Import def constraint for this timestep: \in_a
+Import def constraint for this timestep: \in_b
+Import def constraint for this timestep: \in_c
+Import def constraint for this timestep: \in_d
+Import def constraint for this timestep: \in_e
+Imported 40 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+Import show expression: \in_a
+Import show expression: \in_b
+Import show expression: \in_c
+Import show expression: \in_d
+Import show expression: \in_e
+Import show expression: \trigger
+Import show expression: \gate_y
+Import show expression: \gold_y
+
+[base case 1] Solving problem with 20338 variables and 52523 clauses..
+SAT temporal induction proof finished - model found for base case: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Time Signal Name             Dec       Hex           Bin
+  ---- --------------- ----------- --------- -------------
+     1 \gate_y                   0         0             0
+     1 \gold_y                   0         0             0
+     1 \in_a                     1         1             1
+     1 \in_b                     0         0             0
+     1 \in_c                     1         1             1
+     1 \in_d                     0         0             0
+     1 \in_e                     0         0             0
+     1 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+     2 \gate_y                   0         0             0
+     2 \gold_y                   0         0             0
+     2 \in_a                     1         1             1
+     2 \in_b                     0         0             0
+     2 \in_c                     1         1             1
+     2 \in_d                     0         0             0
+     2 \in_e                     0         0             0
+     2 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+     3 \gate_y                   0         0             0
+     3 \gold_y                   0         0             0
+     3 \in_a                     1         1             1
+     3 \in_b                     0         0             0
+     3 \in_c                     1         1             1
+     3 \in_d                     0         0             0
+     3 \in_e                     0         0             0
+     3 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+     4 \gate_y                   0         0             0
+     4 \gold_y                   0         0             0
+     4 \in_a                     1         1             1
+     4 \in_b                     0         0             0
+     4 \in_c                     1         1             1
+     4 \in_d                     0         0             0
+     4 \in_e                     0         0             0
+     4 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+     5 \gate_y                   0         0             0
+     5 \gold_y                   0         0             0
+     5 \in_a                     1         1             1
+     5 \in_b                     0         0             0
+     5 \in_c                     1         1             1
+     5 \in_d                     0         0             0
+     5 \in_e                     0         0             0
+     5 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+     6 \gate_y                   0         0             0
+     6 \gold_y                   0         0             0
+     6 \in_a                     1         1             1
+     6 \in_b                     0         0             0
+     6 \in_c                     1         1             1
+     6 \in_d                     0         0             0
+     6 \in_e                     0         0             0
+     6 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+     7 \gate_y                   0         0             0
+     7 \gold_y                   0         0             0
+     7 \in_a                     1         1             1
+     7 \in_b                     0         0             0
+     7 \in_c                     1         1             1
+     7 \in_d                     0         0             0
+     7 \in_e                     0         0             0
+     7 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+     8 \gate_y                   0         0             0
+     8 \gold_y                   0         0             0
+     8 \in_a                     1         1             1
+     8 \in_b                     0         0             0
+     8 \in_c                     1         1             1
+     8 \in_d                     0         0             0
+     8 \in_e                     0         0             0
+     8 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+     9 \gate_y                   0         0             0
+     9 \gold_y                   0         0             0
+     9 \in_a                     1         1             1
+     9 \in_b                     0         0             0
+     9 \in_c                     1         1             1
+     9 \in_d                     0         0             0
+     9 \in_e                     0         0             0
+     9 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    10 \gate_y                   0         0             0
+    10 \gold_y                   0         0             0
+    10 \in_a                     1         1             1
+    10 \in_b                     0         0             0
+    10 \in_c                     1         1             1
+    10 \in_d                     0         0             0
+    10 \in_e                     0         0             0
+    10 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    11 \gate_y                   0         0             0
+    11 \gold_y                   0         0             0
+    11 \in_a                     1         1             1
+    11 \in_b                     0         0             0
+    11 \in_c                     1         1             1
+    11 \in_d                     0         0             0
+    11 \in_e                     0         0             0
+    11 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    12 \gate_y                   0         0             0
+    12 \gold_y                   0         0             0
+    12 \in_a                     1         1             1
+    12 \in_b                     0         0             0
+    12 \in_c                     1         1             1
+    12 \in_d                     0         0             0
+    12 \in_e                     0         0             0
+    12 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    13 \gate_y                   0         0             0
+    13 \gold_y                   0         0             0
+    13 \in_a                     1         1             1
+    13 \in_b                     0         0             0
+    13 \in_c                     1         1             1
+    13 \in_d                     0         0             0
+    13 \in_e                     0         0             0
+    13 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    14 \gate_y                   0         0             0
+    14 \gold_y                   0         0             0
+    14 \in_a                     1         1             1
+    14 \in_b                     0         0             0
+    14 \in_c                     1         1             1
+    14 \in_d                     0         0             0
+    14 \in_e                     0         0             0
+    14 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    15 \gate_y                   0         0             0
+    15 \gold_y                   0         0             0
+    15 \in_a                     1         1             1
+    15 \in_b                     0         0             0
+    15 \in_c                     1         1             1
+    15 \in_d                     0         0             0
+    15 \in_e                     0         0             0
+    15 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    16 \gate_y                   0         0             0
+    16 \gold_y                   0         0             0
+    16 \in_a                     1         1             1
+    16 \in_b                     0         0             0
+    16 \in_c                     1         1             1
+    16 \in_d                     0         0             0
+    16 \in_e                     0         0             0
+    16 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    17 \gate_y                   0         0             0
+    17 \gold_y                   0         0             0
+    17 \in_a                     1         1             1
+    17 \in_b                     0         0             0
+    17 \in_c                     1         1             1
+    17 \in_d                     0         0             0
+    17 \in_e                     0         0             0
+    17 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    18 \gate_y                   0         0             0
+    18 \gold_y                   0         0             0
+    18 \in_a                     1         1             1
+    18 \in_b                     0         0             0
+    18 \in_c                     1         1             1
+    18 \in_d                     0         0             0
+    18 \in_e                     0         0             0
+    18 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    19 \gate_y                   0         0             0
+    19 \gold_y                   0         0             0
+    19 \in_a                     1         1             1
+    19 \in_b                     0         0             0
+    19 \in_c                     1         1             1
+    19 \in_d                     0         0             0
+    19 \in_e                     0         0             0
+    19 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    20 \gate_y                   0         0             0
+    20 \gold_y                   0         0             0
+    20 \in_a                     1         1             1
+    20 \in_b                     0         0             0
+    20 \in_c                     1         1             1
+    20 \in_d                     0         0             0
+    20 \in_e                     0         0             0
+    20 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    21 \gate_y                   0         0             0
+    21 \gold_y                   0         0             0
+    21 \in_a                     1         1             1
+    21 \in_b                     0         0             0
+    21 \in_c                     1         1             1
+    21 \in_d                     0         0             0
+    21 \in_e                     0         0             0
+    21 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    22 \gate_y                   0         0             0
+    22 \gold_y                   0         0             0
+    22 \in_a                     1         1             1
+    22 \in_b                     0         0             0
+    22 \in_c                     1         1             1
+    22 \in_d                     0         0             0
+    22 \in_e                     0         0             0
+    22 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    23 \gate_y                   0         0             0
+    23 \gold_y                   0         0             0
+    23 \in_a                     1         1             1
+    23 \in_b                     0         0             0
+    23 \in_c                     1         1             1
+    23 \in_d                     0         0             0
+    23 \in_e                     0         0             0
+    23 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    24 \gate_y                   0         0             0
+    24 \gold_y                   0         0             0
+    24 \in_a                     1         1             1
+    24 \in_b                     0         0             0
+    24 \in_c                     1         1             1
+    24 \in_d                     0         0             0
+    24 \in_e                     0         0             0
+    24 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    25 \gate_y                   0         0             0
+    25 \gold_y                   0         0             0
+    25 \in_a                     1         1             1
+    25 \in_b                     0         0             0
+    25 \in_c                     1         1             1
+    25 \in_d                     0         0             0
+    25 \in_e                     0         0             0
+    25 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    26 \gate_y                   0         0             0
+    26 \gold_y                   0         0             0
+    26 \in_a                     1         1             1
+    26 \in_b                     0         0             0
+    26 \in_c                     1         1             1
+    26 \in_d                     0         0             0
+    26 \in_e                     0         0             0
+    26 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    27 \gate_y                   0         0             0
+    27 \gold_y                   0         0             0
+    27 \in_a                     1         1             1
+    27 \in_b                     0         0             0
+    27 \in_c                     1         1             1
+    27 \in_d                     0         0             0
+    27 \in_e                     0         0             0
+    27 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    28 \gate_y                   0         0             0
+    28 \gold_y                   0         0             0
+    28 \in_a                     1         1             1
+    28 \in_b                     0         0             0
+    28 \in_c                     1         1             1
+    28 \in_d                     0         0             0
+    28 \in_e                     0         0             0
+    28 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    29 \gate_y                   0         0             0
+    29 \gold_y                   0         0             0
+    29 \in_a                     1         1             1
+    29 \in_b                     0         0             0
+    29 \in_c                     1         1             1
+    29 \in_d                     0         0             0
+    29 \in_e                     0         0             0
+    29 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    30 \gate_y                   0         0             0
+    30 \gold_y                   0         0             0
+    30 \in_a                     1         1             1
+    30 \in_b                     0         0             0
+    30 \in_c                     1         1             1
+    30 \in_d                     0         0             0
+    30 \in_e                     0         0             0
+    30 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    31 \gate_y                   0         0             0
+    31 \gold_y                   0         0             0
+    31 \in_a                     1         1             1
+    31 \in_b                     0         0             0
+    31 \in_c                     1         1             1
+    31 \in_d                     0         0             0
+    31 \in_e                     0         0             0
+    31 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    32 \gate_y                   0         0             0
+    32 \gold_y                   0         0             0
+    32 \in_a                     1         1             1
+    32 \in_b                     0         0             0
+    32 \in_c                     1         1             1
+    32 \in_d                     0         0             0
+    32 \in_e                     0         0             0
+    32 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    33 \gate_y                   0         0             0
+    33 \gold_y                   0         0             0
+    33 \in_a                     1         1             1
+    33 \in_b                     0         0             0
+    33 \in_c                     1         1             1
+    33 \in_d                     0         0             0
+    33 \in_e                     0         0             0
+    33 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    34 \gate_y                   0         0             0
+    34 \gold_y                   0         0             0
+    34 \in_a                     1         1             1
+    34 \in_b                     0         0             0
+    34 \in_c                     1         1             1
+    34 \in_d                     0         0             0
+    34 \in_e                     0         0             0
+    34 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    35 \gate_y                   0         0             0
+    35 \gold_y                   0         0             0
+    35 \in_a                     1         1             1
+    35 \in_b                     0         0             0
+    35 \in_c                     1         1             1
+    35 \in_d                     0         0             0
+    35 \in_e                     0         0             0
+    35 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    36 \gate_y                   0         0             0
+    36 \gold_y                   0         0             0
+    36 \in_a                     1         1             1
+    36 \in_b                     0         0             0
+    36 \in_c                     1         1             1
+    36 \in_d                     0         0             0
+    36 \in_e                     0         0             0
+    36 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    37 \gate_y                   0         0             0
+    37 \gold_y                   0         0             0
+    37 \in_a                     1         1             1
+    37 \in_b                     0         0             0
+    37 \in_c                     1         1             1
+    37 \in_d                     0         0             0
+    37 \in_e                     0         0             0
+    37 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    38 \gate_y                   0         0             0
+    38 \gold_y                   0         0             0
+    38 \in_a                     1         1             1
+    38 \in_b                     0         0             0
+    38 \in_c                     1         1             1
+    38 \in_d                     0         0             0
+    38 \in_e                     0         0             0
+    38 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    39 \gate_y                   0         0             0
+    39 \gold_y                   0         0             0
+    39 \in_a                     1         1             1
+    39 \in_b                     0         0             0
+    39 \in_c                     1         1             1
+    39 \in_d                     0         0             0
+    39 \in_e                     0         0             0
+    39 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    40 \gate_y                   0         0             0
+    40 \gold_y                   0         0             0
+    40 \in_a                     1         1             1
+    40 \in_b                     0         0             0
+    40 \in_c                     1         1             1
+    40 \in_d                     0         0             0
+    40 \in_e                     0         0             0
+    40 \trigger                  0         0             0
+  ---- --------------- ----------- --------- -------------
+    41 \gate_y                   0         0             0
+    41 \gold_y                   1         1             1
+    41 \in_a                     1         1             1
+    41 \in_b                     1         1             1
+    41 \in_c                     1         1             1
+    41 \in_d                     1         1             1
+    41 \in_e                     1         1             1
+    41 \trigger                  1         1             1
+Dumping SAT model to VCD file cex.vcd
+
+ERROR: Called with -verify and proof did fail!

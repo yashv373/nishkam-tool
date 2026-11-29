@@ -1,0 +1,35 @@
+EQY 10:46:38 [stuckconst] read_gold: starting process "yosys -ql stuckconst/gold.log stuckconst/gold.ys"
+EQY 10:46:38 [stuckconst] read_gold: finished (returncode=0)
+EQY 10:46:38 [stuckconst] read_gate: starting process "yosys -ql stuckconst/gate.log stuckconst/gate.ys"
+EQY 10:46:38 [stuckconst] read_gate: finished (returncode=0)
+EQY 10:46:38 [stuckconst] combine: starting process "yosys -ql stuckconst/combine.log stuckconst/combine.ys"
+EQY 10:46:38 [stuckconst] combine: finished (returncode=0)
+EQY 10:46:38 [stuckconst] partition: starting process "cd stuckconst; yosys -ql partition.log partition.ys"
+EQY 10:46:39 [stuckconst] partition: finished (returncode=0)
+EQY 10:46:39 [stuckconst] Warning: Partition stk.y.3 contains 1 unused gate inputs.
+EQY 10:46:39 [stuckconst] Warning: Partition stk.y.2 contains 2 unused gate inputs.
+EQY 10:46:39 [stuckconst] Warning: Partition stk.y.1 contains 2 unused gate inputs.
+EQY 10:46:39 [stuckconst] Warning: Partition stk.y.0 contains 4 unused gate inputs.
+EQY 10:46:39 [stuckconst] run: starting process "make -C stuckconst -f strategies.mk"
+EQY 10:46:39 [stuckconst] run: make: Entering directory '/tmp/nishkam_lec/stuck-const/stuckconst'
+EQY 10:46:39 [stuckconst] run: Running strategy 'sby' on 'stk.y.0'..
+EQY 10:46:39 [stuckconst] run: Could not prove equivalence of partition 'stk.y.0' using strategy 'sby': partitions not equivalent
+EQY 10:46:39 [stuckconst] run: Running strategy 'sby' on 'stk.y.1'..
+EQY 10:46:40 [stuckconst] run: Could not prove equivalence of partition 'stk.y.1' using strategy 'sby': partitions not equivalent
+EQY 10:46:40 [stuckconst] run: Running strategy 'sby' on 'stk.y.2'..
+EQY 10:46:40 [stuckconst] run: Could not prove equivalence of partition 'stk.y.2' using strategy 'sby': partitions not equivalent
+EQY 10:46:40 [stuckconst] run: Running strategy 'sby' on 'stk.y.3'..
+EQY 10:46:41 [stuckconst] run: Could not prove equivalence of partition 'stk.y.3' using strategy 'sby': partitions not equivalent
+EQY 10:46:41 [stuckconst] run: make -f strategies.mk summary
+EQY 10:46:41 [stuckconst] run: make[1]: Entering directory '/tmp/nishkam_lec/stuck-const/stuckconst'
+EQY 10:46:41 [stuckconst] run: make[1]: Leaving directory '/tmp/nishkam_lec/stuck-const/stuckconst'
+EQY 10:46:41 [stuckconst] run: make: Leaving directory '/tmp/nishkam_lec/stuck-const/stuckconst'
+EQY 10:46:41 [stuckconst] run: finished (returncode=0)
+EQY 10:46:41 [stuckconst] Warning: Failed to prove equivalence for 4/4 partitions:
+EQY 10:46:41 [stuckconst] Failed to prove equivalence of partition stk.y.3
+EQY 10:46:41 [stuckconst] Failed to prove equivalence of partition stk.y.2
+EQY 10:46:41 [stuckconst] Failed to prove equivalence of partition stk.y.1
+EQY 10:46:41 [stuckconst] Failed to prove equivalence of partition stk.y.0
+EQY 10:46:41 [stuckconst] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+EQY 10:46:41 [stuckconst] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:03 (3)
+EQY 10:46:41 [stuckconst] DONE (FAIL, rc=2)

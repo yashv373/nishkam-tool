@@ -1,0 +1,22 @@
+EQY 10:46:03 [fsm] read_gold: starting process "yosys -ql fsm/gold.log fsm/gold.ys"
+EQY 10:46:03 [fsm] read_gold: finished (returncode=0)
+EQY 10:46:03 [fsm] read_gate: starting process "yosys -ql fsm/gate.log fsm/gate.ys"
+EQY 10:46:03 [fsm] read_gate: finished (returncode=0)
+EQY 10:46:03 [fsm] combine: starting process "yosys -ql fsm/combine.log fsm/combine.ys"
+EQY 10:46:03 [fsm] combine: finished (returncode=0)
+EQY 10:46:03 [fsm] partition: starting process "cd fsm; yosys -ql partition.log partition.ys"
+EQY 10:46:04 [fsm] partition: finished (returncode=0)
+EQY 10:46:04 [fsm] run: starting process "make -C fsm -f strategies.mk"
+EQY 10:46:04 [fsm] run: make: Entering directory '/tmp/nishkam_lec/fsm/fsm'
+EQY 10:46:04 [fsm] run: Running strategy 'sby' on 'fsm.y'..
+EQY 10:46:04 [fsm] run: Proved equivalence of partition 'fsm.y' using strategy 'sby'
+EQY 10:46:04 [fsm] run: make -f strategies.mk summary
+EQY 10:46:04 [fsm] run: make[1]: Entering directory '/tmp/nishkam_lec/fsm/fsm'
+EQY 10:46:04 [fsm] run: make[1]: Leaving directory '/tmp/nishkam_lec/fsm/fsm'
+EQY 10:46:04 [fsm] run: make: Leaving directory '/tmp/nishkam_lec/fsm/fsm'
+EQY 10:46:04 [fsm] run: finished (returncode=0)
+EQY 10:46:04 [fsm] Successfully proved equivalence of partition fsm.y
+EQY 10:46:04 [fsm] Successfully proved designs equivalent
+EQY 10:46:04 [fsm] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:04 [fsm] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:04 [fsm] DONE (PASS, rc=0)

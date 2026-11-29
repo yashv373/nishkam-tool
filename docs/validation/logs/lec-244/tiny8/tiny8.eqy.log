@@ -1,0 +1,25 @@
+EQY 11:08:28 [tiny8] read_gold: starting process "yosys -ql tiny8/gold.log tiny8/gold.ys"
+EQY 11:08:28 [tiny8] read_gold: finished (returncode=0)
+EQY 11:08:28 [tiny8] read_gate: starting process "yosys -ql tiny8/gate.log tiny8/gate.ys"
+EQY 11:08:28 [tiny8] read_gate: finished (returncode=0)
+EQY 11:08:28 [tiny8] combine: starting process "yosys -ql tiny8/combine.log tiny8/combine.ys"
+EQY 11:08:28 [tiny8] combine: finished (returncode=0)
+EQY 11:08:28 [tiny8] partition: starting process "cd tiny8; yosys -ql partition.log partition.ys"
+EQY 11:08:28 [tiny8] partition: finished (returncode=0)
+EQY 11:08:28 [tiny8] run: starting process "make -C tiny8 -f strategies.mk"
+EQY 11:08:28 [tiny8] run: make: Entering directory '/tmp/nishkam_lec/tiny8/tiny8'
+EQY 11:08:28 [tiny8] run: Running strategy 'sby' on 'tiny8.out'..
+EQY 11:08:33 [tiny8] run: Could not prove equivalence of partition 'tiny8.out' using strategy 'sby': equivalence unknown
+EQY 11:08:33 [tiny8] run: Running strategy 'sby' on 'tiny8.pc'..
+EQY 11:08:35 [tiny8] run: Could not prove equivalence of partition 'tiny8.pc' using strategy 'sby': equivalence unknown
+EQY 11:08:35 [tiny8] run: make -f strategies.mk summary
+EQY 11:08:35 [tiny8] run: make[1]: Entering directory '/tmp/nishkam_lec/tiny8/tiny8'
+EQY 11:08:35 [tiny8] run: make[1]: Leaving directory '/tmp/nishkam_lec/tiny8/tiny8'
+EQY 11:08:35 [tiny8] run: make: Leaving directory '/tmp/nishkam_lec/tiny8/tiny8'
+EQY 11:08:35 [tiny8] run: finished (returncode=0)
+EQY 11:08:35 [tiny8] Warning: Failed to prove equivalence for 2/2 partitions:
+EQY 11:08:35 [tiny8] Failed to prove equivalence of partition tiny8.pc
+EQY 11:08:35 [tiny8] Failed to prove equivalence of partition tiny8.out
+EQY 11:08:35 [tiny8] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:07 (7)
+EQY 11:08:35 [tiny8] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:10 (10)
+EQY 11:08:35 [tiny8] DONE (FAIL, rc=2)

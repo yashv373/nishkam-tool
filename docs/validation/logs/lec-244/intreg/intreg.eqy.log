@@ -1,0 +1,25 @@
+EQY 10:46:08 [intreg] read_gold: starting process "yosys -ql intreg/gold.log intreg/gold.ys"
+EQY 10:46:08 [intreg] read_gold: finished (returncode=0)
+EQY 10:46:08 [intreg] read_gate: starting process "yosys -ql intreg/gate.log intreg/gate.ys"
+EQY 10:46:09 [intreg] read_gate: finished (returncode=0)
+EQY 10:46:09 [intreg] combine: starting process "yosys -ql intreg/combine.log intreg/combine.ys"
+EQY 10:46:09 [intreg] combine: finished (returncode=0)
+EQY 10:46:09 [intreg] partition: starting process "cd intreg; yosys -ql partition.log partition.ys"
+EQY 10:46:09 [intreg] partition: finished (returncode=0)
+EQY 10:46:09 [intreg] run: starting process "make -C intreg -f strategies.mk"
+EQY 10:46:09 [intreg] run: make: Entering directory '/tmp/nishkam_lec/intreg/intreg'
+EQY 10:46:09 [intreg] run: Running strategy 'sby' on 'intreg.r1'..
+EQY 10:46:10 [intreg] run: Proved equivalence of partition 'intreg.r1' using strategy 'sby'
+EQY 10:46:10 [intreg] run: Running strategy 'sby' on 'intreg.y'..
+EQY 10:46:10 [intreg] run: Proved equivalence of partition 'intreg.y' using strategy 'sby'
+EQY 10:46:10 [intreg] run: make -f strategies.mk summary
+EQY 10:46:10 [intreg] run: make[1]: Entering directory '/tmp/nishkam_lec/intreg/intreg'
+EQY 10:46:10 [intreg] run: make[1]: Leaving directory '/tmp/nishkam_lec/intreg/intreg'
+EQY 10:46:10 [intreg] run: make: Leaving directory '/tmp/nishkam_lec/intreg/intreg'
+EQY 10:46:10 [intreg] run: finished (returncode=0)
+EQY 10:46:10 [intreg] Successfully proved equivalence of partition intreg.y
+EQY 10:46:10 [intreg] Successfully proved equivalence of partition intreg.r1
+EQY 10:46:10 [intreg] Successfully proved designs equivalent
+EQY 10:46:10 [intreg] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:10 [intreg] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:10 [intreg] DONE (PASS, rc=0)

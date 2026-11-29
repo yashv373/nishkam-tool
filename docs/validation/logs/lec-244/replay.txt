@@ -1,0 +1,9 @@
+counter-bug replay differs: step 2 q gold=0001 gate=1001
+reset-later replay shows NO difference
+rtl-init-0-vs-1 replay differs: step 0 y gold=0 gate=1
+seq-3-vs-4-stage replay differs: step 4 y gold=1 gate=0
+stuck-const replay differs: step 2 y gold=0001 gate=0000
+swapped-mux-pins replay differs: step 1 y gold=1 gate=0
+swapped-oai-pins replay differs: step 1 y gold=1 gate=0
+tiny8-bug replay differs: step 39 out gold=10000100 gate=00000100
+wrong-reset-value replay differs: step 1 y gold=0 gate=1

@@ -1,0 +1,22 @@
+EQY 10:46:26 [seq3vs4stage] read_gold: starting process "yosys -ql seq3vs4stage/gold.log seq3vs4stage/gold.ys"
+EQY 10:46:26 [seq3vs4stage] read_gold: finished (returncode=0)
+EQY 10:46:26 [seq3vs4stage] read_gate: starting process "yosys -ql seq3vs4stage/gate.log seq3vs4stage/gate.ys"
+EQY 10:46:26 [seq3vs4stage] read_gate: finished (returncode=0)
+EQY 10:46:26 [seq3vs4stage] combine: starting process "yosys -ql seq3vs4stage/combine.log seq3vs4stage/combine.ys"
+EQY 10:46:27 [seq3vs4stage] combine: finished (returncode=0)
+EQY 10:46:27 [seq3vs4stage] partition: starting process "cd seq3vs4stage; yosys -ql partition.log partition.ys"
+EQY 10:46:27 [seq3vs4stage] partition: finished (returncode=0)
+EQY 10:46:27 [seq3vs4stage] run: starting process "make -C seq3vs4stage -f strategies.mk"
+EQY 10:46:27 [seq3vs4stage] run: make: Entering directory '/tmp/nishkam_lec/seq-3-vs-4-stage/seq3vs4stage'
+EQY 10:46:27 [seq3vs4stage] run: Running strategy 'sby' on 'dly.y'..
+EQY 10:46:27 [seq3vs4stage] run: Could not prove equivalence of partition 'dly.y' using strategy 'sby': partitions not equivalent
+EQY 10:46:27 [seq3vs4stage] run: make -f strategies.mk summary
+EQY 10:46:27 [seq3vs4stage] run: make[1]: Entering directory '/tmp/nishkam_lec/seq-3-vs-4-stage/seq3vs4stage'
+EQY 10:46:27 [seq3vs4stage] run: make[1]: Leaving directory '/tmp/nishkam_lec/seq-3-vs-4-stage/seq3vs4stage'
+EQY 10:46:27 [seq3vs4stage] run: make: Leaving directory '/tmp/nishkam_lec/seq-3-vs-4-stage/seq3vs4stage'
+EQY 10:46:27 [seq3vs4stage] run: finished (returncode=0)
+EQY 10:46:27 [seq3vs4stage] Warning: Failed to prove equivalence for 1/1 partitions:
+EQY 10:46:27 [seq3vs4stage] Failed to prove equivalence of partition dly.y
+EQY 10:46:27 [seq3vs4stage] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:27 [seq3vs4stage] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:46:27 [seq3vs4stage] DONE (FAIL, rc=2)

@@ -1,0 +1,54 @@
+== shreg4 (ms)
+icarus-rtl 25
+icarus-gate-native-netlist 49
+icarus-gate-netlist 47
+verilator-rtl 11
+verilator-gate 7
+cells browser 4 librelane 4
+verilator PDK files as shipped: %Error-UNSUPPORTED: /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v:13625:6: Unsupported: Strength specifier on this gate type
+verilator, strength spec removed: 0 errors
+== counter (ms)
+icarus-rtl 13
+icarus-gate-native-netlist 48
+icarus-gate-netlist 43
+verilator-rtl 7
+verilator-gate 9
+cells browser 13 librelane 12
+verilator PDK files as shipped: %Error-UNSUPPORTED: /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v:13625:6: Unsupported: Strength specifier on this gate type
+verilator, strength spec removed: 0 errors
+== counter-bug (ms)
+icarus-rtl 13
+icarus-gate-native-netlist 50
+icarus-gate-netlist 42
+verilator-rtl 9
+verilator-gate 7
+cells browser 14 librelane 13
+verilator PDK files as shipped: %Error-UNSUPPORTED: /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v:13625:6: Unsupported: Strength specifier on this gate type
+verilator, strength spec removed: 0 errors
+== counter-noreset (ms)
+icarus-rtl 15
+icarus-gate-native-netlist 45
+icarus-gate-netlist 46
+verilator-rtl 9
+verilator-gate 8
+cells browser 13 librelane 12
+verilator PDK files as shipped: %Error-UNSUPPORTED: /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v:13625:6: Unsupported: Strength specifier on this gate type
+verilator, strength spec removed: 0 errors
+== tiny8 (ms)
+icarus-rtl 15
+icarus-gate-native-netlist 95
+icarus-gate-netlist 93
+verilator-rtl 8
+verilator-gate 11
+cells browser 236 librelane 287
+verilator PDK files as shipped: %Error-UNSUPPORTED: /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v:13625:6: Unsupported: Strength specifier on this gate type
+verilator, strength spec removed: 0 errors
+== tiny8-bug (ms)
+icarus-rtl 13
+icarus-gate-native-netlist 107
+icarus-gate-netlist 82
+verilator-rtl 8
+verilator-gate 9
+cells browser 237 librelane 288
+verilator PDK files as shipped: %Error-UNSUPPORTED: /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v:13625:6: Unsupported: Strength specifier on this gate type
+verilator, strength spec removed: 0 errors

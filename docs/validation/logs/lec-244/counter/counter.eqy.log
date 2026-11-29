@@ -1,0 +1,22 @@
+EQY 10:45:08 [counter] read_gold: starting process "yosys -ql counter/gold.log counter/gold.ys"
+EQY 10:45:08 [counter] read_gold: finished (returncode=0)
+EQY 10:45:08 [counter] read_gate: starting process "yosys -ql counter/gate.log counter/gate.ys"
+EQY 10:45:08 [counter] read_gate: finished (returncode=0)
+EQY 10:45:08 [counter] combine: starting process "yosys -ql counter/combine.log counter/combine.ys"
+EQY 10:45:08 [counter] combine: finished (returncode=0)
+EQY 10:45:08 [counter] partition: starting process "cd counter; yosys -ql partition.log partition.ys"
+EQY 10:45:08 [counter] partition: finished (returncode=0)
+EQY 10:45:08 [counter] run: starting process "make -C counter -f strategies.mk"
+EQY 10:45:08 [counter] run: make: Entering directory '/tmp/nishkam_lec/counter/counter'
+EQY 10:45:08 [counter] run: Running strategy 'sby' on 'counter.q'..
+EQY 10:45:09 [counter] run: Proved equivalence of partition 'counter.q' using strategy 'sby'
+EQY 10:45:09 [counter] run: make -f strategies.mk summary
+EQY 10:45:09 [counter] run: make[1]: Entering directory '/tmp/nishkam_lec/counter/counter'
+EQY 10:45:09 [counter] run: make[1]: Leaving directory '/tmp/nishkam_lec/counter/counter'
+EQY 10:45:09 [counter] run: make: Leaving directory '/tmp/nishkam_lec/counter/counter'
+EQY 10:45:09 [counter] run: finished (returncode=0)
+EQY 10:45:09 [counter] Successfully proved equivalence of partition counter.q
+EQY 10:45:09 [counter] Successfully proved designs equivalent
+EQY 10:45:09 [counter] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:45:09 [counter] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:45:09 [counter] DONE (PASS, rc=0)

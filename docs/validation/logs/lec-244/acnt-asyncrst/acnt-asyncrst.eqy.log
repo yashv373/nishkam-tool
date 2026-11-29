@@ -1,0 +1,22 @@
+EQY 10:44:54 [acntasyncrst] read_gold: starting process "yosys -ql acntasyncrst/gold.log acntasyncrst/gold.ys"
+EQY 10:44:55 [acntasyncrst] read_gold: finished (returncode=0)
+EQY 10:44:55 [acntasyncrst] read_gate: starting process "yosys -ql acntasyncrst/gate.log acntasyncrst/gate.ys"
+EQY 10:44:55 [acntasyncrst] read_gate: finished (returncode=0)
+EQY 10:44:55 [acntasyncrst] combine: starting process "yosys -ql acntasyncrst/combine.log acntasyncrst/combine.ys"
+EQY 10:44:55 [acntasyncrst] combine: finished (returncode=0)
+EQY 10:44:55 [acntasyncrst] partition: starting process "cd acntasyncrst; yosys -ql partition.log partition.ys"
+EQY 10:44:55 [acntasyncrst] partition: finished (returncode=0)
+EQY 10:44:55 [acntasyncrst] run: starting process "make -C acntasyncrst -f strategies.mk"
+EQY 10:44:55 [acntasyncrst] run: make: Entering directory '/tmp/nishkam_lec/acnt-asyncrst/acntasyncrst'
+EQY 10:44:55 [acntasyncrst] run: Running strategy 'sby' on 'acnt.c'..
+EQY 10:44:56 [acntasyncrst] run: Proved equivalence of partition 'acnt.c' using strategy 'sby'
+EQY 10:44:56 [acntasyncrst] run: make -f strategies.mk summary
+EQY 10:44:56 [acntasyncrst] run: make[1]: Entering directory '/tmp/nishkam_lec/acnt-asyncrst/acntasyncrst'
+EQY 10:44:56 [acntasyncrst] run: make[1]: Leaving directory '/tmp/nishkam_lec/acnt-asyncrst/acntasyncrst'
+EQY 10:44:56 [acntasyncrst] run: make: Leaving directory '/tmp/nishkam_lec/acnt-asyncrst/acntasyncrst'
+EQY 10:44:56 [acntasyncrst] run: finished (returncode=0)
+EQY 10:44:56 [acntasyncrst] Successfully proved equivalence of partition acnt.c
+EQY 10:44:56 [acntasyncrst] Successfully proved designs equivalent
+EQY 10:44:56 [acntasyncrst] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:44:56 [acntasyncrst] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:44:56 [acntasyncrst] DONE (PASS, rc=0)

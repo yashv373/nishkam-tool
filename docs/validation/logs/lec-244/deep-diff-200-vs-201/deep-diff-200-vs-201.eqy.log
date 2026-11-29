@@ -1,0 +1,22 @@
+EQY 10:45:31 [deepdiff200vs201] read_gold: starting process "yosys -ql deepdiff200vs201/gold.log deepdiff200vs201/gold.ys"
+EQY 10:45:31 [deepdiff200vs201] read_gold: finished (returncode=0)
+EQY 10:45:31 [deepdiff200vs201] read_gate: starting process "yosys -ql deepdiff200vs201/gate.log deepdiff200vs201/gate.ys"
+EQY 10:45:31 [deepdiff200vs201] read_gate: finished (returncode=0)
+EQY 10:45:31 [deepdiff200vs201] combine: starting process "yosys -ql deepdiff200vs201/combine.log deepdiff200vs201/combine.ys"
+EQY 10:45:32 [deepdiff200vs201] combine: finished (returncode=0)
+EQY 10:45:32 [deepdiff200vs201] partition: starting process "cd deepdiff200vs201; yosys -ql partition.log partition.ys"
+EQY 10:45:32 [deepdiff200vs201] partition: finished (returncode=0)
+EQY 10:45:32 [deepdiff200vs201] run: starting process "make -C deepdiff200vs201 -f strategies.mk"
+EQY 10:45:32 [deepdiff200vs201] run: make: Entering directory '/tmp/nishkam_lec/deep-diff-200-vs-201/deepdiff200vs201'
+EQY 10:45:32 [deepdiff200vs201] run: Running strategy 'sby' on 'hit.y'..
+EQY 10:45:32 [deepdiff200vs201] run: Could not prove equivalence of partition 'hit.y' using strategy 'sby': equivalence unknown
+EQY 10:45:32 [deepdiff200vs201] run: make -f strategies.mk summary
+EQY 10:45:32 [deepdiff200vs201] run: make[1]: Entering directory '/tmp/nishkam_lec/deep-diff-200-vs-201/deepdiff200vs201'
+EQY 10:45:32 [deepdiff200vs201] run: make[1]: Leaving directory '/tmp/nishkam_lec/deep-diff-200-vs-201/deepdiff200vs201'
+EQY 10:45:32 [deepdiff200vs201] run: make: Leaving directory '/tmp/nishkam_lec/deep-diff-200-vs-201/deepdiff200vs201'
+EQY 10:45:32 [deepdiff200vs201] run: finished (returncode=0)
+EQY 10:45:32 [deepdiff200vs201] Warning: Failed to prove equivalence for 1/1 partitions:
+EQY 10:45:32 [deepdiff200vs201] Failed to prove equivalence of partition hit.y
+EQY 10:45:32 [deepdiff200vs201] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:45:32 [deepdiff200vs201] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+EQY 10:45:32 [deepdiff200vs201] DONE (FAIL, rc=2)

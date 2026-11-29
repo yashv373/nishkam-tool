@@ -11,21 +11,21 @@ async def scan_chain_patterns(dut):
     # pattern 1 of 6
     dut.scan_en.value = 1
     await FallingEdge(dut.clk)
+    dut.scan_in.value = 1
+    await RisingEdge(dut.clk)
+    await FallingEdge(dut.clk)
     dut.scan_in.value = 0
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
-    dut.scan_in.value = 1
-    await RisingEdge(dut.clk)
-    await FallingEdge(dut.clk)
-    dut.scan_in.value = 1
+    dut.scan_in.value = 0
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
     dut.scan_en.value = 0
     dut.rst.value = 0
     dut.d.value = 1
-    dut.go.value = 1
+    dut.go.value = 0
     await Timer(1, units="ns")
-    assert int(dut.q.value) == 3, "pattern 1: output q is wrong"
+    assert int(dut.q.value) == 4, "pattern 1: output q is wrong"
     assert int(dut.z.value) == 1, "pattern 1: output z is wrong"
     await RisingEdge(dut.clk)
     dut.scan_en.value = 1
@@ -53,7 +53,7 @@ async def scan_chain_patterns(dut):
     await FallingEdge(dut.clk)
     dut.scan_en.value = 0
     dut.rst.value = 0
-    dut.d.value = 1
+    dut.d.value = 0
     dut.go.value = 0
     await Timer(1, units="ns")
     assert int(dut.q.value) == 3, "pattern 2: output q is wrong"
@@ -73,21 +73,21 @@ async def scan_chain_patterns(dut):
     # pattern 3 of 6
     dut.scan_en.value = 1
     await FallingEdge(dut.clk)
+    dut.scan_in.value = 0
+    await RisingEdge(dut.clk)
+    await FallingEdge(dut.clk)
     dut.scan_in.value = 1
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
-    dut.scan_in.value = 0
-    await RisingEdge(dut.clk)
-    await FallingEdge(dut.clk)
-    dut.scan_in.value = 0
+    dut.scan_in.value = 1
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
     dut.scan_en.value = 0
     dut.rst.value = 0
     dut.d.value = 1
-    dut.go.value = 0
+    dut.go.value = 1
     await Timer(1, units="ns")
-    assert int(dut.q.value) == 4, "pattern 3: output q is wrong"
+    assert int(dut.q.value) == 3, "pattern 3: output q is wrong"
     assert int(dut.z.value) == 1, "pattern 3: output z is wrong"
     await RisingEdge(dut.clk)
     dut.scan_en.value = 1
@@ -107,7 +107,7 @@ async def scan_chain_patterns(dut):
     dut.scan_in.value = 1
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
-    dut.scan_in.value = 0
+    dut.scan_in.value = 1
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
     dut.scan_in.value = 0
@@ -115,10 +115,10 @@ async def scan_chain_patterns(dut):
     await FallingEdge(dut.clk)
     dut.scan_en.value = 0
     dut.rst.value = 1
-    dut.d.value = 3
+    dut.d.value = 1
     dut.go.value = 1
     await Timer(1, units="ns")
-    assert int(dut.q.value) == 4, "pattern 4: output q is wrong"
+    assert int(dut.q.value) == 6, "pattern 4: output q is wrong"
     assert int(dut.z.value) == 1, "pattern 4: output z is wrong"
     await RisingEdge(dut.clk)
     dut.scan_en.value = 1
@@ -138,7 +138,7 @@ async def scan_chain_patterns(dut):
     dut.scan_in.value = 1
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
-    dut.scan_in.value = 1
+    dut.scan_in.value = 0
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
     dut.scan_in.value = 0
@@ -146,10 +146,10 @@ async def scan_chain_patterns(dut):
     await FallingEdge(dut.clk)
     dut.scan_en.value = 0
     dut.rst.value = 0
-    dut.d.value = 3
+    dut.d.value = 1
     dut.go.value = 1
     await Timer(1, units="ns")
-    assert int(dut.q.value) == 6, "pattern 5: output q is wrong"
+    assert int(dut.q.value) == 4, "pattern 5: output q is wrong"
     assert int(dut.z.value) == 1, "pattern 5: output z is wrong"
     await RisingEdge(dut.clk)
     dut.scan_en.value = 1
@@ -172,7 +172,7 @@ async def scan_chain_patterns(dut):
     dut.scan_in.value = 0
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
-    dut.scan_in.value = 1
+    dut.scan_in.value = 0
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
     dut.scan_en.value = 0
@@ -180,7 +180,7 @@ async def scan_chain_patterns(dut):
     dut.d.value = 0
     dut.go.value = 1
     await Timer(1, units="ns")
-    assert int(dut.q.value) == 5, "pattern 6: output q is wrong"
+    assert int(dut.q.value) == 4, "pattern 6: output q is wrong"
     assert int(dut.z.value) == 1, "pattern 6: output z is wrong"
     await RisingEdge(dut.clk)
     dut.scan_en.value = 1
@@ -188,7 +188,7 @@ async def scan_chain_patterns(dut):
     assert int(dut.scan_out.value) == 0, "pattern 6: captured flop 2 is wrong"
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
-    assert int(dut.scan_out.value) == 1, "pattern 6: captured flop 1 is wrong"
+    assert int(dut.scan_out.value) == 0, "pattern 6: captured flop 1 is wrong"
     await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
     assert int(dut.scan_out.value) == 0, "pattern 6: captured flop 0 is wrong"

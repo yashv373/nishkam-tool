@@ -1,0 +1,33 @@
+unpacking 'github:donn/difetto/b1add985a1d40b6269107e4854bb386fb46a9435' into the Git cache...
+unpacking 'github:fossi-foundation/nix-eda/8f990fb77529c09e540e453cd836af9930ec58db?narHash=sha256-nSKBMGP8/ZC7qB3Lzd%2BFwM8REqOxlh8wpYDf2hlK6Gg%3D' into the Git cache...
+unpacking 'github:numtide/devshell/255a2b1725a20d060f566e4755dbf571bbbb5f76?narHash=sha256-460jc0%2BCZfyaO8%2Bw8JNtlClB2n4ui1RbHfPTLkpwhU8%3D' into the Git cache...
+unpacking 'github:donn/nl2bench/0c5aadc0119c6178357102f7eb8ff2bdb0dc8a12?narHash=sha256-QY90b9hKxAt68xYvRbcMXbDrLTQwsx9TpG8%2BCGG8iK8%3D' into the Git cache...
+unpacking 'github:nix-community/naersk/d4155d6ebb70fbe2314959842f744aa7cabbbf6a?narHash=sha256-r%2BwgI%2BWvNaSdxQmqaM58lVNvJYJ16zoq%2BtKN20cLst4%3D' into the Git cache...
+difetto flake ref: github:donn/difetto/b1add985a1d40b6269107e4854bb386fb46a9435
+difetto source: /nix/store/62kbiiwbwwl1371wjvdjx6zi1b6iafzy-source
+YOSYS=/nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/yosys
+PLUGIN=/nix/store/023ap1rpdm2sj8z71nmq0wbrfwxwmw7f-yosys-difetto-0.1.0/share/yosys/plugins/difetto.so
+NL2BENCH=/nix/store/rk1piw2xa9z22pfdk3zfqkvjy71m9y3j-python3.13-nl2bench/bin/nl2bench
+QUAIGH=/nix/store/qg7ixjaii9p61qzasc8pn670gxkrv9pm-quaigh-0.0.6/bin/quaigh
+quaigh_version=quaigh 0.0.6
+c17_bench: cov=100.0% faults=20/20 patterns=5 atpgMs=5.59 simMs=4.16 crossAuMatch=True tvSame=False
+c17: cov=100.0% faults=18/18 patterns=6 atpgMs=4.24 simMs=3.24 crossAuMatch=True tvSame=False
+counter: cov=100.0% faults=32/32 patterns=6 atpgMs=3.85 simMs=3.55 crossAuMatch=True tvSame=False
+acc: cov=100.0% faults=38/38 patterns=7 atpgMs=4.24 simMs=3.54 crossAuMatch=True tvSame=False
+s27: cov=100.0% faults=24/24 patterns=5 atpgMs=4.77 simMs=3.96 crossAuMatch=True tvSame=False
+s298: cov=100.0% faults=198/198 patterns=20 atpgMs=9.93 simMs=5.63 crossAuMatch=True tvSame=False
+s344: cov=100.0% faults=264/264 patterns=16 atpgMs=8.08 simMs=6.03 crossAuMatch=True tvSame=False
+yosys: Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+nl2bench: Usage: nl2bench [OPTIONS] NETLIST_IN
+Try 'nl2bench --help' for help.
+
+Error: No such option: --version
+quaigh: quaigh 0.0.6
+difetto_plugin: /nix/store/023ap1rpdm2sj8z71nmq0wbrfwxwmw7f-yosys-difetto-0.1.0/share/yosys/plugins/difetto.so
+Linux fcd92ad4ab19 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+c17: scanFlops=0 (nonScan=0) cov=81.82% faults=18/22 patterns=4 gates=18 yosysMs=4903.3 nl2bMs=6648.8 atpgMs=5.81 simMs=4.49 totalMs=11562.5
+counter: scanFlops=4 (nonScan=0) cov=92.59% faults=50/54 patterns=8 gates=38 yosysMs=5290.3 nl2bMs=5295.4 atpgMs=6.77 simMs=8.48 totalMs=10600.9
+acc: scanFlops=3 (nonScan=0) cov=93.75% faults=60/64 patterns=8 gates=57 yosysMs=3588.0 nl2bMs=3392.9 atpgMs=10.32 simMs=5.64 totalMs=6996.9
+s27: scanFlops=3 (nonScan=0) cov=91.67% faults=44/48 patterns=8 gates=37 yosysMs=4732.4 nl2bMs=6846.7 atpgMs=7.04 simMs=4.97 totalMs=11591.1
+s298: scanFlops=14 (nonScan=0) cov=94.12% faults=320/340 patterns=22 gates=297 yosysMs=5665.6 nl2bMs=6703.7 atpgMs=65.03 simMs=6.97 totalMs=12441.2
+s344: scanFlops=15 (nonScan=0) cov=96.67% faults=290/300 patterns=19 gates=258 yosysMs=5725.0 nl2bMs=6827.2 atpgMs=50.89 simMs=8.65 totalMs=12611.8

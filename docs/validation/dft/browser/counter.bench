@@ -1,4 +1,3 @@
-INPUT(clk)
 INPUT(rst)
 INPUT(ff_q_0)
 INPUT(ff_q_1)

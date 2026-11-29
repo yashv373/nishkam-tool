@@ -55,6 +55,8 @@ async function timeQuaigh(benchText, runs = 3) {
   };
 }
 
+// Warm-up: the first handle() pays the one-time Yosys WASM start-up; run one throwaway design so timings below are steady-state.
+await A.handle({ files: { "w.v": fs.readFileSync(path.join(designsDir, "c17.v"), "utf8") }, options: { top: "c17" } }, nop);
 const results = [];
 
 // 1. Direct c17.bench (matches atpg.selftest.mjs)
@@ -143,6 +145,8 @@ for (const c of rtlCases) {
     patterns: s.patterns,
     crossCheckRows: s.crossCheck?.rows ?? null,
     crossCheckMismatches: s.crossCheck?.mismatches ?? null,
+    chainApplyRows: s.chainApply?.rows ?? null,
+    chainApplyMismatches: s.chainApply?.mismatches ?? null,
     handleMs,
     quaighAtpgMs: q.atpgMs,
     quaighSimMs: q.simMs,
@@ -153,7 +157,7 @@ for (const c of rtlCases) {
   results.push(row);
   console.log(
     `${c.name}: flops=${row.flops} cov=${row.coverage}% faults=${row.faultsDetected}/${row.faultsTotal} ` +
-      `patterns=${row.patterns} eq=${row.equivalenceProven} xchk=${row.crossCheckMismatches} ` +
+      `patterns=${row.patterns} chainApplyMismatches=${row.chainApplyMismatches} eq=${row.equivalenceProven} xchk=${row.crossCheckMismatches} ` +
       `handleMs=${row.handleMs} atpgMs=${row.quaighAtpgMs} simMs=${row.quaighSimMs}`
   );
 }

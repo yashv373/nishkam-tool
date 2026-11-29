@@ -1,0 +1,12 @@
+{"bench": "c17.bench", "tv": "c17.wasm.tv", "patterns": 5, "detected": 54, "total": 58, "coverage": 93.1, "detectedSetHash": "0abf49ec89a6"}
+{"bench": "c17.bench", "tv": "c17.tv", "patterns": 4, "detected": 54, "total": 58, "coverage": 93.1, "detectedSetHash": "0abf49ec89a6"}
+{"bench": "counter.bench", "tv": "counter.wasm.tv", "patterns": 8, "detected": 134, "total": 138, "coverage": 97.1, "detectedSetHash": "2be5c09ff25e"}
+{"bench": "counter.bench", "tv": "counter.tv", "patterns": 8, "detected": 134, "total": 138, "coverage": 97.1, "detectedSetHash": "2be5c09ff25e"}
+{"bench": "acc.bench", "tv": "acc.wasm.tv", "patterns": 8, "detected": 188, "total": 194, "coverage": 96.91, "detectedSetHash": "8282bcda3057"}
+{"bench": "acc.bench", "tv": "acc.tv", "patterns": 8, "detected": 189, "total": 194, "coverage": 97.42, "detectedSetHash": "47fde17d7ece"}
+{"bench": "s27.bench", "tv": "s27.wasm.tv", "patterns": 8, "detected": 120, "total": 124, "coverage": 96.77, "detectedSetHash": "bdadc1a439e0"}
+{"bench": "s27.bench", "tv": "s27.tv", "patterns": 8, "detected": 120, "total": 124, "coverage": 96.77, "detectedSetHash": "bdadc1a439e0"}
+{"bench": "s298.bench", "tv": "s298.wasm.tv", "patterns": 25, "detected": 889, "total": 964, "coverage": 92.22, "detectedSetHash": "6857783f290c"}
+{"bench": "s298.bench", "tv": "s298.tv", "patterns": 22, "detected": 889, "total": 964, "coverage": 92.22, "detectedSetHash": "6857783f290c"}
+{"bench": "s344.bench", "tv": "s344.wasm.tv", "patterns": 20, "detected": 821, "total": 852, "coverage": 96.36, "detectedSetHash": "e50697a7e088"}
+{"bench": "s344.bench", "tv": "s344.tv", "patterns": 19, "detected": 821, "total": 852, "coverage": 96.36, "detectedSetHash": "e50697a7e088"}

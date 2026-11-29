@@ -1,0 +1,13 @@
+27A reverse {"key":"c17_bench","wasmSimOfNativeTvMatchesNativeAu":true}
+27A reverse {"key":"c17","wasmSimOfNativeTvMatchesNativeAu":true}
+27A reverse {"key":"counter","wasmSimOfNativeTvMatchesNativeAu":true}
+27A reverse {"key":"acc","wasmSimOfNativeTvMatchesNativeAu":true}
+27A reverse {"key":"s27","wasmSimOfNativeTvMatchesNativeAu":true}
+27A reverse {"key":"s298","wasmSimOfNativeTvMatchesNativeAu":true}
+27A reverse {"key":"s344","wasmSimOfNativeTvMatchesNativeAu":true}
+{"key":"c17","atpgMs":40.2,"faultsDetected":18,"faultsTotal":22,"coverage":81.82,"patterns":5,"wasmSimOfNativeTvMatchesNativeAu":true}
+{"key":"counter","atpgMs":4.1,"faultsDetected":50,"faultsTotal":54,"coverage":92.59,"patterns":8,"wasmSimOfNativeTvMatchesNativeAu":true}
+{"key":"acc","atpgMs":8.9,"faultsDetected":60,"faultsTotal":64,"coverage":93.75,"patterns":8,"wasmSimOfNativeTvMatchesNativeAu":true}
+{"key":"s27","atpgMs":10.1,"faultsDetected":44,"faultsTotal":48,"coverage":91.67,"patterns":8,"wasmSimOfNativeTvMatchesNativeAu":true}
+{"key":"s298","atpgMs":75.7,"faultsDetected":320,"faultsTotal":340,"coverage":94.12,"patterns":25,"wasmSimOfNativeTvMatchesNativeAu":true}
+{"key":"s344","atpgMs":28.8,"faultsDetected":290,"faultsTotal":300,"coverage":96.67,"patterns":20,"wasmSimOfNativeTvMatchesNativeAu":true}

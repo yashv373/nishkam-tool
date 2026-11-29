@@ -1,0 +1,14 @@
+{"bench": "c17_bench.bench", "tv": "c17_bench.wasm.tv", "patterns": 5, "detected": 34, "total": 34, "coverage": 100.0, "detectedSetHash": "052a09bae1cb"}
+{"bench": "c17_bench.bench", "tv": "c17_bench.native.tv", "patterns": 5, "detected": 34, "total": 34, "coverage": 100.0, "detectedSetHash": "052a09bae1cb"}
+{"bench": "c17.bench", "tv": "c17.wasm.tv", "patterns": 4, "detected": 34, "total": 34, "coverage": 100.0, "detectedSetHash": "8a0a4f3b8417"}
+{"bench": "c17.bench", "tv": "c17.native.tv", "patterns": 6, "detected": 34, "total": 34, "coverage": 100.0, "detectedSetHash": "8a0a4f3b8417"}
+{"bench": "counter.bench", "tv": "counter.wasm.tv", "patterns": 6, "detected": 68, "total": 68, "coverage": 100.0, "detectedSetHash": "aa41c36ca6e4"}
+{"bench": "counter.bench", "tv": "counter.native.tv", "patterns": 6, "detected": 68, "total": 68, "coverage": 100.0, "detectedSetHash": "aa41c36ca6e4"}
+{"bench": "acc.bench", "tv": "acc.wasm.tv", "patterns": 6, "detected": 94, "total": 96, "coverage": 97.92, "detectedSetHash": "3b3dfb089998"}
+{"bench": "acc.bench", "tv": "acc.native.tv", "patterns": 7, "detected": 95, "total": 96, "coverage": 98.96, "detectedSetHash": "85620278555e"}
+{"bench": "s27.bench", "tv": "s27.wasm.tv", "patterns": 6, "detected": 44, "total": 44, "coverage": 100.0, "detectedSetHash": "a7816820f64d"}
+{"bench": "s27.bench", "tv": "s27.native.tv", "patterns": 5, "detected": 44, "total": 44, "coverage": 100.0, "detectedSetHash": "a7816820f64d"}
+{"bench": "s298.bench", "tv": "s298.wasm.tv", "patterns": 19, "detected": 398, "total": 398, "coverage": 100.0, "detectedSetHash": "d57425a994a0"}
+{"bench": "s298.bench", "tv": "s298.native.tv", "patterns": 20, "detected": 398, "total": 398, "coverage": 100.0, "detectedSetHash": "d57425a994a0"}
+{"bench": "s344.bench", "tv": "s344.wasm.tv", "patterns": 20, "detected": 530, "total": 530, "coverage": 100.0, "detectedSetHash": "61773bee190d"}
+{"bench": "s344.bench", "tv": "s344.native.tv", "patterns": 16, "detected": 530, "total": 530, "coverage": 100.0, "detectedSetHash": "61773bee190d"}

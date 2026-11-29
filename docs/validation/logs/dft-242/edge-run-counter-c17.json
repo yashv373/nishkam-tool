@@ -1,0 +1,38 @@
+{
+ "browser": "158.0.4370.45",
+ "runs": [
+  {
+   "key": "counter",
+   "ms": 10121,
+   "passed": true,
+   "chainLine": "Chain check: 6 patterns applied through scan.v, 0 mismatches",
+   "dftView": "Fault coverage 100%\n\n32 of 32 stuck-at faults are caught by 6 test patterns. Faults are counted on a simple-gate version of your design (AND, OR, XOR, NOT, MUX), not on the gf180mcuD cells, so this is not a silicon number.\n\nScan chain of 4 flops: scan_in → q[0] → q[1] → q[2] → q[3] → scan_out. Equiv",
+   "error": "TimeoutError: page.waitForFunction: Timeout 120000ms exceeded.",
+   "tail": " delay (ns)\nOutput delay (ns)\nOutput load (pF)\nPhysical engine\nAutomatic (runner if connected)\nRunner (LibreLane)\nIn browser: experimental\nFlow recipe\nStudio (fast)\nLibreLane Classic (closer to LibreLane)\nIn-browser place and route\nOpenROAD (TritonRoute)\ngraywolf + qrouter (old)\nParasitic extractor\nOpenRCX (default)\nMagic\nBrowser step time limit (s)\nOpenROAD cores\nAuto\n1\n2\n4\n8\nDie width (um)\nrunner setting\nDie height (um)\nrunner setting\nTarget density (%)\nrunner setting\nTiming repair\nrunner setting\nShow the tool working (live)\nMulti-corner\nrunner setting\nAllow routing congestion\nrunner setting",
+   "consoleErrors": [
+    "Access to fetch at 'https://nishkam-api.nishkam-backend.workers.dev/flags' from origin 'http://127.0.0.1:8052' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://nishkam-api.nishkam-backend.workers.dev/flags' from origin 'http://127.0.0.1:8052' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'http://127.0.0.1:8052' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://127.0.0.1' that is not equal to the supplied origin.",
+    "Failed to load resource: net::ERR_FAILED"
+   ]
+  },
+  {
+   "key": "c17",
+   "ms": 22493,
+   "passed": true,
+   "chainLine": "(none)",
+   "dftView": "Fault coverage 100%\n\n18 of 18 stuck-at faults are caught by 4 test patterns. Faults are counted on a simple-gate version of your design (AND, OR, XOR, NOT, MUX), not on the gf180mcuD cells, so this is not a silicon number.\n\nNo flip-flops: combinational test only, no scan chain.\n\nTest patterns (4)\nCo",
+   "chainTest": "no button (no flops or no clock)",
+   "consoleErrors": [
+    "Access to fetch at 'https://nishkam-api.nishkam-backend.workers.dev/flags' from origin 'http://127.0.0.1:8052' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://nishkam-api.nishkam-backend.workers.dev/flags' from origin 'http://127.0.0.1:8052' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'http://127.0.0.1:8052' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://127.0.0.1' that is not equal to the supplied origin.",
+    "Failed to load resource: net::ERR_FAILED"
+   ]
+  }
+ ]
+}

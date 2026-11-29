@@ -1,0 +1,22 @@
+PASS counter: scan insertion, scan_en=0 proven equivalent
+PASS counter: mutated scan mux is caught by the equivalence proof
+PASS counter: shift with scan_en=1 moves scan_in to scan_out after N cycles
+PASS acc: scan insertion, scan_en=0 proven equivalent
+PASS acc: mutated scan mux is caught by the equivalence proof
+PASS acc: shift with scan_en=1 moves scan_in to scan_out after N cycles
+PASS #242: a miswired chain still passes the scan_en=0 proof, scanApply catches it
+PASS #242: the .bench has no clock input and keeps RTL output port names
+PASS c17 bench: Quaigh ATPG reaches 100% coverage
+PASS min.bench (#194): 4-gate miter does not crash Kissat on wasm32
+   counter: coverage 100% patterns 6 faults {"detected":32,"total":32} chain q[0],q[1],q[2],q[3]
+PASS counter: full handle() gives patterns, coverage and a passing cross-check
+   acc: coverage 100% patterns 6 faults {"detected":38,"total":38} chain q[0],q[1],q[2]
+PASS acc: full handle() with enable logic and 3 flops
+   counter10: coverage 100% patterns 8 faults {"detected":40,"total":40} chain q[0],q[1],q[2],q[3]
+PASS counter10 (#194): combined rst || (en && q==9) form passes ATPG
+PASS ports named n<number> do not collide with internal net names (#201, c17)
+PASS combinational design: no chain, ATPG only
+PASS negedge flop is refused in plain words
+PASS counter: generated cocotb chain test passes on the scanned netlist
+PASS counter: the same chain test fails when one expected bit is wrong
+atpg selftest ok

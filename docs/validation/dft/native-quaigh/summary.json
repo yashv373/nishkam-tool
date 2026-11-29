@@ -5,17 +5,17 @@
     "faultsTotal": 20,
     "coverage": 100.0,
     "patterns": 5,
-    "atpgMs": 4.17,
-    "simMs": 3.2,
+    "atpgMs": 5.59,
+    "simMs": 4.16,
     "atpgRunsMs": [
-      4.98,
-      4.17,
-      3.82
+      5.8,
+      5.59,
+      4.96
     ],
     "simRunsMs": [
-      3.2,
-      3.73,
-      3.02
+      4.15,
+      4.79,
+      4.16
     ],
     "crossSimWasmTvExactAuMatch": true,
     "rawTvByteIdentical": false
@@ -26,17 +26,17 @@
     "faultsTotal": 18,
     "coverage": 100.0,
     "patterns": 6,
-    "atpgMs": 3.44,
-    "simMs": 2.85,
+    "atpgMs": 4.24,
+    "simMs": 3.24,
     "atpgRunsMs": [
-      4.02,
-      3.24,
-      3.44
+      5.51,
+      4.24,
+      3.86
     ],
     "simRunsMs": [
-      2.54,
-      2.85,
-      2.99
+      3.68,
+      3.24,
+      3.07
     ],
     "crossSimWasmTvExactAuMatch": true,
     "rawTvByteIdentical": false
@@ -47,17 +47,17 @@
     "faultsTotal": 32,
     "coverage": 100.0,
     "patterns": 6,
-    "atpgMs": 3.25,
-    "simMs": 2.7,
+    "atpgMs": 3.85,
+    "simMs": 3.55,
     "atpgRunsMs": [
-      3.25,
-      3.33,
-      3.11
+      4.67,
+      3.85,
+      3.81
     ],
     "simRunsMs": [
-      2.7,
-      2.68,
-      2.9
+      3.48,
+      3.55,
+      3.66
     ],
     "crossSimWasmTvExactAuMatch": true,
     "rawTvByteIdentical": false
@@ -67,18 +67,18 @@
     "faultsDetected": 38,
     "faultsTotal": 38,
     "coverage": 100.0,
-    "patterns": 6,
-    "atpgMs": 3.8,
-    "simMs": 2.93,
+    "patterns": 7,
+    "atpgMs": 4.24,
+    "simMs": 3.54,
     "atpgRunsMs": [
-      3.59,
-      3.8,
-      3.8
+      5.04,
+      3.85,
+      4.24
     ],
     "simRunsMs": [
-      2.93,
-      3.43,
-      2.79
+      3.87,
+      3.54,
+      3.23
     ],
     "crossSimWasmTvExactAuMatch": true,
     "rawTvByteIdentical": false
@@ -88,18 +88,18 @@
     "faultsDetected": 24,
     "faultsTotal": 24,
     "coverage": 100.0,
-    "patterns": 6,
-    "atpgMs": 3.52,
-    "simMs": 2.87,
+    "patterns": 5,
+    "atpgMs": 4.77,
+    "simMs": 3.96,
     "atpgRunsMs": [
-      3.7,
-      3.52,
-      2.95
+      5.93,
+      3.99,
+      4.77
     ],
     "simRunsMs": [
-      2.98,
-      2.56,
-      2.87
+      3.99,
+      3.2,
+      3.96
     ],
     "crossSimWasmTvExactAuMatch": true,
     "rawTvByteIdentical": false
@@ -110,17 +110,17 @@
     "faultsTotal": 198,
     "coverage": 100.0,
     "patterns": 20,
-    "atpgMs": 5.24,
-    "simMs": 4.55,
+    "atpgMs": 9.93,
+    "simMs": 5.63,
     "atpgRunsMs": [
-      5.24,
-      4.99,
-      6.68
+      8.09,
+      9.93,
+      16.38
     ],
     "simRunsMs": [
-      4.55,
-      4.73,
-      4.5
+      5.58,
+      5.63,
+      5.85
     ],
     "crossSimWasmTvExactAuMatch": true,
     "rawTvByteIdentical": false
@@ -130,18 +130,18 @@
     "faultsDetected": 264,
     "faultsTotal": 264,
     "coverage": 100.0,
-    "patterns": 15,
-    "atpgMs": 5.85,
-    "simMs": 3.99,
+    "patterns": 16,
+    "atpgMs": 8.08,
+    "simMs": 6.03,
     "atpgRunsMs": [
-      5.47,
-      5.85,
-      6.71
+      8.08,
+      8.07,
+      10.01
     ],
     "simRunsMs": [
-      3.99,
-      3.93,
-      4.45
+      6.03,
+      5.43,
+      6.15
     ],
     "crossSimWasmTvExactAuMatch": true,
     "rawTvByteIdentical": false

@@ -1,0 +1,30 @@
+[
+  {
+    "key": "c17_bench",
+    "wasmSimOfNativeTvMatchesNativeAu": true
+  },
+  {
+    "key": "c17",
+    "wasmSimOfNativeTvMatchesNativeAu": true
+  },
+  {
+    "key": "counter",
+    "wasmSimOfNativeTvMatchesNativeAu": true
+  },
+  {
+    "key": "acc",
+    "wasmSimOfNativeTvMatchesNativeAu": true
+  },
+  {
+    "key": "s27",
+    "wasmSimOfNativeTvMatchesNativeAu": true
+  },
+  {
+    "key": "s298",
+    "wasmSimOfNativeTvMatchesNativeAu": true
+  },
+  {
+    "key": "s344",
+    "wasmSimOfNativeTvMatchesNativeAu": true
+  }
+]

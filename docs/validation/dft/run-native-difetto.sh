@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Run native Difetto's DFT flow (Yosys 0.62 + difetto.so scan_replace & sdff_cut + nl2bench 0.13.0 + Quaigh 0.0.6)
 # on gf180mcu_fd_sc_mcu7t5v0 (tt 25C 5.00V), matching Difetto's ScanReplace -> Cut -> WriteBench -> QuaighATPG -> QuaighSim.
-# Usage inside nixos/nix:latest with difetto-nix-store mounted at /nix:
-#   bash /work/run-native-difetto.sh /work/designs /work/native-difetto /tech/gf180mcu_fd_sc_mcu7t5v0_mapping.json /lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00.lib.gz
+# Called by run-native-all.sh, which resolves the tool paths with `nix build --print-out-paths` and exports
+# YOSYS, DIFETTO_PLUGIN, NL2BENCH, QUAIGH. Usage: bash run-native-difetto.sh <designs> <out> <mapping.json> <lib.gz>
+# Note: native Difetto stitches its chain in OpenROAD (Difetto.Chain step, after placement); this script does NOT, so no chain length is recorded.
 set -euo pipefail
 
 DESIGNS_DIR="${1:?designs dir}"
@@ -10,9 +11,7 @@ OUT_DIR="${2:?out dir}"
 MAP_JSON="${3:?difetto mapping json}"
 LIB_GZ="${4:?gf180 lib.gz}"
 
-YOSYS=/nix/store/91x36w74dgvx6fipmkk9a58sd5zzml0c-yosys-with-plugins-0.62/bin/yosys
-NL2BENCH=/nix/store/rk1piw2xa9z22pfdk3zfqkvjy71m9y3j-python3.13-nl2bench/bin/nl2bench
-QUAIGH=/nix/store/qg7ixjaii9p61qzasc8pn670gxkrv9pm-quaigh-0.0.6/bin/quaigh
+YOSYS="${YOSYS:?}"; NL2BENCH="${NL2BENCH:?}"; QUAIGH="${QUAIGH:?}"; PLUGIN="${DIFETTO_PLUGIN:?}"
 
 mkdir -p "$OUT_DIR"
 TMP=$(mktemp -d /tmp/difetto_val.XXXXXX)
@@ -25,14 +24,14 @@ cp "$MAP_JSON" "$TMP/mapping.json"
   echo "yosys: $("$YOSYS" -V)"
   echo "nl2bench: $("$NL2BENCH" --version 2>&1 || true)"
   echo "quaigh: $("$QUAIGH" --version)"
-  echo "difetto_plugin: /nix/store/0m2v9sim809hmqbx89y2cv92qzh7191p-yosys-difetto-0.1.0/share/yosys/plugins/difetto.so"
+  echo "difetto_plugin: $PLUGIN"
   uname -a
 } | tee "$OUT_DIR/versions.txt"
 
-python3 - "$DESIGNS_DIR" "$OUT_DIR" "$TMP" "$YOSYS" "$NL2BENCH" "$QUAIGH" <<'PY'
+python3 - "$DESIGNS_DIR" "$OUT_DIR" "$TMP" "$YOSYS" "$NL2BENCH" "$QUAIGH" "$PLUGIN" <<'PY'
 import json, os, re, shutil, statistics, subprocess, sys, time
 
-designs_dir, out_dir, tmp, yosys, nl2bench, quaigh = sys.argv[1:7]
+designs_dir, out_dir, tmp, yosys, nl2bench, quaigh, plugin = sys.argv[1:8]
 lib = os.path.join(tmp, "gf180.lib")
 mapping = os.path.join(tmp, "mapping.json")
 
@@ -71,7 +70,7 @@ for c in CASES:
 
     # Step 1: Yosys synth to gf180mcu_fd_sc_mcu7t5v0 + Difetto scan_replace + sdff_cut
     ys_lines = [
-        "plugin -i difetto",
+        f"plugin -i {plugin}",
         f"read_liberty -lib {lib}",
         f"read_verilog -sv {vsrc}",
         f"synth -flatten -top {top}",
@@ -146,7 +145,8 @@ for c in CASES:
         "ok": True,
         "scanFlops": scan_flops,
         "nonScanFlops": non_scan_flops,
-        "chainLength": scan_flops,
+        "chainLength": None,   # Difetto stitches in OpenROAD; not run here
+        "sdffCutRan": bool(clk),
         "benchInputs": sum(1 for l in bench_lines if l.startswith("INPUT(")),
         "benchOutputs": sum(1 for l in bench_lines if l.startswith("OUTPUT(")),
         "benchGates": sum(1 for l in bench_lines if "=" in l),
@@ -163,7 +163,7 @@ for c in CASES:
     results.append(row)
     print(f"{key}: scanFlops={scan_flops} (nonScan={non_scan_flops}) cov={row['coverage']}% "
           f"faults={row['faultsDetected']}/{row['faultsTotal']} patterns={row['patterns']} "
-          f"gates={row['benchGates']} yosysMs={row['yosysMs']} nl2bMs={row['nl2benchMs']} atpgMs={row['atpgMs']}")
+          f"gates={row['benchGates']} yosysMs={row['yosysMs']} nl2bMs={row['nl2benchMs']} atpgMs={row['atpgMs']} simMs={row['simMs']} totalMs={row['totalMs']}")
 
 with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf8") as f:
     json.dump(results, f, indent=2)

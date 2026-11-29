@@ -1,0 +1,6 @@
+c17 native sim of WASM tv == WASM au: yes
+counter native sim of WASM tv == WASM au: yes
+acc native sim of WASM tv == WASM au: yes
+s27 native sim of WASM tv == WASM au: yes
+s298 native sim of WASM tv == WASM au: yes
+s344 native sim of WASM tv == WASM au: yes

@@ -1,0 +1,8 @@
+c17 (bench): 100% { detected: 20, total: 20 } patterns: 5 atpgMs: 2.26 simMs: 1.31
+c17 (RTL): flops=0 cov=100% faults=18/18 patterns=4 chainApplyMismatches=null eq=null xchk=0 handleMs=336.4 atpgMs=2.24 simMs=1.02
+counter: flops=4 cov=100% faults=32/32 patterns=6 chainApplyMismatches=0 eq=true xchk=0 handleMs=1286.5 atpgMs=2.61 simMs=1.43
+acc: flops=3 cov=100% faults=38/38 patterns=6 chainApplyMismatches=0 eq=true xchk=0 handleMs=1114.5 atpgMs=2.76 simMs=1.44
+s27: flops=3 cov=100% faults=24/24 patterns=6 chainApplyMismatches=0 eq=true xchk=0 handleMs=719 atpgMs=2.75 simMs=1.5
+s298: flops=14 cov=100% faults=198/198 patterns=19 chainApplyMismatches=0 eq=true xchk=0 handleMs=2152.7 atpgMs=12.6 simMs=4.35
+s344: flops=15 cov=100% faults=264/264 patterns=20 chainApplyMismatches=0 eq=true xchk=0 handleMs=2582.2 atpgMs=8.96 simMs=5.1
+Wrote C:\Users\Asus\Desktop\Keller\.claude\worktrees\agent-a928df954af89280c\docs\validation\dft\browser\summary.json

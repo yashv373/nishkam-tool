@@ -1,0 +1,92 @@
+Lint passed.
+Functional verification: Usually a few seconds. The first run downloads the simulator.
+Functional verification skipped: no testbench selected.
+Functional verification: skipped: no testbench
+Synthesis: Usually 5 to 15 seconds. The first run downloads Yosys (about 11 MB).
+======== ABC command line "source /tmp/yosys-liberty-scl-cache/yosys_merged_scl_convert_df976a1b.script"
+Parsing finished successfully.  Parsing time =     0.01 sec
+gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1".
+gf180mcu_fd_sc_mcu7t5v0__dffrnq_1".
+gf180mcu_fd_sc_mcu7t5v0__fill_4" without logic function.
+" without logic function.
+gf180mcu_fd_sc_mcu7t5v0__invz_8".
+gf180mcu_fd_sc_mcu7t5v0__latsnq_1
+".
+gf180mcu_fd_sc_mcu7t5v0__sdffsnq_1
+".
+Library "gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00" from "./cells.lib" has 145 cells (84 skipped: 48 seq; 15 tri-state; 21 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.02 sec
+Memory =    0.68 MB. Time =     0.02 sec
+Warning: Detected 6 multi-output cells (for example, "gf180mcu_fd_sc_mcu7t5v0__addf_1").
+NOTE: This design has 8083 cells. Place and route in the browser has been run up to about 8,000 cells (PicoRV32: routing took about 8 minutes, but Netgen LVS did not finish in 45) and gets slower as it grows. Step time limits are raised for you. The local runner (LibreLane) is faster.
+NOTE: Estimate for 8083 cells: the whole browser flow takes about 60–145 min; LVS (in Signoff) is the longest step: 51–128 min.
+Synthesis passed.
+NOTE: 1610 cells exceeds the inline schematic limit (500). Use Open SVG in new tab or Download schematic.svg in the Schematic tab.
+Schematic passed.
+OpenSTA: setup WS 17.0312 ns, hold WS 0.7314 ns, Fmax 20.15 MHz, power 34500.0 uW (8259 ms)
+OpenSTA: setup WS -22.9151 ns, hold WS 1.4498 ns, Fmax 11.16 MHz, power 26000.0 uW (7854 ms)
+OpenSTA: setup WS 35.3584 ns, hold WS 0.4119 ns, Fmax 31.94 MHz, power 46400.0 uW (7911 ms)
+Floorplan is part of Placement in the browser flow (the die is sized from the cells). Experimental: OpenROAD place and route in WebAssembly (or the older graywolf + qrouter), then Magic and Netgen. Choose Flow recipe 'LibreLane Classic' in Properties for LibreLane's steps; results can differ from a LibreLane run (see Reports).
+Floorplan passed.
+Placement: Can take a few seconds to a minute.
+WARNING: This design has 8083 cells. Place and route in the browser has been run up to about 8,000 cells (PicoRV32: routing took about 8 minutes, but Netgen LVS did not finish in 45) and gets slower as it grows. Step time limits are raised for you. The local runner (LibreLane) is faster.
+OpenROAD threads: 1
+OpenROAD: tap cells
+OpenROAD: power grid
+OpenROAD: global placement
+OpenROAD: pin placement
+OpenROAD: buffers
+OpenROAD: detailed placement
+Placement: 11078 instances (with tap cells), die 600 x 600 um (24654 ms)
+LibreLane fit check for a 600.0 x 600.0 µm die (core 586.2 x 568.4 µm = 333,196 µm²):
+  cells 228,689 µm² + taps and endcaps 10,603 + port buffers 14,364 + repair buffers 20,582 + clock buffers 14,407 = 288,646 µm² = 87% of the core.
+  Global placement (where GPL-0301 is raised) sees 78%: cells plus pin-density padding 25,156 µm² over the core minus the taps.
+Placement passed.
+OpenROAD threads: 1
+CTS: 667 clock buffers, 2 sinks, latency 13.63 ns, skew 0.45 ns (91124 ms)
+Clock Tree passed.
+Routing: Can take a few seconds to a minute.
+OpenROAD threads: 1
+OpenROAD: global route
+OpenROAD: detailed route
+TritonRoute: 8543 DRC violations after this iteration
+TritonRoute: 3163 DRC violations after this iteration
+TritonRoute: 2932 DRC violations after this iteration
+TritonRoute: 296 DRC violations after this iteration
+TritonRoute: 52 DRC violations after this iteration
+TritonRoute: 2 DRC violations after this iteration
+TritonRoute: 2 DRC violations after this iteration
+TritonRoute: 0 DRC violations after this iteration
+OpenROAD: fill cells
+OpenROAD: parasitics (OpenRCX nom)
+OpenROAD: parasitics (OpenRCX min)
+OpenROAD: parasitics (OpenRCX max)
+OpenROAD: IR drop (PDNSim)
+Routing: DRC 0 after 8 iterations, wire 600628 um, 78585 vias (2444234 ms)
+IR drop (PDNSim, VDD 5 V): worst 0.872 mV, average 0.229 mV, total power 58.700 mW
+Routing passed.
+Post-route STA: Usually a few seconds.
+OpenSTA: setup WS 30.5476 ns, hold WS -0.0334 ns, Fmax 27.69 MHz, power 43800.0 uW (19977 ms)
+OpenSTA: setup WS 8.1738 ns, hold WS -11.4907 ns, Fmax 17.1 MHz, power 35000.0 uW (19244 ms)
+OpenSTA: setup WS 33.9689 ns, hold WS 0.3738 ns, Fmax 30.58 MHz, power 55100.0 uW (20000 ms)
+OpenSTA: setup WS 30.9359 ns, hold WS 0.0889 ns, Fmax 27.99 MHz, power 42800.0 uW (18828 ms)
+OpenSTA: setup WS 10.4144 ns, hold WS -11.2821 ns, Fmax 17.78 MHz, power 34300.0 uW (19658 ms)
+OpenSTA: setup WS 34.2255 ns, hold WS 0.3683 ns, Fmax 30.82 MHz, power 53800.0 uW (18221 ms)
+OpenSTA: setup WS 30.0717 ns, hold WS -0.1852 ns, Fmax 27.33 MHz, power 45000.0 uW (18154 ms)
+OpenSTA: setup WS 5.4894 ns, hold WS -11.7487 ns, Fmax 16.35 MHz, power 35900.0 uW (19302 ms)
+OpenSTA: setup WS 33.6584 ns, hold WS 0.3605 ns, Fmax 30.3 MHz, power 56600.0 uW (19617 ms)
+NOTE: Hold slack is negative in post-route.nom_ss_125C_4v50, post-route.min_ss_125C_4v50, post-route.max_tt_025C_5v00, post-route.max_ss_125C_4v50. With a real clock tree the clock arrives later in slow corners, while input delays still count from the ideal clock edge, and the browser flow does not fix hold. This is a real result for an unrepaired design.
+WARNING: timing fails: hold WNS −11.75 ns. The run continues; fix the timing (clock period, die or placement) and run again.
+Signoff: Usually 5 to 15 seconds. The first run downloads Magic and Netgen.
+Magic: reading tech, LEF, GDS and routed DEF ...
+Magic: reading tech, LEF, GDS and routed DEF done in 8.26 s
+Magic: writing GDS ...
+Magic: writing GDS done in 45.76 s
+Magic: DRC ...
+Magic: DRC done in 113.25 s
+DRC: 0 error tiles (0 inside library cells, 0 from the layout)
+No errors found.
+Magic: extracting for LVS ...
+Magic: extracting for LVS done in 15.59 s
+Netgen: LVS comparing layout and netlist ...
+LVS: MATCH; devices 9292,9292, nets 9330,9330; Circuits match uniquely.
+Signoff passed.

@@ -2001,6 +2001,82 @@ Differences, both checked in the logs:
 
 ---
 
+## 32. PicoRV32 full flow in the browser (issue #273)
+
+Status: **comparison pending.** Date: 2026-11-30. **Claimed, and no other:** Studio ran the whole RTL-to-GDS flow on PicoRV32 (8,083 cells, 1.6k flip-flops) in WebAssembly, ended with 0 TritonRoute DRC, 0 Magic DRC and a Netgen LVS match (`9292/9292` devices, `9330/9330` nets), and took 50:07. Not claimed: that the result matches LibreLane. The native LibreLane run on the same design **failed in detailed routing** (below), so there is no native DRC, LVS, wire length or post-route timing to put next to ours. Only the steps up to global routing could be compared. Nothing in this section says the clock tree or the hold timing of the browser run is good: they differ a lot from native (see the table) and the browser's hold timing fails.
+
+### Design and setup
+
+- Design: PicoRV32 (`picorv32.v`, YosysHQ/picorv32, ISC licence, copyright Clifford Wolf; the licence text is in the file header), top `picorv32`, clock port `clk`. Same file in both runs (`C:\Users\Asus\Nishkam\research\picorv32-15mhz\src\picorv32.v`).
+- Settings, both flows: `gf180mcuD`, 7-track cells (`gf180mcu_fd_sc_mcu7t5v0`), clock period 66.667 ns (15 MHz), die `600 x 600 um` (absolute), placement target density 50%, CTS buffers limited to `clkbuf_8`, `clkbuf_4`, `clkbuf_2` (root buffer `clkbuf_8`, as in `BASE_CONFIG` of `runner/nishkam_runner.py`).
+
+### How OUR browser flow was run
+
+- Date 2026-11-30, local build at commit `e7357d4` (the same Studio code as the live site at that time), `127.0.0.1`, headless Microsoft Edge. Settings in Properties: Flow recipe `studio`, parasitic extractor OpenRCX, Multi-corner on, 8 OpenROAD threads asked for. The console printed `OpenROAD threads: 1` for each OpenROAD step, so the run used one thread (the threaded build needs a cross-origin isolated page; why the page was not isolated was not checked).
+- Engines (`web/vendor/*/SOURCE.md`): Yosys `@yowasp/yosys@0.68.1207`; OpenROAD master `6f3f28c` (placement, CTS and routing; single-thread build in use, see the thread line above); OpenSTA `defec0b` (3.1.0) with gf180 liberty tables for three corners (`tt_025C_5v00`, `ss_125C_4v50`, `ff_n40C_5v50`) and OpenRCX rules `nom`/`min`/`max` (9 post-route corners); Magic `bed8d4f`; Netgen `3cb047b`.
+- Result: `Run passed in 50:07`. Evidence: `docs/validation/logs/picorv32-2026-11-30/browser-console.txt`, `browser-ppa.txt`, `browser-reports.txt` (the repeated liberty-reader lines and the "still running" lines are cut out; the originals are in `C:\Users\Asus\Nishkam\research\picorv32-15mhz-fixed\`).
+- Stage times from the console: placement 24.7 s, clock tree 91.1 s, routing 2,444 s (TritonRoute violations per iteration: 8,543, 3,163, 2,932, 296, 52, 2, 2, 0), Magic GDS write 45.8 s, Magic DRC 113.3 s, extraction 15.6 s.
+
+### How the TRADITIONAL flow was run
+
+- Container `gf180`, image `hpretl/iic-osic-tools:chipathon26` (`sha256:b3a754709b6d`, same as sections 26 and 28), LibreLane `v3.0.2` Classic, OpenROAD `26Q2-254-g61932e897`, Yosys `0.64 (6d2c445ae)`. WSL2 gives the container 16 threads and about 9 GB of RAM. Job folder `C:\Users\Asus\eda\designs\val32_picorv32` (= `/foss/designs/val32_picorv32`).
+- Config (`logs/picorv32-2026-11-30/native-config.json`): `FP_SIZING: absolute`, `DIE_AREA: [0, 0, 600, 600]`, `CLOCK_PERIOD: 66.667`, `PL_TARGET_DENSITY_PCT: 50`, `PDK: gf180mcuD`, `STD_CELL_LIBRARY: gf180mcu_fd_sc_mcu7t5v0`, the three CTS buffers and root buffer above, `DESIGN_NAME: picorv32`, `CLOCK_PORT: clk`, `VERILOG_FILES: dir::picorv32.v`. Everything else is the gf180mcuD default (for example `IO_DELAY_CONSTRAINT` 20%, `CLOCK_UNCERTAINTY_CONSTRAINT` 0.25 ns, `MAX_FANOUT_CONSTRAINT` 10).
+- Command, run once (`MSYS_NO_PATHCONV=1` in Git Bash):
+```sh
+docker exec -w /foss/designs/val32_picorv32 gf180 bash -lc \
+ 'unset PDK STD_CELL_LIBRARY; librelane --pdk gf180mcuD --scl gf180mcu_fd_sc_mcu7t5v0 config.json --run-tag run'
+```
+- **It failed in step 44, detailed routing (`OpenROAD.DetailedRouting`), after about 16 minutes (exit code 2).** TritonRoute printed `[ERROR DRT-0073] No access point for clkbuf_4_12_0_clk/I (gf180mcu_fd_sc_mcu7t5v0__clkbuf_8)` and `drt.tcl, 122 DRT-0073`; the log has 7 such lines, all on `clkbuf_8` clock-tree cells, so the router could not reach pins of the clock buffers CTS placed. (The runner's comment about `clkbuf_16` and DRT-1231 is the same family of pin-access trouble on gf180.) Steps 1 to 43 (synthesis, floorplan, tap cells, power grid, global placement, repair, detailed placement, CTS, post-CTS repair, global route, antenna check, mid-flow STA) finished. No GDS, no Magic or KLayout DRC and no LVS exist for the native run. Log: `logs/picorv32-2026-11-30/native-failure.txt`; step metrics kept as `native-*-state_out.json`. The run was not repeated with other settings.
+
+### Side-by-side pictures
+
+| Browser Studio, Layout tab after the run (routed, 0 violations) | LibreLane, placement after CTS (step 35; no routing exists) |
+|---|---|
+| ![PicoRV32 in Studio](img/picorv32-browser-layout.webp) | ![PicoRV32 LibreLane placement after CTS](img/picorv32-librelane-cts-placement.webp) |
+
+The right picture is not a LibreLane image: LibreLane made no layout picture and no GDS, and a KLayout draw of the DEF came out unreadable. It is a dot plot we drew ourselves from the cell positions in `35-openroad-cts/picorv32.def` (orange flip-flops, blue logic, green buffers and inverters, pink clock buffers, grey tap and endcap cells; one square per cell, only to show where cells sit; the plot's own cell count was not checked against the metrics). It is not like-for-like with the left picture, which shows routed wires.
+
+### Numbers
+
+Browser values are from the Studio run above. Native values are from the LibreLane metrics of the stated step (`logs/picorv32-2026-11-30/native-*`). "n/a" means LibreLane never got there.
+
+| Metric | Browser Studio | Native LibreLane 3.0.2 | Verdict and reason |
+|---|---|---|---|
+| Synthesized cells | 8,083 | 8,321 | **close** (-2.9%; Yosys 0.68 in the browser against 0.64 in LibreLane, and different synthesis scripts) |
+| Synthesized area | 228,689 um2 | 239,351 um2 | **differs** (-4.5%; same reason) |
+| Clock sinks / flip-flops | CTS line says `2 sinks` (not explained) | 1,596 | **differs** (the browser console line looks wrong or counts something else; not investigated) |
+| Placed instances, with taps | 11,078 after placement | 11,968 after detailed placement (incl. 2,423 tap and endcap cells and 1,224 timing repair buffers) | **close** |
+| Standard-cell area, no tap or fill | 282,040 um2 post-route (utilisation 84.6% of core 333,260 um2) | 289,222 um2 at CTS (299,860 um2 incl. 10,638 um2 of taps and endcaps; 90.0% utilisation incl. taps) | **close** (-2.5%; taken at different steps) |
+| Clock tree cells | 667 clock buffers | 113 TritonCTS buffers (148 clock buffers and 26 clock inverters in the metrics) | **differs** (5.9x as many in the browser; cause not found) |
+| Clock latency | 13.63 ns | 1.47 to 1.53 ns | **differs** (about 9x) |
+| Clock skew | 0.45 ns | 0.06 ns (max minus min latency, rise); worst setup skew 0.30 ns in the metrics | **differs** |
+| Wire length | 600,628 um routed (detailed route) | 991,074 um global-route estimate; 645,201 um earlier estimate | **not comparable** (browser value is detailed-routed, native has no detailed route) |
+| Vias | 78,585 routed | 84,120 global-route estimate | **not comparable** (same reason) |
+| TritonRoute DRC | 0 | detailed routing failed (DRT-0073) | **differs** (native did not finish) |
+| Magic DRC | 0 error tiles | n/a | **pending** |
+| KLayout DRC | not run | n/a | **not run** |
+| LVS | Netgen match, `9292/9292` devices, `9330/9330` nets | n/a | **pending** |
+| Pre-route setup WNS (`nom_tt` / `nom_ss` / `nom_ff`) | 17.03 / -22.92 / 35.36 ns | 27.28 / 16.87 / 31.69 ns | **differs** (browser fails `ss` before layout, native passes; LibreLane puts 13.33 ns input and output delay and 0.25 ns uncertainty on the ports, the browser's pre-layout STA uses the delays set in Properties (not re-read for this run); not isolated which of these causes the gap) |
+| Pre-route hold WNS (`nom_tt` / `nom_ss` / `nom_ff`) | 0.731 / 1.450 / 0.412 ns | 0.572 / 1.288 / 0.256 ns | **close** (browser higher by 0.16 ns in each corner) |
+| Post-CTS or post-route setup WNS, `nom_tt` | 30.548 ns (post-route, OpenRCX) | 27.316 ns (after global route, estimated parasitics) | **close** (different step, different parasitics) |
+| Post-CTS or post-route hold WNS, `nom_tt` | -0.033 ns | +0.609 ns | **differs** (browser clock tree is much deeper, see latency) |
+| Hold WNS `nom_ss` and `nom_ff` after layout | -11.49 ns (`nom_ss`), +0.374 ns (`nom_ff`); worst of 9 corners -11.749 ns (`max_ss`) | the `ss` and `ff` values in LibreLane's mid-flow metrics equal the numbers from before layout (1.288 / 0.256 ns), so they were not refreshed | **not comparable** |
+| Setup WNS, worst of 9 corners | +5.489 ns (`max_ss`), Fmax 16.35 MHz at 66.667 ns | n/a | **pending** |
+| Power, `nom_tt` | 43.8 mW | 41.9 mW (after global route) | **close** (+4.4%; default activity on both sides) |
+| IR drop (PDNSim, 5 V) | worst 0.872 mV | n/a | **pending** |
+| Run time | 50:07 (about 41 min of it routing) | about 16 min to the failure | not a comparison (different machines, one thread in the browser) |
+
+### What is NOT validated
+
+- **Hold closure.** The browser run fails hold: worst -11.749 ns at `max_ss_125C_4v50` (also -11.49 at `nom_ss`, -11.28 at `min_ss`, and a small -0.033 ns at `nom_tt`). Input delays count from the ideal clock edge while the clock arrives about 13.6 ns late through 667 clock buffers, so the input-to-register paths fail in the slow corners. The browser flow does not repair hold. The native clock tree is far shallower (about 1.5 ns), so this failure may come from how the browser CTS built the tree; that is **not** explained and the browser run is not shown to be a good design.
+- **The clock tree itself.** 667 against 113 buffers, 13.6 against 1.5 ns latency, and the `2 sinks` console line are unexplained differences. Do not rely on the browser CTS for a design this size until they are understood.
+- **Detailed routing, DRC, LVS and post-route timing against LibreLane.** The native run did not get past detailed routing, so every comparison after that step is pending. Browser DRC 0 and LVS match are each flow's own result on its own layout, with no native layout to check them against. KLayout DRC was not run on the browser GDS.
+- **Gate-level simulation of the routed netlist**, any simulation of the design (no testbench was run; "Functional verification skipped"), equivalence check of the routed netlist, scan and formal.
+- **Native OpenSTA on the browser's routed netlist and SPEF**, and the 9 browser corners against native (native reports only `nom_tt` after layout and did not refresh `ss`/`ff`).
+- **Repair steps LibreLane runs that the browser flow does not** (multi-corner `repair_design`, post-CTS timing repair, antenna and hold repair): their effect on the table was not measured.
+- **Repeatability.** One browser run and one native run; the native run was not repeated with other CTS settings to see whether it routes.
+- Threaded OpenROAD for this design (the run used one thread), other browsers than Microsoft Edge, and designs larger than about 8,000 cells.
+
 ## Claims under review
 
 An independent review (a different AI model, 2026-11-10, issue #40) went through this report. Points that were right are fixed in the text above. Points that need a new run are here; until the run is done the claim stays narrowed as written above. Each step needs the container (`docker start gf180`; in Git Bash `export MSYS_NO_PATHCONV=1`).

@@ -1,0 +1,14 @@
+{
+  "meta": {"version": 3, "flow": "Classic"},
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [0, 0, 600, 600],
+  "CLOCK_PERIOD": 66.667,
+  "PL_TARGET_DENSITY_PCT": 50,
+  "PDK": "gf180mcuD",
+  "STD_CELL_LIBRARY": "gf180mcu_fd_sc_mcu7t5v0",
+  "CTS_CLK_BUFFERS": ["gf180mcu_fd_sc_mcu7t5v0__clkbuf_8", "gf180mcu_fd_sc_mcu7t5v0__clkbuf_4", "gf180mcu_fd_sc_mcu7t5v0__clkbuf_2"],
+  "CTS_ROOT_BUFFER": "gf180mcu_fd_sc_mcu7t5v0__clkbuf_8",
+  "DESIGN_NAME": "picorv32",
+  "CLOCK_PORT": "clk",
+  "VERILOG_FILES": ["dir::picorv32.v"]
+}

@@ -1,0 +1,500 @@
+Editor
+Schematic
+Waveform
+Layout
+GDS
+PPA
+Reports
+Browser timing (gf180mcuD): one corner (typical (25 °C, 5.0 V); turn on Multi-corner in Properties for every corner of the standard flow) and an ideal clock before layout and a real clock tree (OpenROAD TritonCTS) after routing. Wire delays come from OpenRCX (default, run after OpenROAD routing) or Magic, as chosen in Properties.
+Tables
+Raw
+12 timing rows
+CLOCK SPEED
+16.35 MHz
+Post-route, max_ss_125C_4v50: timing FAILS
+Clock period
+66.67 ns
+Worst setup slack
+5.489 ns
+Worst hold slack
+-11.749 ns
+Fmax = 1 / (period minus worst setup slack); from the same OpenSTA numbers.
+POWER
+35.9 mW
+OpenSTA Post-route, max_ss_125C_4v50 corner
+Internal
+23.9 mW
+(66.4%)
+Switching
+12.1 mW
+(33.6%)
+Leakage
+7.13 µW
+(0.0%)
+Default switching activity, not your testbench.
+AREA
+282040 µm²
+standard-cell area, without fill and tap cells (OpenROAD routed layout (DEF), cell sizes from the LEF)
+Die
+360000 µm²
+Core
+333260 µm²
+Fill / tap
+51227 µm²
+Utilization (cells / core)
+84.6 %
+Placed instances (incl. buffers, fill)
+17,925
+TIMING PER STAGE AND CORNER OpenSTA (browser). Slack, WNS and TNS in ns.
+Timing per stage and corner
+Stage	Corner	Setup WNS (ns)	Setup TNS (ns)	Hold WNS (ns)	Hold TNS (ns)	Setup violations	Hold violations	Slew / cap / fanout violations	
+Paths
+
+Pre-PnR	nom_tt_025C_5v00	17.03	0	0.7314	0	0	0	yes, see Raw	paths
+Pre-PnR	nom_ss_125C_4v50	-22.92	-982.2	1.45	0	yes	0	yes, see Raw	paths
+Pre-PnR	nom_ff_n40C_5v50	35.36	0	0.4119	0	0	0	yes, see Raw	paths
+Post-route	nom_tt_025C_5v00	30.55	0	-0.0334	-0.0334	0	yes	yes, see Raw	paths
+Post-route	nom_ss_125C_4v50	8.174	0	-11.49	-865.5	0	yes	yes, see Raw	paths
+Post-route	nom_ff_n40C_5v50	33.97	0	0.3738	0	0	0	yes, see Raw	paths
+Post-route	min_tt_025C_5v00	30.94	0	0.0889	0	0	0	yes, see Raw	paths
+Post-route	min_ss_125C_4v50	10.41	0	-11.28	-861.3	0	yes	yes, see Raw	paths
+Post-route	min_ff_n40C_5v50	34.23	0	0.3683	0	0	0	yes, see Raw	paths
+Post-route	max_tt_025C_5v00	30.07	0	-0.1852	-0.4578	0	yes	yes, see Raw	paths
+Post-route	max_ss_125C_4v50	5.489	0	-11.75	-871.6	0	yes	yes, see Raw	paths
+Post-route	max_ff_n40C_5v50	33.66	0	0.3605	0	0	0	yes, see Raw	paths
+WORST SETUP PATHS post-route.max_ss_125C_4v50. 50 listed, 0 violating (OpenSTA lists up to 50 per clock group).
+Worst setup paths
+#	Startpoint	Endpoint	Clock	Slack (ns)
+1	_14191_	_12913_	clk	5.489
+2	_14191_	_13160_	clk	6.086
+3	_14191_	_13169_	clk	8.97
+4	_14191_	_13163_	clk	8.998
+5	_14191_	_13167_	clk	9.123
+6	_14191_	_14365_	clk	9.439
+7	_14191_	_13159_	clk	9.591
+8	_14191_	_14251_	clk	9.609
+9	_14191_	_13177_	clk	9.827
+10	_14191_	_13164_	clk	9.86
+POWER BY GROUP OpenSTA Post-route, max_ss_125C_4v50 corner.
+Power by group
+Group	Internal	Switching	Leakage	Total	Share of total
+Sequential	9.48 mW	648 µW	1.79 µW	10.1 mW	
+28.2 %
+
+Combinational	4.81 mW	5.65 mW	4.72 µW	10.5 mW	
+29.2 %
+
+Clock	9.56 mW	5.75 mW	614 nW	15.3 mW	
+42.6 %
+
+Macro	0 pW	0 pW	0 pW	0 pW	
+0 %
+
+Pad	0 pW	0 pW	0 pW	0 pW	
+0 %
+
+Total	23.9 mW	12.1 mW	7.13 µW	35.9 mW	
+100 %
+AREA BY CELL KIND OpenROAD routed layout (DEF), cell sizes from the LEF.
+Area by cell kind
+Kind	Cells	Area	Share of cell area
+Logic gate	6,112	126640 µm²	
+38 %
+
+Flip-flop / latch	1,564	99587 µm²	
+29.9 %
+
+Fill / tap	8,633	51227 µm²	
+15.4 %
+
+Clock buffer	1,083	36572 µm²	
+11 %
+
+Buffer / inverter	533	19234 µm²	
+5.77 %
+
+All cells	17,925	333260 µm²	
+Console
+Raw logs
+Messages 3W
+0 errors, 3 warnings
+Files / Artifacts
+all stages
+3007 s
+Clear
+Lint passed.
+Functional verification: Usually a few seconds. The first run downloads the simulator.
+Functional verification skipped: no testbench selected.
+Functional verification: skipped: no testbench
+Synthesis: Usually 5 to 15 seconds. The first run downloads Yosys (about 11 MB).
+synth still running, 10 s
+======== ABC command line "source /tmp/yosys-liberty-scl-cache/yosys_merged_scl_convert_df976a1b.script"
+Parsing finished successfully.  Parsing time =     0.01 sec
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__antenna" without logic function.
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_1".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_2".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_3".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_4".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_8".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_12".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_16".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "
+gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "
+gf180mcu_fd_sc_mcu7t5v0__dffrnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_4".
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__endcap" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_1" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_2" without logic function.
+Scl_LibertyReadGenlib() skipped cell "
+gf180mcu_fd_sc_mcu7t5v0__fill_4" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_8" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_16" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_32" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_64" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_4" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_8" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_16" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_32" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_64" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__filltie
+" without logic function.
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__hold".
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_1" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_2" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_4" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_1" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_2" without logic function.
+Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_4" without logic function.
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_1".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_2".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_3".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_4".
+Scl_LibertyReadGenlib() skipped three-state cell "
+gf180mcu_fd_sc_mcu7t5v0__invz_8".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_12".
+Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_16".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "
+gf180mcu_fd_sc_mcu7t5v0__latsnq_1
+".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_1".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_4".
+Scl_LibertyReadGenlib() skipped sequential cell "
+gf180mcu_fd_sc_mcu7t5v0__sdffsnq_1
+".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_2".
+Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_4".
+Library "gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00" from "./cells.lib" has 145 cells (84 skipped: 48 seq; 15 tri-state; 21 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.02 sec
+Memory =    0.68 MB. Time =     0.02 sec
+Warning: Detected 6 multi-output cells (for example, "gf180mcu_fd_sc_mcu7t5v0__addf_1").
+synth still running, 25 s
+synth still running, 40 s
+NOTE: This design has 8083 cells. Place and route in the browser has been run up to about 8,000 cells (PicoRV32: routing took about 8 minutes, but Netgen LVS did not finish in 45) and gets slower as it grows. Step time limits are raised for you. The local runner (LibreLane) is faster.
+NOTE: Estimate for 8083 cells: the whole browser flow takes about 60–145 min; LVS (in Signoff) is the longest step: 51–128 min.
+Synthesis passed.
+NOTE: 1610 cells exceeds the inline schematic limit (500). Use Open SVG in new tab or Download schematic.svg in the Schematic tab.
+Schematic passed.
+presta still running, 3 s (usually about 20–40 s for this size)
+OpenSTA: setup WS 17.0312 ns, hold WS 0.7314 ns, Fmax 20.15 MHz, power 34500.0 uW (8259 ms)
+OpenSTA: setup WS -22.9151 ns, hold WS 1.4498 ns, Fmax 11.16 MHz, power 26000.0 uW (7854 ms)
+presta still running, 18 s (usually about 20–40 s for this size)
+OpenSTA: setup WS 35.3584 ns, hold WS 0.4119 ns, Fmax 31.94 MHz, power 46400.0 uW (7911 ms)
+Floorplan is part of Placement in the browser flow (the die is sized from the cells). Experimental: OpenROAD place and route in WebAssembly (or the older graywolf + qrouter), then Magic and Netgen. Choose Flow recipe 'LibreLane Classic' in Properties for LibreLane's steps; results can differ from a LibreLane run (see Reports).
+Floorplan passed.
+Placement: Can take a few seconds to a minute.
+WARNING: This design has 8083 cells. Place and route in the browser has been run up to about 8,000 cells (PicoRV32: routing took about 8 minutes, but Netgen LVS did not finish in 45) and gets slower as it grows. Step time limits are raised for you. The local runner (LibreLane) is faster.
+OpenROAD threads: 1
+OpenROAD: tap cells
+OpenROAD: power grid
+OpenROAD: global placement
+place still running, 8 s (usually about 25–45 s for this size)
+OpenROAD: pin placement
+OpenROAD: buffers
+OpenROAD: detailed placement
+place still running, 23 s (usually about 25–45 s for this size)
+Placement: 11078 instances (with tap cells), die 600 x 600 um (24654 ms)
+LibreLane fit check for a 600.0 x 600.0 µm die (core 586.2 x 568.4 µm = 333,196 µm²):
+  cells 228,689 µm² + taps and endcaps 10,603 + port buffers 14,364 + repair buffers 20,582 + clock buffers 14,407 = 288,646 µm² = 87% of the core.
+  Global placement (where GPL-0301 is raised) sees 78%: cells plus pin-density padding 25,156 µm² over the core minus the taps.
+Placement passed.
+OpenROAD threads: 1
+cts still running, 13 s (usually about 40–75 s for this size)
+cts still running, 28 s (usually about 40–75 s for this size)
+cts still running, 43 s (usually about 40–75 s for this size)
+cts still running, 58 s (usually about 40–75 s for this size)
+cts still running, 73 s (usually about 40–75 s for this size)
+cts still running, 88 s (taking longer than usual for this size)
+CTS: 667 clock buffers, 2 sinks, latency 13.63 ns, skew 0.45 ns (91124 ms)
+Clock Tree passed.
+Routing: Can take a few seconds to a minute.
+OpenROAD threads: 1
+OpenROAD: global route
+OpenROAD: detailed route
+route still running, 11 s (usually about 5–11 min for this size)
+route still running, 26 s (usually about 5–11 min for this size)
+route still running, 41 s (usually about 5–11 min for this size)
+route still running, 56 s (usually about 5–11 min for this size)
+route still running, 71 s (usually about 5–11 min for this size)
+route still running, 86 s (usually about 5–11 min for this size)
+route still running, 101 s (usually about 5–11 min for this size)
+route still running, 116 s (usually about 5–11 min for this size)
+route still running, 131 s (usually about 5–11 min for this size)
+route still running, 146 s (usually about 5–11 min for this size)
+route still running, 161 s (usually about 5–11 min for this size)
+route still running, 176 s (usually about 5–11 min for this size)
+route still running, 191 s (usually about 5–11 min for this size)
+route still running, 206 s (usually about 5–11 min for this size)
+route still running, 221 s (usually about 5–11 min for this size)
+route still running, 236 s (usually about 5–11 min for this size)
+route still running, 251 s (usually about 5–11 min for this size)
+route still running, 266 s (usually about 5–11 min for this size)
+route still running, 281 s (usually about 5–11 min for this size)
+route still running, 296 s (usually about 5–11 min for this size)
+route still running, 311 s (usually about 5–11 min for this size)
+route still running, 326 s (usually about 5–11 min for this size)
+route still running, 341 s (usually about 5–11 min for this size)
+route still running, 356 s (usually about 5–11 min for this size)
+route still running, 371 s (usually about 5–11 min for this size)
+route still running, 386 s (usually about 5–11 min for this size)
+route still running, 401 s (usually about 5–11 min for this size)
+route still running, 416 s (usually about 5–11 min for this size)
+route still running, 431 s (usually about 5–11 min for this size)
+route still running, 446 s (usually about 5–11 min for this size)
+route still running, 461 s (usually about 5–11 min for this size)
+route still running, 476 s (usually about 5–11 min for this size)
+route still running, 491 s (usually about 5–11 min for this size)
+route still running, 506 s (usually about 5–11 min for this size)
+route still running, 521 s (usually about 5–11 min for this size)
+route still running, 536 s (usually about 5–11 min for this size)
+route still running, 551 s (usually about 5–11 min for this size)
+route still running, 566 s (usually about 5–11 min for this size)
+TritonRoute: 8543 DRC violations after this iteration
+route still running, 581 s (usually about 5–11 min for this size)
+route still running, 596 s (usually about 5–11 min for this size)
+route still running, 611 s (usually about 5–11 min for this size)
+route still running, 626 s (usually about 5–11 min for this size)
+route still running, 641 s (usually about 5–11 min for this size)
+route still running, 656 s (taking longer than usual for this size)
+route still running, 671 s (taking longer than usual for this size)
+route still running, 686 s (taking longer than usual for this size)
+route still running, 701 s (taking longer than usual for this size)
+route still running, 716 s (taking longer than usual for this size)
+route still running, 731 s (taking longer than usual for this size)
+route still running, 746 s (taking longer than usual for this size)
+route still running, 761 s (taking longer than usual for this size)
+route still running, 776 s (taking longer than usual for this size)
+route still running, 791 s (taking longer than usual for this size)
+route still running, 806 s (taking longer than usual for this size)
+route still running, 821 s (taking longer than usual for this size)
+route still running, 836 s (taking longer than usual for this size)
+route still running, 851 s (taking longer than usual for this size)
+route still running, 866 s (taking longer than usual for this size)
+route still running, 881 s (taking longer than usual for this size)
+route still running, 896 s (taking longer than usual for this size)
+route still running, 911 s (taking longer than usual for this size)
+route still running, 926 s (taking longer than usual for this size)
+route still running, 941 s (taking longer than usual for this size)
+route still running, 956 s (taking longer than usual for this size)
+route still running, 971 s (taking longer than usual for this size)
+route still running, 986 s (taking longer than usual for this size)
+route still running, 1001 s (taking longer than usual for this size)
+route still running, 1016 s (taking longer than usual for this size)
+route still running, 1031 s (taking longer than usual for this size)
+route still running, 1046 s (taking longer than usual for this size)
+route still running, 1061 s (taking longer than usual for this size)
+route still running, 1076 s (taking longer than usual for this size)
+route still running, 1091 s (taking longer than usual for this size)
+TritonRoute: 3163 DRC violations after this iteration
+route still running, 1106 s (taking longer than usual for this size)
+route still running, 1121 s (taking longer than usual for this size)
+route still running, 1136 s (taking longer than usual for this size)
+route still running, 1151 s (taking longer than usual for this size)
+route still running, 1166 s (taking longer than usual for this size)
+route still running, 1181 s (taking longer than usual for this size)
+route still running, 1196 s (taking longer than usual for this size)
+route still running, 1211 s (taking longer than usual for this size)
+route still running, 1226 s (taking longer than usual for this size)
+route still running, 1241 s (taking longer than usual for this size)
+route still running, 1256 s (taking longer than usual for this size)
+route still running, 1271 s (taking longer than usual for this size)
+route still running, 1286 s (taking longer than usual for this size)
+route still running, 1301 s (taking longer than usual for this size)
+route still running, 1316 s (taking longer than usual for this size)
+route still running, 1331 s (taking longer than usual for this size)
+route still running, 1346 s (taking longer than usual for this size)
+route still running, 1361 s (taking longer than usual for this size)
+route still running, 1376 s (taking longer than usual for this size)
+route still running, 1391 s (taking longer than usual for this size)
+route still running, 1406 s (taking longer than usual for this size)
+route still running, 1421 s (taking longer than usual for this size)
+route still running, 1436 s (taking longer than usual for this size)
+route still running, 1451 s (taking longer than usual for this size)
+route still running, 1466 s (taking longer than usual for this size)
+route still running, 1481 s (taking longer than usual for this size)
+route still running, 1496 s (taking longer than usual for this size)
+route still running, 1511 s (taking longer than usual for this size)
+route still running, 1526 s (taking longer than usual for this size)
+route still running, 1541 s (taking longer than usual for this size)
+route still running, 1556 s (taking longer than usual for this size)
+route still running, 1571 s (taking longer than usual for this size)
+route still running, 1586 s (taking longer than usual for this size)
+TritonRoute: 2932 DRC violations after this iteration
+route still running, 1601 s (taking longer than usual for this size)
+route still running, 1616 s (taking longer than usual for this size)
+route still running, 1631 s (taking longer than usual for this size)
+route still running, 1646 s (taking longer than usual for this size)
+route still running, 1661 s (taking longer than usual for this size)
+route still running, 1676 s (taking longer than usual for this size)
+route still running, 1691 s (taking longer than usual for this size)
+route still running, 1706 s (taking longer than usual for this size)
+route still running, 1721 s (taking longer than usual for this size)
+route still running, 1736 s (taking longer than usual for this size)
+route still running, 1751 s (taking longer than usual for this size)
+route still running, 1766 s (taking longer than usual for this size)
+route still running, 1781 s (taking longer than usual for this size)
+route still running, 1796 s (taking longer than usual for this size)
+route still running, 1811 s (taking longer than usual for this size)
+route still running, 1826 s (taking longer than usual for this size)
+route still running, 1841 s (taking longer than usual for this size)
+route still running, 1856 s (taking longer than usual for this size)
+route still running, 1871 s (taking longer than usual for this size)
+route still running, 1886 s (taking longer than usual for this size)
+route still running, 1901 s (taking longer than usual for this size)
+TritonRoute: 296 DRC violations after this iteration
+route still running, 1916 s (taking longer than usual for this size)
+route still running, 1931 s (taking longer than usual for this size)
+route still running, 1946 s (taking longer than usual for this size)
+route still running, 1961 s (taking longer than usual for this size)
+route still running, 1976 s (taking longer than usual for this size)
+TritonRoute: 52 DRC violations after this iteration
+route still running, 1991 s (taking longer than usual for this size)
+route still running, 2006 s (taking longer than usual for this size)
+TritonRoute: 2 DRC violations after this iteration
+route still running, 2021 s (taking longer than usual for this size)
+TritonRoute: 2 DRC violations after this iteration
+route still running, 2036 s (taking longer than usual for this size)
+route still running, 2051 s (taking longer than usual for this size)
+route still running, 2066 s (taking longer than usual for this size)
+route still running, 2081 s (taking longer than usual for this size)
+route still running, 2096 s (taking longer than usual for this size)
+route still running, 2111 s (taking longer than usual for this size)
+route still running, 2126 s (taking longer than usual for this size)
+route still running, 2141 s (taking longer than usual for this size)
+route still running, 2156 s (taking longer than usual for this size)
+route still running, 2171 s (taking longer than usual for this size)
+route still running, 2186 s (taking longer than usual for this size)
+route still running, 2201 s (taking longer than usual for this size)
+route still running, 2216 s (taking longer than usual for this size)
+route still running, 2231 s (taking longer than usual for this size)
+route still running, 2246 s (taking longer than usual for this size)
+route still running, 2261 s (taking longer than usual for this size)
+route still running, 2276 s (taking longer than usual for this size)
+route still running, 2291 s (taking longer than usual for this size)
+route still running, 2306 s (taking longer than usual for this size)
+route still running, 2321 s (taking longer than usual for this size)
+route still running, 2336 s (taking longer than usual for this size)
+route still running, 2351 s (taking longer than usual for this size)
+route still running, 2366 s (taking longer than usual for this size)
+route still running, 2381 s (taking longer than usual for this size)
+TritonRoute: 0 DRC violations after this iteration
+OpenROAD: fill cells
+OpenROAD: parasitics (OpenRCX nom)
+OpenROAD: parasitics (OpenRCX min)
+route still running, 2396 s (taking longer than usual for this size)
+OpenROAD: parasitics (OpenRCX max)
+route still running, 2411 s (taking longer than usual for this size)
+OpenROAD: IR drop (PDNSim)
+route still running, 2426 s (taking longer than usual for this size)
+route still running, 2441 s (taking longer than usual for this size)
+Routing: DRC 0 after 8 iterations, wire 600628 um, 78585 vias (2444234 ms)
+IR drop (PDNSim, VDD 5 V): worst 0.872 mV, average 0.229 mV, total power 58.700 mW
+Routing passed.
+Post-route STA: Usually a few seconds.
+sta still running, 11 s (usually about 1–3 min for this size)
+OpenSTA: setup WS 30.5476 ns, hold WS -0.0334 ns, Fmax 27.69 MHz, power 43800.0 uW (19977 ms)
+sta still running, 26 s (usually about 1–3 min for this size)
+OpenSTA: setup WS 8.1738 ns, hold WS -11.4907 ns, Fmax 17.1 MHz, power 35000.0 uW (19244 ms)
+sta still running, 41 s (usually about 1–3 min for this size)
+sta still running, 56 s (usually about 1–3 min for this size)
+OpenSTA: setup WS 33.9689 ns, hold WS 0.3738 ns, Fmax 30.58 MHz, power 55100.0 uW (20000 ms)
+sta still running, 71 s (usually about 1–3 min for this size)
+OpenSTA: setup WS 30.9359 ns, hold WS 0.0889 ns, Fmax 27.99 MHz, power 42800.0 uW (18828 ms)
+sta still running, 86 s (usually about 1–3 min for this size)
+OpenSTA: setup WS 10.4144 ns, hold WS -11.2821 ns, Fmax 17.78 MHz, power 34300.0 uW (19658 ms)
+sta still running, 101 s (usually about 1–3 min for this size)
+sta still running, 116 s (usually about 1–3 min for this size)
+OpenSTA: setup WS 34.2255 ns, hold WS 0.3683 ns, Fmax 30.82 MHz, power 53800.0 uW (18221 ms)
+sta still running, 131 s (usually about 1–3 min for this size)
+OpenSTA: setup WS 30.0717 ns, hold WS -0.1852 ns, Fmax 27.33 MHz, power 45000.0 uW (18154 ms)
+sta still running, 146 s (usually about 1–3 min for this size)
+OpenSTA: setup WS 5.4894 ns, hold WS -11.7487 ns, Fmax 16.35 MHz, power 35900.0 uW (19302 ms)
+sta still running, 161 s (usually about 1–3 min for this size)
+OpenSTA: setup WS 33.6584 ns, hold WS 0.3605 ns, Fmax 30.3 MHz, power 56600.0 uW (19617 ms)
+NOTE: Hold slack is negative in post-route.nom_ss_125C_4v50, post-route.min_ss_125C_4v50, post-route.max_tt_025C_5v00, post-route.max_ss_125C_4v50. With a real clock tree the clock arrives later in slow corners, while input delays still count from the ideal clock edge, and the browser flow does not fix hold. This is a real result for an unrepaired design.
+WARNING: timing fails: hold WNS −11.75 ns. The run continues; fix the timing (clock period, die or placement) and run again.
+Signoff: Usually 5 to 15 seconds. The first run downloads Magic and Netgen.
+signoff still running, 1 s (usually about 51–128 min for this size)
+Magic: reading tech, LEF, GDS and routed DEF ...
+Magic: reading tech, LEF, GDS and routed DEF done in 8.26 s
+Magic: writing GDS ...
+signoff still running, 15 s [Magic: writing GDS ...] (usually about 51–128 min for this size)
+signoff still running, 30 s [Magic: writing GDS ...] (usually about 51–128 min for this size)
+signoff still running, 45 s [Magic: writing GDS ...] (usually about 51–128 min for this size)
+Magic: writing GDS done in 45.76 s
+Magic: DRC ...
+signoff still running, 60 s [Magic: DRC ...] (usually about 51–128 min for this size)
+signoff still running, 75 s [Magic: DRC ...] (usually about 51–128 min for this size)
+signoff still running, 90 s [Magic: DRC ...] (usually about 51–128 min for this size)
+signoff still running, 105 s [Magic: DRC ...] (usually about 51–128 min for this size)
+signoff still running, 120 s [Magic: DRC ...] (usually about 51–128 min for this size)
+signoff still running, 135 s [Magic: DRC ...] (usually about 51–128 min for this size)
+signoff still running, 150 s [Magic: DRC ...] (usually about 51–128 min for this size)
+signoff still running, 165 s [Magic: DRC ...] (usually about 51–128 min for this size)
+Magic: DRC done in 113.25 s
+DRC: 0 error tiles (0 inside library cells, 0 from the layout)
+No errors found.
+Magic: extracting for LVS ...
+signoff still running, 180 s [Magic: extracting for LVS ...] (usually about 51–128 min for this size)
+Magic: extracting for LVS done in 15.59 s
+Netgen: LVS comparing layout and netlist ...
+LVS: MATCH; devices 9292,9292, nets 9330,9330; Circuits match uniquely.
+Signoff passed.

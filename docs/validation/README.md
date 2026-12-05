@@ -2028,6 +2028,28 @@ docker exec -w /foss/designs/val32_picorv32 gf180 bash -lc \
 ```
 - **It failed in step 44, detailed routing (`OpenROAD.DetailedRouting`), after about 16 minutes (exit code 2).** TritonRoute printed `[ERROR DRT-0073] No access point for clkbuf_4_12_0_clk/I (gf180mcu_fd_sc_mcu7t5v0__clkbuf_8)` and `drt.tcl, 122 DRT-0073`; the log has 7 such lines, all on `clkbuf_8` clock-tree cells, so the router could not reach pins of the clock buffers CTS placed. (The runner's comment about `clkbuf_16` and DRT-1231 is the same family of pin-access trouble on gf180.) Steps 1 to 43 (synthesis, floorplan, tap cells, power grid, global placement, repair, detailed placement, CTS, post-CTS repair, global route, antenna check, mid-flow STA) finished. No GDS, no Magic or KLayout DRC and no LVS exist for the native run. Log: `logs/picorv32-2026-11-30/native-failure.txt`; step metrics kept as `native-*-state_out.json`. The run was not repeated with other settings.
 
+### Re-run after the #275 fix (2026-12-05, uncommitted local build at `bbe4389`)
+
+`placeScript` now reads the SDC before `buffer_ports`, so the clock port is no longer buffered. Same design, same settings (top `picorv32`, 66.667 ns, die 600 x 600 um, density 50%, recipe `studio`, OpenRCX, multi-corner on), headless Chrome for Testing 144 on a cross-origin isolated page (`tools/serve-coi.mjs`), OpenROAD threads 4 (was 1). Result: `Run passed in 25:06` (was 50:07). Driver and console: `C:/Users/Asus/Nishkam/research/rerun-275/` (`run.mjs`, `body.txt`). One run, one machine.
+
+| Metric | 30 Nov (before) | 5 Dec (after #275) | Native LibreLane (CTS step) |
+|---|---|---|---|
+| CTS sinks | 2 | 1,564 | 1,596 |
+| Clock buffers | 667 | 109 | 113 TritonCTS (148 buf + 26 inv in metrics) |
+| Clock latency | 13.63 ns | 1.5 ns | 1.47 to 1.53 ns |
+| Clock skew | 0.45 ns | 0.04 ns | 0.06 ns |
+| Post-route hold WNS, 9 corners | -11.749 ns (`max_ss`); `nom_ss` -11.49 | all positive: worst +0.445 ns; `ss` corners +1.54 to +1.56 ns; `nom_tt` +0.788 ns | not run after layout |
+| Post-route setup WNS, 9 corners | +5.489 ns (`max_ss`) | worst +13.22 ns; `nom_tt` +30.45 ns | not run after layout |
+| TritonRoute DRC / Magic DRC | 0 / 0 | 0 (7 iterations) / 0 error tiles | native routing failed (DRT-0073) |
+| LVS (Netgen) | match, 9292/9292 devices | match, 8674/8674 devices, 8711/8711 nets | n/a |
+| Routed wire / vias | 600,628 um / 78,585 | 522,933 um / 70,262 | n/a |
+| Power `nom_tt` / IR drop worst | 43.8 mW / 0.872 mV | 41.4 mW / 1.150 mV | 41.9 mW (after global route) |
+| Run time | 50:07 | 25:06 (routing 773 s, signoff about 3 min) | about 16 min to failure |
+
+Transistor count of the signed-off design (routed DEF component list x transistors per cell, counted from the PDK SPICE `web/vendor/gf180mcu/pd-7b70722/gf180mcu_fd_sc_mcu7t5v0.spice`): **93,654 transistors in logic cells** (9,468 logic instances; 11,061 more instances are fill, filltie and endcap cells, which have no devices in this SPICE, and no fillcap decaps were placed, so the total with fillers is the same). Top cells: `dffq_1` 1,559 x 24 = 37,416; `mux2_1` 1,289 x 12 = 15,468; `oai221_1` 413 x 10 = 4,130; `nand2_1` 1,020 x 4 = 4,080; `clkbuf_8` 132 x 23 = 3,036. Not cross-checked against the extracted layout SPICE. The Netgen device count is a cell-level count, not transistors. The cell mix differs from the native synthesis (the browser's trimmed liberty has no mux4).
+
+The old numbers above (667 buffers, 13.6 ns, hold failure) came from the clock port being buffered, not from the CTS engine. The "What is NOT validated" bullets on hold closure and the clock tree describe the 30 Nov run and no longer hold for this one; native detailed routing, DRC and LVS comparison are still not available.
+
 ### Side-by-side pictures
 
 | Browser Studio, Layout tab after the run (routed, 0 violations) | LibreLane, placement after CTS (step 35; no routing exists) |

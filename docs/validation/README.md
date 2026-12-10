@@ -15,7 +15,7 @@ Two place-and-route flows exist in Studio:
 | Clock tree (section 1) | OpenROAD TritonCTS 61932e8 | native OpenROAD, same commit | identical output DEF on tiny8 (553 of 553 cells); the current default 6f3f28c also puts every cell at the same spot as native 6f3f28c (section 8.x) | other designs and multi-clock designs for this commit (section 25 ran 6f3f28c on two bigger designs, one with two clocks: clock buffers there differ from native, 275 against 261 and 452 against 434) |
 | LVS (section 2) | Netgen 3cb047b (v1.5.324) | native Netgen 1.5.318 | same verdict and counts on 3 designs; swapped-net and rail-fault controls give the same failing report as native (section 2.1) | many kinds of mismatch; a real drawn short |
 | Magic DRC, extraction, GDS (section 5) | Magic bed8d4f | native Magic 8.3.636 | same DRC count and rule texts, same SPICE, GDS XOR area 0 | DRC tile positions |
-| Timing and power (section 4) | OpenSTA defec0b (3.1.0) | native `sta` 3.1.0 | full report text identical on 2 designs; with OpenRCX SPEF on tiny8, all 9 corners identical (sections 14, 15); with Magic SPEF on tiny8 (all register-bit nets now annotated, #215) and with a virtual clock on adder2, full text identical (section 4.1) | other designs with Magic SPEF (OpenRCX SPEF on afifo, afifo small and sha1 also gave 0 differing lines, section 25) |
+| Timing and power (section 4) | OpenSTA defec0b (3.1.0) | native `sta` 3.1.0 | full report text identical on 2 designs (and 4 more, section 33); with OpenRCX SPEF on tiny8, all 9 corners identical (sections 14, 15); with Magic SPEF on tiny8 (all register-bit nets now annotated, #215) and with a virtual clock on adder2, full text identical (section 4.1) | other designs with Magic SPEF (OpenRCX SPEF on afifo, afifo small and sha1 also gave 0 differing lines, section 25) |
 | OpenROAD place and route (section 8) | OpenROAD 61932e8 | native OpenROAD, same commit, 1 thread | same netlist; on tiny8 (native against browser) HPWL +1.2%, wire +0.1%, vias -0.6%, but 127 of 305 cells (41.6%) sit elsewhere and the router's first-iteration violations differ (33 against 50); both end at 0 violations; not bit-identical | large or hard designs; why cells move |
 | OpenROAD 6f3f28c, the current default (section 8.x, run in Node) | OpenROAD 6f3f28c | native OpenROAD built from 6f3f28c (first run without `-threads 1`; the 2026-11-10 re-run with `-threads 1` gave the same numbers) | placement and clock tree: every cell at the same spot, HPWL equal; routed wire +0.4%, vias -0.05% (browser against native); both end at 0 violations | other designs; in-page run. Native OpenRCX and timing on the native route: run 2026-11-23 on tiny8 at 24 ns, setup 11.6175 native against 11.6006 browser ns (close, routes differ), DRC 0, LVS match |
 | OpenROAD flow vs LibreLane (section 8B) | Studio recipe | LibreLane 3.0.2 | both clean (0 violations, 0 DRC tiles, LVS match), but cell count, clock buffers, wire length, vias and setup path time differ by 14% to 37%; not the same steps; numbers given as percentages | why LibreLane's wire is 29% longer |
@@ -2098,6 +2098,45 @@ Browser values are from the Studio run above. Native values are from the LibreLa
 - **Repair steps LibreLane runs that the browser flow does not** (multi-corner `repair_design`, post-CTS timing repair, antenna and hold repair): their effect on the table was not measured.
 - **Repeatability.** One browser run and one native run; the native run was not repeated with other CTS settings to see whether it routes.
 - Threaded OpenROAD for this design (the run used one thread), other browsers than Microsoft Edge, and designs larger than about 8,000 cells.
+
+## 33. OpenSTA on four more designs: fifo4, alu8, uart_tx, mac12 (issue #285; extends sections 4 and 25)
+
+No screenshots: Node and command-line runs; the stored logs are the evidence (same as section 4.1).
+
+**Claimed:** on four designs that earlier sections did not use, the browser OpenSTA prints exactly the same text as native `sta` 3.1.0 (0 differing lines in 4 full reports, 14,665 lines), including designs that miss their clock (negative WNS and TNS).
+
+**Designs.** Synthesised by the browser Yosys (0.68.1207, the page's own `yosys.worker.js`); the netlists go to both timers unchanged. They only test the tool; nothing here says a design is good. The clock periods were picked on purpose so that three designs fail setup and one barely passes.
+
+| Design | Source | Cells | Clock | In/out delay |
+|---|---|---|---|---|
+| fifo4 | Studio example "fifo (verify)", 4 x 8 bit FIFO | 121 | 4 ns | 0.8 ns |
+| alu8 | 8-bit registered ALU, 8 operations (add, sub, and, or, xor, two shifts, compare), written for this check, source in `docs/validation/sta-more.mjs` | 219 | 3 ns | 0.6 ns |
+| uart_tx | UART transmitter, 4 states, divide-by-104 counter, written for this check | 102 | 4 ns | 0.8 ns |
+| mac12 | 12 x 12 multiply with a 28-bit accumulator, 3 register stages, written for this check | 925 | 6 ns | 1.2 ns |
+
+Input and output delay are 20% of the period, load 0.05 pF on every output, one clock on port `clk`, ideal (not propagated), liberty `gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00`.
+
+**Our flow.** `docs/validation/sta-more.mjs`: Yosys synthesis, then OpenSTA defec0b (3.1.0) built to WebAssembly (`web/vendor/opensta/defec0b/SOURCE.md`), through `opensta.worker.js` `handle()` with its `script()` Tcl. The complete text the tool prints is saved.
+
+**Traditional flow.** Container `gf180`, image `hpretl/iic-osic-tools:chipathon26`, `/foss/tools/openroad/bin/sta` `3.1.0`, `cd <job> && sta -no_init -exit run.tcl` on the same `run.tcl`, netlist and liberty. The liberty is byte-identical: md5 `5ffc99a079cfa4999eaa1c8f19859f62` in the browser and in the container. Run on 2026-12-10, one design at a time: `bash docs/validation/sta-more.sh` (needs `@yowasp/yosys` and the container). Logs: `logs/sta-more/` (`native-*.txt`, `browser-*.txt`, `run-*.tcl`, the four netlists).
+
+**Numbers** (browser and native are equal in every cell):
+
+| Design | Lines compared | Setup WNS | Setup TNS | Hold WS | Worst setup path (start -> end) | Arrival | Total power | Result |
+|---|---|---|---|---|---|---|---|---|
+| fifo4 | 2,848 | -1.0769 ns | -8.5815 ns | 0.7933 ns | `_168_` -> `_186_` | 4.7733 ns | 15.8 mW | match, identical text |
+| alu8 | 3,194 | -3.5779 ns | -18.4982 ns | 0.2973 ns | `_384_` -> `_387_` | 6.1982 ns | 9.71 mW | match, identical text |
+| uart_tx | 2,516 | 0 (worst slack +0.0749 ns, met) | 0 | 0.4973 ns | `_173_` -> `_157_` | 3.5937 ns | 6.57 mW | match, identical text |
+| mac12 | 6,107 | -6.5630 ns | -111.1895 ns | 0.8973 ns | `_1713_` -> `_1742_` | 12.2113 ns | 55.8 mW | match, identical text |
+
+Hold TNS is 0 on all four. "Arrival" is the data arrival time of the worst setup path.
+
+**Not validated.**
+- One liberty corner (tt, 25 C, 5 V); no multi-corner here (sections 15 and 25 cover that for other designs).
+- No wire parasitics (no SPEF): ideal wires, ideal clock. Sections 4.1, 14 and 25 cover SPEF on other designs.
+- Only the simple Tcl of `script()`: one clock, no false paths, multicycle paths or `set_max_delay`; no second clock.
+- Synthesis netlists only (no placement, clock tree or routing); run in Node, not in a page.
+- Both sides are the same OpenSTA commit, so this shows the WebAssembly build behaves like native; it does not check OpenSTA itself against a signoff tool.
 
 ## Claims under review
 

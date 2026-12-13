@@ -11,7 +11,7 @@
   <a href="https://nishkam.world"><img alt="Live site: nishkam.world" src="https://img.shields.io/badge/live-nishkam.world-5269FF?style=flat-square"></a>
   <a href="LICENSE"><img alt="Licence: MIT for our code" src="https://img.shields.io/badge/licence-MIT%20(our%20code)-D9CAB3?style=flat-square"></a>
   <img alt="Runs in your browser, nothing to install" src="https://img.shields.io/badge/runs%20in-your%20browser-0A0A0A?style=flat-square">
-  <img alt="18 open-source EDA tools built to WebAssembly" src="https://img.shields.io/badge/EDA%20tools-18%20in%20WebAssembly-1430FF?style=flat-square">
+  <img alt="18 open-source EDA tools" src="https://img.shields.io/badge/EDA%20tools-18%20open--source-1430FF?style=flat-square">
   <img alt="360 plus practice problems" src="https://img.shields.io/badge/practice%20problems-360%2B-5269FF?style=flat-square">
 </p>
 

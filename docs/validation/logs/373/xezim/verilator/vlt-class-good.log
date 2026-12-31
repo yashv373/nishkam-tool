@@ -1,0 +1,6 @@
+R area=49 sum=15 first=1 size=4 keys=2 got=42
+- benches/class.sv:18: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 0s; walltime 0.009 s; speed 0.000 s/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 7 MB
+vlt class-good exit 0

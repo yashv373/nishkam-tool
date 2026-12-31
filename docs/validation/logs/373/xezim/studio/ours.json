@@ -1,0 +1,118 @@
+{
+ "class-good": {
+  "verdict": "pass",
+  "ms": 1320,
+  "error": "",
+  "R": [
+   "R area=49 sum=15 first=1 size=4 keys=2 got=42"
+  ]
+ },
+ "class-bad": {
+  "verdict": "fail",
+  "ms": 23,
+  "error": "The testbench reported 1 failing line: \"** Error: area mismatch\" (output line 4)",
+  "R": [
+   "R area=49 sum=15 first=1 size=4 keys=2 got=42"
+  ]
+ },
+ "cover-good": {
+  "verdict": "pass",
+  "ms": 126,
+  "error": "",
+  "R": [
+   "R coverage=100"
+  ]
+ },
+ "cover-bad": {
+  "verdict": "fail",
+  "ms": 20,
+  "error": "The testbench reported 1 failing line: \"** Error: coverage hole\" (output line 4)",
+  "R": [
+   "R coverage=75"
+  ]
+ },
+ "imm-good": {
+  "verdict": "pass",
+  "ms": 22,
+  "error": "",
+  "R": [
+   "R a=xxxx eqz=x case_x=1 sum=xxxx",
+   "R and=0x00 or=1111 red=x"
+  ]
+ },
+ "imm-bad": {
+  "verdict": "fail",
+  "ms": 14,
+  "error": "xezim exited with code 1",
+  "R": [
+   "R a=xxxx eqz=x case_x=1 sum=xxxx",
+   "R and=0x00 or=1111 red=x"
+  ]
+ },
+ "rand-good": {
+  "verdict": "pass",
+  "ms": 740,
+  "error": "",
+  "R": [
+   "R violations=0 all_kinds_seen=1"
+  ]
+ },
+ "rand-bad": {
+  "verdict": "fail",
+  "ms": 736,
+  "error": "The testbench reported 1 failing line: \"** Error: constraint violations\" (output line 4)",
+  "R": [
+   "R violations=1 all_kinds_seen=1"
+  ]
+ },
+ "randwith-good": {
+  "verdict": "fail",
+  "ms": 63,
+  "error": "The testbench reported 1 failing line: \"[xezim][warning] randomize() failed for class 'pkt': its constraints have no solution (c (tb.sv:3), with {...} (tb.sv...\" (output line 4)",
+  "R": [
+   "R with_ok=1 len=12",
+   "R impossible_ok=0"
+  ]
+ },
+ "randwith-bad": {
+  "verdict": "fail",
+  "ms": 55,
+  "error": "The testbench reported 2 failing lines: \"[xezim][warning] randomize() failed for class 'pkt': its constraints have no solution (c (tb.sv:4), with {...} (tb.sv...\" (output line 4); \"** Error: randomize returned 0\" (output line 6)",
+  "R": [
+   "R with_ok=1 len=12",
+   "R impossible_ok=0"
+  ]
+ },
+ "sva-good": {
+  "verdict": "pass",
+  "ms": 259,
+  "error": "",
+  "R": [
+   "R assertion_fired=0"
+  ]
+ },
+ "sva-bad": {
+  "verdict": "fail",
+  "ms": 23,
+  "error": "The testbench reported 1 failing line: \"** Error: ack missing\" (output line 3)",
+  "R": [
+   "R assertion_fired=1"
+  ]
+ },
+ "uvm-good": {
+  "verdict": "pass",
+  "ms": 6875,
+  "error": "",
+  "R": [
+   "R checked=8 wrong=0"
+  ]
+ },
+ "uvm-bad": {
+  "verdict": "fail",
+  "ms": 5603,
+  "error": "UVM reported 1 error",
+  "R": [
+   "R checked=8 wrong=1"
+  ]
+ }
+}

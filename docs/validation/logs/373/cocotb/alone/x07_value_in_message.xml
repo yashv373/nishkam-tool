@@ -1,0 +1,26 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798001374" />
+    <testcase name="x01_int_of_x" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="13" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="x02_x_is_not_zero" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="19" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="x03_x_in_message" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="25" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="x04_str_of_x" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="31" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="x05_partly_x" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="38" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="x06_after_load" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="45" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="x07_value_in_message" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="54" time="0.014126300811767578" sim_time_ns="15.0" ratio_time="1061.8491139240507">
+      <failure error_type="AssertionError" error_msg="r is 1010&#10;assert LogicArray('1010', Range(3, 'downto', 0)) == 11&#10; +  where LogicArray('1010', Range(3, 'downto', 0)) = LogicArrayObject(xr.r).value&#10; +    where LogicArrayObject(xr.r) = HierarchyObject(xr).r" />
+    </testcase>
+  </testsuite>
+</testsuites>

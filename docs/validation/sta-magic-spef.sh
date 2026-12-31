@@ -2,7 +2,7 @@
 # bash docs/validation/sta-magic-spef.sh : Magic SPEF (tiny8, old browser flow) -> browser OpenSTA and native `sta` 3.1.0 (container gf180), same files, full diff.
 # Run from the repo root with @yowasp/yosys resolvable (see pd.flow.mjs). Needs container gf180 running. Writes under $HOME_DESIGNS/nishkam_magicspef.
 set -e; export MSYS_NO_PATHCONV=1
-H=${HOME_DESIGNS:-/c/Users/Asus/eda/designs}/nishkam_magicspef; D=/foss/designs/nishkam_magicspef
+H=${HOME_DESIGNS:-/c/Users/me/eda/designs}/nishkam_magicspef; D=/foss/designs/nishkam_magicspef
 rm -rf "$H"; mkdir -p "$H"; node docs/validation/sta-magic-spef.mjs "$(cygpath -m "$H")"
 L=docs/validation/logs/sta-magic-spef; mkdir -p $L
 for n in nospef spef; do d=$H/$n

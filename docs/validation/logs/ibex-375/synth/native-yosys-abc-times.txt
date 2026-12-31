@@ -1,0 +1,23 @@
+[00013.086378] 153. Executing ABC pass (technology mapping using ABC).
+[00020.075139]     16550 cells
+[00020.216249] 163. Executing ABC pass (technology mapping using ABC).
+[00110.586286] ABC: elapse: 0.07 seconds, total: 0.07 seconds
+[00110.586287] ABC: elapse: 5.76 seconds, total: 5.83 seconds
+[00110.586289] ABC: elapse: 0.01 seconds, total: 5.84 seconds
+[00110.586290] ABC: elapse: 0.08 seconds, total: 5.92 seconds
+[00110.586291] ABC: elapse: 0.79 seconds, total: 6.71 seconds
+[00110.586293] ABC: elapse: 0.00 seconds, total: 6.71 seconds
+[00110.586296] ABC: elapse: 0.00 seconds, total: 6.71 seconds
+[00110.586296] ABC: elapse: 70.66 seconds, total: 77.37 seconds
+[00110.586298] ABC: elapse: 3.95 seconds, total: 81.32 seconds
+[00110.586299] ABC: elapse: 0.00 seconds, total: 81.32 seconds
+[00110.586300] ABC: elapse: 0.02 seconds, total: 81.34 seconds
+[00110.586301] ABC: elapse: 0.00 seconds, total: 81.34 seconds
+[00110.586303] ABC: elapse: 7.81 seconds, total: 89.16 seconds
+[00110.586304] ABC: elapse: 1.02 seconds, total: 90.18 seconds
+[00110.586305] ABC: elapse: 0.02 seconds, total: 90.20 seconds
+[00111.422266]     14436 3.65E+05 cells
+[00111.422519]    Chip area for module '\ibex_top': 364962.976000
+End of script. Logfile hash: bb73c70791, time: 114.42s, user: 15.86s, system: 2.67s, MEM: 140.56 MB peak
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:54.60
+	Maximum resident set size (kbytes): 785796

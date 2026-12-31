@@ -1,0 +1,128 @@
+# #379 result tables, copied from the comparison queue (queue3.sh, code 1652a80, 2026-12-28/29). Node, OpenROAD 6f3f28c threaded build, 4 threads.
+# Every run below except 'pick_on' and 'default' had the gf180 pinBuffer list OFF (LL_PIN=0). 'nine' = LL_DEDUP=0.
+
+## Nine corners against one per library: files compared (compare.mjs: DEF and netlist of each step, routed DEF, final netlist)
+gf180mcuD_adder2: 8 files compared, 0 differ
+gf180mcuD_counter10: 10 files compared, 0 differ
+gf180mcuD_tiny8: 10 files compared, 0 differ
+ibex: 12 files compared, 0 differ
+ihp-sg13g2_counter10: 10 files compared, 0 differ
+ihp-sg13g2_tiny8: 10 files compared, 0 differ
+ll_gf180mcuD_counter10: 24 files compared, 0 differ
+ll_ihp-sg13g2_counter10: 24 files compared, 0 differ
+ll_sky130A_counter10: 24 files compared, 0 differ
+sky130A_counter10: 10 files compared, 0 differ
+sky130A_tiny8: 10 files compared, 0 differ
+o.sdc of every dumped step, d9 against d3, cmp: 64 same, 0 differ
+
+## Step times against LibreLane 3.0.2 (times.mjs)
+-- distinct_gf180mcuD_adder2
+repair_design: 17.9 s, LibreLane 10.7 s, 1.7x within the bar
+cts not run
+rsz_postcts: 17.8 s, LibreLane 10.7 s, 1.7x within the bar
+-- distinct_gf180mcuD_counter10
+repair_design: 18.9 s, LibreLane 10.3 s, 1.8x within the bar
+cts: 23.6 s, LibreLane 16.8 s, 1.4x within the bar
+rsz_postcts: 18.6 s, LibreLane 10.3 s, 1.8x within the bar
+-- distinct_gf180mcuD_tiny8
+repair_design: 22.0 s, LibreLane 11.3 s, 1.9x within the bar
+cts: 27.3 s, LibreLane 17.9 s, 1.5x within the bar
+rsz_postcts: 21.4 s, LibreLane 11.1 s, 1.9x within the bar
+-- distinct_ihp-sg13g2_counter10
+repair_design: 5.5 s, LibreLane 1.2 s, 4.8x OVER the bar
+cts: 10.6 s, LibreLane 7.4 s, 1.4x within the bar
+rsz_postcts: 5.0 s, LibreLane 1.2 s, 4.3x OVER the bar
+-- distinct_ihp-sg13g2_tiny8
+repair_design: 6.1 s, LibreLane 1.6 s, 3.9x OVER the bar
+cts: 11.7 s, LibreLane 7.5 s, 1.6x within the bar
+rsz_postcts: 5.7 s, LibreLane 1.6 s, 3.7x OVER the bar
+-- distinct_sky130A_counter10
+repair_design: 11.9 s, LibreLane 7.0 s, 1.7x within the bar
+cts: 16.1 s, LibreLane 14.1 s, 1.1x within the bar
+rsz_postcts: 11.2 s, LibreLane 6.9 s, 1.6x within the bar
+-- distinct_sky130A_tiny8
+repair_design: 14.4 s, LibreLane 7.8 s, 1.8x within the bar
+cts: 20.2 s, LibreLane 14.7 s, 1.4x within the bar
+rsz_postcts: 11.5 s, LibreLane 7.7 s, 1.5x within the bar
+-- gf180mcuD_adder2
+repair_design: 46.6 s, LibreLane 10.7 s, 4.3x OVER the bar
+cts not run
+rsz_postcts: 45.9 s, LibreLane 10.7 s, 4.3x OVER the bar
+-- gf180mcuD_counter10
+repair_design: 50.1 s, LibreLane 10.3 s, 4.8x OVER the bar
+cts: 62.4 s, LibreLane 16.8 s, 3.7x OVER the bar
+rsz_postcts: 48.7 s, LibreLane 10.3 s, 4.7x OVER the bar
+-- gf180mcuD_tiny8
+repair_design: 59.0 s, LibreLane 11.3 s, 5.2x OVER the bar
+cts: 74.4 s, LibreLane 17.9 s, 4.2x OVER the bar
+rsz_postcts: 58.5 s, LibreLane 11.1 s, 5.3x OVER the bar
+-- ihp-sg13g2_counter10
+repair_design: 5.4 s, LibreLane 1.2 s, 4.7x OVER the bar
+cts: 10.4 s, LibreLane 7.4 s, 1.4x within the bar
+rsz_postcts: 4.9 s, LibreLane 1.2 s, 4.2x OVER the bar
+-- ihp-sg13g2_tiny8
+repair_design: 6.6 s, LibreLane 1.6 s, 4.2x OVER the bar
+cts: 11.4 s, LibreLane 7.5 s, 1.5x within the bar
+rsz_postcts: 6.8 s, LibreLane 1.6 s, 4.4x OVER the bar
+-- sky130A_counter10
+repair_design: 28.6 s, LibreLane 7.0 s, 4.1x OVER the bar
+cts: 40.3 s, LibreLane 14.1 s, 2.9x OVER the bar
+rsz_postcts: 27.6 s, LibreLane 6.9 s, 4.0x OVER the bar
+-- sky130A_tiny8
+repair_design: 33.5 s, LibreLane 7.8 s, 4.3x OVER the bar
+cts: 48.0 s, LibreLane 14.7 s, 3.3x OVER the bar
+rsz_postcts: 30.1 s, LibreLane 7.7 s, 3.9x OVER the bar
+-- Ibex, browser engine (LibreLane's own step times on its own netlist: repair_design 105.7, cts 84.8, resizertimingpostcts 108.0 s)
+repair_design: nine 237719 ms, one per library 78629 ms
+cts: nine 224728 ms, one per library 72716 ms
+rsz_postcts: nine 1295233 ms, one per library 435593 ms
+
+## Whole Node run (includes GLS, LEC and nine-corner STA) and peak process memory
+nine_gf180mcuD_adder2: wall 154 s, process 2473 MB
+nine_gf180mcuD_counter10: wall 282 s, process 3401 MB
+nine_gf180mcuD_tiny8: wall 371 s, process 3684 MB
+nine_ihp-sg13g2_counter10: wall 95 s, process 1922 MB
+nine_ihp-sg13g2_tiny8: wall 274 s, process 2624 MB
+nine_sky130A_counter10: wall 189 s, process 2947 MB
+nine_sky130A_tiny8: wall 282 s, process 3442 MB
+distinct_gf180mcuD_adder2: wall 96 s, process 2233 MB
+distinct_gf180mcuD_counter10: wall 180 s, process 3135 MB
+distinct_gf180mcuD_tiny8: wall 250 s, process 3475 MB
+distinct_ihp-sg13g2_counter10: wall 97 s, process 1930 MB
+distinct_ihp-sg13g2_tiny8: wall 272 s, process 2475 MB
+distinct_ll_gf180mcuD_counter10: wall 213 s, process 3993 MB
+distinct_ll_ihp-sg13g2_counter10: wall 112 s, process 2518 MB
+distinct_ll_sky130A_counter10: wall 176 s, process 3565 MB
+distinct_sky130A_counter10: wall 135 s, process 2738 MB
+distinct_sky130A_tiny8: wall 222 s, process 3217 MB
+ll_gf180mcuD_counter10: wall 310 s, process 4381 MB
+ll_ihp-sg13g2_counter10: wall 114 s, process 2514 MB
+ll_sky130A_counter10: wall 229 s, process 3725 MB
+ibex3: wall 698 s, process 2475 MB
+ibex9: wall 1873 s, process 3302 MB
+
+## Step replay in native OpenROAD 6f3f28cc85: o.def, o.v, o.sdc written by each side (cmp of <step>/o.* and <step>/n/out/o.*)
+three small designs (seven design and PDK pairs), buffer repair, detailed placement, clock tree (none on adder2), repair after clock tree: 81 files identical, 0 differ
+Ibex, the same four steps: 10 files identical, 2 differ (repair_design o.def and o.v)
+ibex repair_design wasm: Inserted 153 gf180mcu_fd_sc_mcu7t5v0__buf_1 input buffers.;Inserted 259 gf180mcu_fd_sc_mcu7t5v0__buf_1 output buffers.;Resized 211 instances.;Inserted 898 buffers in 292 nets.;instances 15663;cell_area_um2 400823.763;setup_ws -15.373391883536714;
+ibex repair_design native: Inserted 153 gf180mcu_fd_sc_mcu7t5v0__buf_1 input buffers.;Inserted 259 gf180mcu_fd_sc_mcu7t5v0__buf_1 output buffers.;Resized 211 instances.;Inserted 899 buffers in 292 nets.;instances 15664;cell_area_um2 400850.106;setup_ws -15.368787566478769;
+
+## gf180 pinBuffer list off / on, against LibreLane routed and signed off (nom_tt, post-route)
+-- counter10
+list off: buffers buf_1:12 clkbuf_8:3 | pin access messages 0, DRT errors 0
+list off: route DRC 0, Magic DRC 0, setup 16.7993 ns, hold 0.8464 ns (post-route, gf180mcuD typical)
+list on: buffers clkbuf_8:3 dlyb_1:12 | pin access messages 0, DRT errors 0
+list on: route DRC 0, Magic DRC 0, setup 16.0888 ns, hold 0.8538 ns (post-route, gf180mcuD typical)
+LibreLane: buffers clkbuf_8:3 dlyb_1:12 
+LibreLane: timing__hold__ws__corner:nom_tt_025C_5v00:0.8133313142076688, timing__setup__ws__corner:nom_tt_025C_5v00:15.884378706410283, route__drc_errors:0, magic__drc_error__count:0 
+-- tiny8
+list off: buffers buf_1:33 buf_4:4 clkbuf_2:1 clkbuf_8:5 | pin access messages 0, DRT errors 0
+list off: route DRC 0, Magic DRC 0, setup 10.7036 ns, hold 0.7436 ns (post-route, gf180mcuD typical)
+list on: buffers buf_4:4 clkbuf_1:1 clkbuf_2:1 clkbuf_8:5 dlyb_1:32 | pin access messages 0, DRT errors 0
+list on: route DRC 0, Magic DRC 0, setup 9.7922 ns, hold 0.781 ns (post-route, gf180mcuD typical)
+LibreLane: buffers buf_1:1 buf_4:4 clkbuf_8:5 dlyb_1:32 
+LibreLane: timing__hold__ws__corner:nom_tt_025C_5v00:0.8143721483226917, timing__setup__ws__corner:nom_tt_025C_5v00:10.765667773077958, route__drc_errors:0, magic__drc_error__count:0 
+
+## Shipped settings (commit 2a3766f): gf180mcuD counter10, default run against nine corners with the list on (cmp)
+same: routed DEF, final netlist, SPICE, LVS report
+differs in binary: GDS (issue #379: dates only)

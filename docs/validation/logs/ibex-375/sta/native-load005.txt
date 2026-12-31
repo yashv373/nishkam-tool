@@ -1,0 +1,9 @@
+max_ff_n40C_5v50 worst slack max 9.9724 worst slack min 0.3215 
+max_ss_125C_4v50 worst slack max -60.9072 worst slack min 1.2258 
+max_tt_025C_5v00 worst slack max -10.3405 worst slack min 0.5915 
+min_ff_n40C_5v50 worst slack max 13.2416 worst slack min 0.3159 
+min_ss_125C_4v50 worst slack max -48.4021 worst slack min 1.2131 
+min_tt_025C_5v00 worst slack max -3.5017 worst slack min 0.5839 
+nom_ff_n40C_5v50 worst slack max 11.9147 worst slack min 0.3184 
+nom_ss_125C_4v50 worst slack max -54.0863 worst slack min 1.2189 
+nom_tt_025C_5v00 worst slack max -6.5375 worst slack min 0.5873 

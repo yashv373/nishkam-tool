@@ -1,0 +1,63 @@
+== nom_tt_025C_5v00
+wns max 0.0000
+tns max 0.0000
+wns min 0.0000
+tns min 0.0000
+worst slack max 28.1838
+worst slack min 0.5386
+== nom_ss_125C_4v50
+wns max 0.0000
+tns max 0.0000
+wns min 0.0000
+tns min 0.0000
+worst slack max 19.0286
+worst slack min 1.1131
+== nom_ff_n40C_5v50
+wns max 0.0000
+tns max 0.0000
+wns min 0.0000
+tns min 0.0000
+worst slack max 32.2827
+worst slack min 0.2925
+== max_tt_025C_5v00
+wns max 0.0000
+tns max 0.0000
+wns min 0.0000
+tns min 0.0000
+worst slack max 27.1521
+worst slack min 0.5425
+== max_ss_125C_4v50
+wns max 0.0000
+tns max 0.0000
+wns min 0.0000
+tns min 0.0000
+worst slack max 17.1390
+worst slack min 1.1196
+== max_ff_n40C_5v50
+wns max 0.0000
+tns max 0.0000
+wns min 0.0000
+tns min 0.0000
+worst slack max 31.6368
+worst slack min 0.2954
+== min_tt_025C_5v00
+wns max 0.0000
+tns max 0.0000
+wns min 0.0000
+tns min 0.0000
+worst slack max 29.0522
+worst slack min 0.5353
+== min_ss_125C_4v50
+wns max 0.0000
+tns max 0.0000
+wns min 0.0000
+tns min 0.0000
+worst slack max 20.5997
+worst slack min 1.1077
+== min_ff_n40C_5v50
+wns max 0.0000
+tns max 0.0000
+wns min 0.0000
+tns min 0.0000
+worst slack max 32.8283
+worst slack min 0.2901

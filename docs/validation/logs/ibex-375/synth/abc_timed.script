@@ -1,0 +1,30 @@
+fx
+time
+mfs
+time
+strash
+time
+drf -l
+time
+balance; drw -l; drf -l; balance; drw -l; drw -l -z; balance; drf -l -z; drw -l -z; balance
+time
+retime -M 5
+time
+scleanup
+time
+fraig_store; balance; fraig_store; balance; drw -l; drf -l; balance; drw -l; drw -l -z; balance; drf -l -z; drw -l -z; balance; fraig_store; balance; drw -l; drf -l; balance; drw -l; drw -l -z; balance; drf -l -z; drw -l -z; balance; fraig_store; balance; drw -l; drf -l; balance; drw -l; drw -l -z; balance; drf -l -z; drw -l -z; balance; fraig_store; fraig_restore
+time
+amap -m -Q 0.1 -F 20 -A 20 -C 5000
+time
+retime
+time
+&get -n
+time
+&st
+time
+&dch
+time
+&nf
+time
+&put
+time

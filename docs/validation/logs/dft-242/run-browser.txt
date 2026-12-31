@@ -5,4 +5,4 @@ acc: flops=3 cov=100% faults=38/38 patterns=6 chainApplyMismatches=0 eq=true xch
 s27: flops=3 cov=100% faults=24/24 patterns=6 chainApplyMismatches=0 eq=true xchk=0 handleMs=719 atpgMs=2.75 simMs=1.5
 s298: flops=14 cov=100% faults=198/198 patterns=19 chainApplyMismatches=0 eq=true xchk=0 handleMs=2152.7 atpgMs=12.6 simMs=4.35
 s344: flops=15 cov=100% faults=264/264 patterns=20 chainApplyMismatches=0 eq=true xchk=0 handleMs=2582.2 atpgMs=8.96 simMs=5.1
-Wrote C:\Users\Asus\Desktop\Keller\.claude\worktrees\agent-a928df954af89280c\docs\validation\dft\browser\summary.json
+Wrote C:\Users\me\Desktop\Keller\.claude\worktrees\agent-a928df954af89280c\docs\validation\dft\browser\summary.json

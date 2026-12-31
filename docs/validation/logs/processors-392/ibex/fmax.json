@@ -1,0 +1,65 @@
+{
+ "nom_tt_025C_5v00": {
+  "reg": 36.33,
+  "regText": "clk_i period_min = 36.33 fmax = 27.52",
+  "port": 39.41,
+  "ws": 10.5872,
+  "powerW": 0.135
+ },
+ "min_tt_025C_5v00": {
+  "reg": 34.31,
+  "regText": "clk_i period_min = 34.31 fmax = 29.15",
+  "port": 37.97,
+  "ws": 11.2778,
+  "powerW": 0.13
+ },
+ "max_tt_025C_5v00": {
+  "reg": 38.76,
+  "regText": "clk_i period_min = 38.76 fmax = 25.80",
+  "port": 41.15,
+  "ws": 8.8514,
+  "powerW": 0.141
+ },
+ "nom_ss_125C_4v50": {
+  "reg": 66.43,
+  "regText": "clk_i period_min = 66.43 fmax = 15.05",
+  "port": 66.43,
+  "ws": -16.4348,
+  "powerW": 0.107
+ },
+ "min_ss_125C_4v50": {
+  "reg": 62.92,
+  "regText": "clk_i period_min = 62.92 fmax = 15.89",
+  "port": 62.92,
+  "ws": -12.9189,
+  "powerW": 0.103
+ },
+ "max_ss_125C_4v50": {
+  "reg": 70.65,
+  "regText": "clk_i period_min = 70.65 fmax = 14.15",
+  "port": 70.65,
+  "ws": -20.6497,
+  "powerW": 0.112
+ },
+ "nom_ff_n40C_5v50": {
+  "reg": 22.89,
+  "regText": "clk_i period_min = 22.89 fmax = 43.69",
+  "port": 28.86,
+  "ws": 12.501,
+  "powerW": 0.169
+ },
+ "min_ff_n40C_5v50": {
+  "reg": 21.65,
+  "regText": "clk_i period_min = 21.65 fmax = 46.19",
+  "port": 28.4,
+  "ws": 12.7351,
+  "powerW": 0.163
+ },
+ "max_ff_n40C_5v50": {
+  "reg": 24.44,
+  "regText": "clk_i period_min = 24.44 fmax = 40.91",
+  "port": 29.75,
+  "ws": 12.2201,
+  "powerW": 0.177
+ }
+}

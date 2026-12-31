@@ -1,0 +1,7 @@
+=== xezim 0.11.5 ===
+git 20cdd4d9-dirty (2026-11-08T22:01:18-08:00)
+R with_ok=1 len=12
+[xezim][warning] randomize() failed for class 'pkt': its constraints have no solution (c (tb.sv:3), with {...} (tb.sv:9)); returned 0; XEZIM_RAND_DIAG=1 lists the unsatisfied constraint items
+R impossible_ok=0
+Simulation finished at time 0 ($finish called)
+The testbench reported 1 failing line: "[xezim][warning] randomize() failed for class 'pkt': its constraints have no solution (c (tb.sv:3), with {...} (tb.sv..." (output line 4)

@@ -1,0 +1,6 @@
+{
+  "name": "tiny8", "top": "tiny8", "rtl": "tiny8.v",
+  "sha256": "d5668c080507e4eed4ee1d58b90987186bf44501a70e8512faaacd868ee04c49",
+  "clockPort": "clk", "periodNs": 24, "dieW": 135.52, "dieH": 133.28, "density": 50,
+  "webRef": "main", "recipe": "librelane", "minFreeGB": 2.5, "alsoStudioRecipe": true
+}

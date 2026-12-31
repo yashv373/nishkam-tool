@@ -1,0 +1,6 @@
+R a=0000 eqz=1 case_x=0 sum=0001
+R and=0000 or=1111 red=0
+[2] %Fatal: imm.sv:10: Assertion failed in tb: stopping here
+%Error: benches/imm.sv:10: Verilog $stop
+Aborting...
+vlt imm-bad exit 1

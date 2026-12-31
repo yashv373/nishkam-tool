@@ -1,0 +1,4 @@
+[25] %Error: sva.sv:5: Assertion failed in tb: ack missing
+%Error: benches/sva.sv:5: Verilog $stop
+Aborting...
+vlt sva-bad exit 1

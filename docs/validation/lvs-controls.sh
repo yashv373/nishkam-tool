@@ -2,7 +2,7 @@
 # bash docs/validation/lvs-controls.sh : sr8 LVS negative controls (swapped gate nets, VSS shorted to VDD) in browser Netgen and native Netgen 1.5.318 on the same files.
 # Run from the repo root. Container gf180 must run. Logs: docs/validation/logs/lvs-controls/.
 set -e; export MSYS_NO_PATHCONV=1
-H=${HOME_DESIGNS:-/c/Users/Asus/eda/designs}/nishkam_ctl; C=/foss/designs/nishkam_ctl; L=docs/validation/logs/lvs-controls; mkdir -p $L
+H=${HOME_DESIGNS:-/c/Users/me/eda/designs}/nishkam_ctl; C=/foss/designs/nishkam_ctl; L=docs/validation/logs/lvs-controls; mkdir -p $L
 rm -rf "$H"; mkdir -p "$H"
 node docs/validation/lvs-controls.mjs "$(cygpath -m "$H")" | tee $L/browser-summary.txt
 for k in good swap short short1; do

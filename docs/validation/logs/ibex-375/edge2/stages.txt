@@ -1,0 +1,8 @@
+Lint: 6 s, warn, peak private 763 MB, min free 3881 MB
+Synthesis: 1274 s, passed, peak private 1835 MB, min free 3365 MB
+Pre-PnR STA: 57 s, failed, peak private 1060 MB, min free 3620 MB
+Placement: 54 s, passed, peak private 2155 MB, min free 3487 MB
+Clock Tree: 91 s, passed, peak private 2867 MB, min free 3122 MB
+Routing: 742 s, passed, peak private 4631 MB, min free 2227 MB
+Post-route STA: 299 s, failed, peak private 5223 MB, min free 1585 MB
+Signoff: 217 s, passed, peak private 5992 MB, min free 1064 MB

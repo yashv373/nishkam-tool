@@ -1,0 +1,54 @@
+{
+ "design": "cpu4004",
+ "cfg": {
+  "meta": {
+   "version": 3,
+   "flow": "Classic"
+  },
+  "PDK": "gf180mcuD",
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+   0,
+   0,
+   215,
+   215
+  ],
+  "CLOCK_PERIOD": 24,
+  "CTS_CLK_BUFFERS": [
+   "gf180mcu_fd_sc_mcu7t5v0__clkbuf_8",
+   "gf180mcu_fd_sc_mcu7t5v0__clkbuf_4",
+   "gf180mcu_fd_sc_mcu7t5v0__clkbuf_2"
+  ],
+  "CTS_ROOT_BUFFER": "gf180mcu_fd_sc_mcu7t5v0__clkbuf_8",
+  "PL_TARGET_DENSITY_PCT": 50,
+  "DESIGN_NAME": "cpu4004_top",
+  "CLOCK_PORT": "clk",
+  "VERILOG_FILES": [
+   "dir::cpu4004_top.v"
+  ],
+  "ERROR_ON_SYNTH_CHECKS": false
+ },
+ "rc": 0,
+ "seconds": 335.262,
+ "cells": 1572,
+ "cellArea": 31975.3,
+ "dieArea": 46225,
+ "coreArea": 36251.5,
+ "util": 0.882039,
+ "setupWs": 7.323342139992688,
+ "setupTns": 0,
+ "holdWs": 0.672321217728175,
+ "holdTns": 0,
+ "skew": 0.272196134447568,
+ "clockBufs": 32,
+ "timingRepairBufs": 142,
+ "seqCells": 129,
+ "tapCells": 240,
+ "fillCells": 756,
+ "wirelength": 57337,
+ "vias": 9301,
+ "drtDrc": 0,
+ "magicDrc": 0,
+ "lvsErrors": 0,
+ "power_uW": 14028.862118721008
+}

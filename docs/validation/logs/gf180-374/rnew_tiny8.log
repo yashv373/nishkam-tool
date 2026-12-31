@@ -1,0 +1,17 @@
+step                    cells     area     hpwl   setup    hold    sec
+start                       -        -        -       -       -    7.4
+gpl_skipio                251   7990.5     6114  12.095   0.867   10.7
+ioplace                   251   7990.5     6989       -       -    6.7
+gpl                       251   7990.5     6924  12.069   0.864   10.3
+repair_design             285   9219.8     8967  10.161   0.839   10.5
+dpl                       285   9219.8     8967  10.164   0.838   10.0
+cts                       293   9557.9     9464  10.709   0.836   16.4
+rsz_postcts               293   9557.9     9464  10.709   0.836   16.7
+grt                       293   9557.9     9464  10.432   0.840   16.1
+antenna                   293   9557.9     9464  10.432   0.840    8.9
+drt                       293   9557.9     9464       -       -   61.8
+fill                      293   9557.9     9464       -       -    6.6
+{"design":"tiny8","total_s":183.9,"grtWireUm":18102,"drtWireUm":11064,"vias":1972,"violations":0}
+ok   TritonRoute 0 violations after LibreLane's drt.tcl
+ok   final routed DEF written
+librelane-flow selftest ok

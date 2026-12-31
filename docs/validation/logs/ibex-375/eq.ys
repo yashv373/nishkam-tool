@@ -1,0 +1,30 @@
+plugin -i slang
+read_slang -f slang.f
+hierarchy -top ibex_top
+proc
+flatten
+memory -nomap
+memory_map
+async2sync
+opt_clean
+rename ibex_top gold
+design -stash gold
+read_verilog ibex_small.v
+hierarchy -check -top ibex_top
+proc
+flatten
+memory -nomap
+memory_map
+async2sync
+opt_clean
+rename ibex_top gate
+design -stash gate
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+equiv_make gold gate eq
+hierarchy -top eq
+opt_clean -purge
+equiv_struct
+equiv_simple -seq 3
+equiv_induct -seq 3
+equiv_status

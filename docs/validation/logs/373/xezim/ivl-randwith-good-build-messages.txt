@@ -1,0 +1,6 @@
+benches/randwith.sv:3: sorry: Constraint declarations not supported.
+benches/randwith.sv:7: syntax error
+benches/randwith.sv:7: error: Malformed statement
+benches/randwith.sv:7: syntax error
+benches/randwith.sv:7: error: Malformed statement
+benches/randwith.sv:9: syntax error

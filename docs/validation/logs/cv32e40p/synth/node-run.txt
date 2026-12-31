@@ -1,0 +1,4 @@
+node peakRSS_MB 630
+END rc=0 killed=False seconds=581 peak_ws=605MB peak_private=755MB peak_biggest_private=755MB min_free=3864MB
+first try, stopped by the guard (other work on the laptop took the free memory, this process held 629 MB):
+END rc=1 killed=True seconds=491 peak_ws=616MB peak_private=629MB peak_biggest_private=629MB min_free=2537MB

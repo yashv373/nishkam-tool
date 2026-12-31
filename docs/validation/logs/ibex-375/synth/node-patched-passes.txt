@@ -1,0 +1,236 @@
+0.0s rss=43 jsheap=8 buffers=1 | start
+0.5s rss=479 jsheap=13 buffers=214 | 1. Executing Liberty frontend: cells.lib
+0.6s rss=487 jsheap=15 buffers=214 | 2. Executing Verilog-2005 frontend: ibex_top.v
+1.3s rss=522 jsheap=14 buffers=214 | 3. Executing HIERARCHY pass (managing design hierarchy).
+1.3s rss=522 jsheap=14 buffers=214 | 4. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_top'.
+1.4s rss=566 jsheap=15 buffers=214 | 4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_register_file_ff'.
+1.5s rss=565 jsheap=15 buffers=214 | 4.3. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_core'.
+1.6s rss=560 jsheap=15 buffers=214 | 4.4. Executing AST frontend in derive mode using pre-parsed AST for module `\prim_buf'.
+1.6s rss=561 jsheap=15 buffers=214 | 4.5. Executing AST frontend in derive mode using pre-parsed AST for module `\prim_clock_gating'.
+1.6s rss=564 jsheap=16 buffers=214 | 4.7. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_cs_registers'.
+1.8s rss=568 jsheap=16 buffers=214 | 4.8. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_wb_stage'.
+1.8s rss=570 jsheap=16 buffers=214 | 4.9. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_load_store_unit'.
+1.8s rss=568 jsheap=16 buffers=214 | 4.10. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_ex_block'.
+1.8s rss=568 jsheap=16 buffers=214 | 4.11. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_id_stage'.
+1.9s rss=539 jsheap=13 buffers=139 | 4.12. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_if_stage'.
+1.9s rss=367 jsheap=14 buffers=12 | 4.15. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_prefetch_buffer'.
+1.9s rss=367 jsheap=14 buffers=12 | 4.16. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_compressed_decoder'.
+1.9s rss=368 jsheap=14 buffers=12 | 4.17. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_csr'.
+2.0s rss=368 jsheap=14 buffers=12 | 4.18. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_csr'.
+2.0s rss=368 jsheap=14 buffers=12 | 4.19. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_counter'.
+2.0s rss=368 jsheap=14 buffers=12 | 4.20. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_counter'.
+2.0s rss=368 jsheap=14 buffers=12 | 4.21. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_csr'.
+2.0s rss=368 jsheap=14 buffers=12 | 4.22. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_csr'.
+2.0s rss=368 jsheap=15 buffers=12 | 4.23. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_csr'.
+2.0s rss=368 jsheap=15 buffers=12 | 4.24. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_csr'.
+2.0s rss=361 jsheap=15 buffers=12 | 4.25. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_csr'.
+2.0s rss=349 jsheap=15 buffers=12 | 4.26. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_csr'.
+2.0s rss=338 jsheap=15 buffers=12 | 4.27. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_csr'.
+2.1s rss=328 jsheap=15 buffers=12 | 4.28. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_multdiv_fast'.
+2.1s rss=329 jsheap=15 buffers=12 | 4.29. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_alu'.
+2.2s rss=329 jsheap=15 buffers=12 | 4.30. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_controller'.
+2.2s rss=329 jsheap=15 buffers=12 | 4.31. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_decoder'.
+2.2s rss=330 jsheap=16 buffers=12 | 4.33. Executing AST frontend in derive mode using pre-parsed AST for module `\ibex_fetch_fifo'.
+2.3s rss=345 jsheap=17 buffers=13 | 5. Executing ATTRMAP pass (move or copy attributes).
+2.3s rss=218 jsheap=13 buffers=12 | 6. Executing HIERARCHY pass (managing design hierarchy).
+2.3s rss=216 jsheap=14 buffers=12 | 7. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+2.3s rss=218 jsheap=14 buffers=12 | 8. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+2.3s rss=214 jsheap=15 buffers=14 | 9. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+2.4s rss=225 jsheap=15 buffers=14 | 10. Executing PROC_INIT pass (extract init attributes).
+2.4s rss=225 jsheap=15 buffers=14 | 11. Executing PROC_ARST pass (detect async resets in processes).
+2.4s rss=232 jsheap=16 buffers=15 | 12. Executing PROC_ROM pass (convert switches to ROMs).
+2.4s rss=233 jsheap=16 buffers=16 | 13. Executing PROC_MUX pass (convert decision trees to multiplexers).
+2.9s rss=205 jsheap=14 buffers=13 | 14. Executing PROC_DLATCH pass (convert process syncs to latches).
+3.1s rss=224 jsheap=15 buffers=33 | 15. Executing PROC_DFF pass (convert process syncs to FFs).
+3.2s rss=226 jsheap=15 buffers=28 | 16. Executing PROC_MEMWR pass (convert process memory writes to cells).
+3.2s rss=221 jsheap=15 buffers=28 | 17. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+3.3s rss=249 jsheap=18 buffers=52 | 18. Executing CHECK pass (checking for obvious problems).
+3.5s rss=206 jsheap=12 buffers=13 | 19. Executing OPT_EXPR pass (perform const folding).
+3.9s rss=244 jsheap=13 buffers=15 | 20. Executing JSON backend.
+8.5s rss=325 jsheap=12 buffers=129 | 21. Executing FLATTEN pass (flatten design).
+8.8s rss=276 jsheap=12 buffers=53 | 22. Executing OPT_EXPR pass (perform const folding).
+9.0s rss=277 jsheap=12 buffers=54 | 23. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.4s rss=285 jsheap=12 buffers=54 | 24. Executing OPT_EXPR pass (perform const folding).
+9.5s rss=285 jsheap=12 buffers=55 | 25. Executing OPT_MERGE pass (detect identical cells).
+9.6s rss=286 jsheap=12 buffers=55 | 26. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.7s rss=272 jsheap=13 buffers=35 | 27. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.8s rss=294 jsheap=12 buffers=26 | 28. Executing OPT_MERGE pass (detect identical cells).
+9.8s rss=289 jsheap=12 buffers=27 | 29. Executing OPT_DFF pass (perform DFF optimizations).
+9.9s rss=290 jsheap=12 buffers=27 | 30. Executing OPT_CLEAN pass (remove unused cells and wires).
+10.0s rss=290 jsheap=12 buffers=28 | 31. Executing OPT_EXPR pass (perform const folding).
+10.1s rss=290 jsheap=12 buffers=29 | 32. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+10.1s rss=290 jsheap=12 buffers=29 | 33. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+10.1s rss=290 jsheap=13 buffers=42 | 34. Executing OPT_MERGE pass (detect identical cells).
+10.1s rss=290 jsheap=13 buffers=42 | 35. Executing OPT_DFF pass (perform DFF optimizations).
+10.2s rss=290 jsheap=13 buffers=42 | 36. Executing OPT_CLEAN pass (remove unused cells and wires).
+10.3s rss=290 jsheap=13 buffers=43 | 37. Executing OPT_EXPR pass (perform const folding).
+10.3s rss=290 jsheap=13 buffers=44 | 38. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+10.3s rss=290 jsheap=13 buffers=45 | 39. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+10.3s rss=290 jsheap=13 buffers=45 | 40. Executing OPT_MERGE pass (detect identical cells).
+10.3s rss=290 jsheap=13 buffers=46 | 41. Executing OPT_DFF pass (perform DFF optimizations).
+10.4s rss=291 jsheap=13 buffers=46 | 42. Executing OPT_CLEAN pass (remove unused cells and wires).
+10.4s rss=291 jsheap=14 buffers=47 | 43. Executing OPT_EXPR pass (perform const folding).
+10.4s rss=291 jsheap=14 buffers=48 | 44. Executing FSM pass (extract and optimize FSM).
+10.4s rss=291 jsheap=14 buffers=48 | 44.1. Executing FSM_DETECT pass (finding FSMs in design).
+10.5s rss=291 jsheap=14 buffers=49 | 44.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+10.6s rss=292 jsheap=13 buffers=34 | 44.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+10.6s rss=292 jsheap=13 buffers=35 | 44.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+10.7s rss=292 jsheap=13 buffers=35 | 44.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+10.7s rss=292 jsheap=13 buffers=37 | 44.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+10.7s rss=292 jsheap=14 buffers=38 | 44.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+10.7s rss=292 jsheap=13 buffers=28 | 44.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+10.7s rss=292 jsheap=13 buffers=29 | 45. Executing OPT_EXPR pass (perform const folding).
+10.8s rss=292 jsheap=13 buffers=30 | 46. Executing OPT_MERGE pass (detect identical cells).
+10.8s rss=292 jsheap=13 buffers=31 | 47. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+10.8s rss=292 jsheap=13 buffers=31 | 48. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+10.8s rss=292 jsheap=13 buffers=32 | 49. Executing OPT_MERGE pass (detect identical cells).
+10.8s rss=292 jsheap=13 buffers=32 | 50. Executing OPT_DFF pass (perform DFF optimizations).
+10.9s rss=297 jsheap=13 buffers=36 | 51. Executing OPT_CLEAN pass (remove unused cells and wires).
+11.0s rss=297 jsheap=13 buffers=37 | 52. Executing OPT_EXPR pass (perform const folding).
+11.0s rss=297 jsheap=13 buffers=38 | 53. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+11.1s rss=297 jsheap=13 buffers=39 | 54. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+11.1s rss=297 jsheap=13 buffers=44 | 55. Executing OPT_MERGE pass (detect identical cells).
+11.1s rss=297 jsheap=13 buffers=44 | 56. Executing OPT_DFF pass (perform DFF optimizations).
+11.1s rss=297 jsheap=13 buffers=45 | 57. Executing OPT_CLEAN pass (remove unused cells and wires).
+11.2s rss=297 jsheap=13 buffers=46 | 58. Executing OPT_EXPR pass (perform const folding).
+11.2s rss=297 jsheap=13 buffers=47 | 59. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+11.3s rss=297 jsheap=13 buffers=47 | 60. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+11.3s rss=297 jsheap=13 buffers=48 | 61. Executing OPT_MERGE pass (detect identical cells).
+11.3s rss=297 jsheap=13 buffers=48 | 62. Executing OPT_DFF pass (perform DFF optimizations).
+11.3s rss=298 jsheap=13 buffers=49 | 63. Executing OPT_CLEAN pass (remove unused cells and wires).
+11.4s rss=299 jsheap=14 buffers=50 | 64. Executing OPT_EXPR pass (perform const folding).
+11.4s rss=300 jsheap=14 buffers=51 | 65. Executing WREDUCE pass (reducing word size of cells).
+11.5s rss=296 jsheap=12 buffers=26 | 66. Executing PEEPOPT pass (run peephole optimizers).
+11.5s rss=296 jsheap=12 buffers=26 | 67. Executing OPT_CLEAN pass (remove unused cells and wires).
+11.6s rss=296 jsheap=12 buffers=27 | 68. Executing ALUMACC pass (create $alu and $macc cells).
+11.6s rss=296 jsheap=13 buffers=32 | 69. Executing SHARE pass (SAT-based resource sharing).
+11.7s rss=299 jsheap=13 buffers=34 | 70. Executing OPT_EXPR pass (perform const folding).
+11.8s rss=296 jsheap=13 buffers=35 | 71. Executing OPT_MERGE pass (detect identical cells).
+11.8s rss=296 jsheap=13 buffers=36 | 72. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+11.8s rss=296 jsheap=13 buffers=36 | 73. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+11.8s rss=296 jsheap=13 buffers=37 | 74. Executing OPT_MERGE pass (detect identical cells).
+11.8s rss=296 jsheap=13 buffers=37 | 75. Executing OPT_DFF pass (perform DFF optimizations).
+11.9s rss=296 jsheap=13 buffers=38 | 76. Executing OPT_CLEAN pass (remove unused cells and wires).
+11.9s rss=296 jsheap=13 buffers=39 | 77. Executing OPT_EXPR pass (perform const folding).
+12.0s rss=296 jsheap=13 buffers=40 | 78. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+12.0s rss=296 jsheap=14 buffers=41 | 79. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+12.0s rss=291 jsheap=12 buffers=23 | 80. Executing OPT_MERGE pass (detect identical cells).
+12.0s rss=291 jsheap=12 buffers=23 | 81. Executing OPT_DFF pass (perform DFF optimizations).
+12.0s rss=291 jsheap=12 buffers=24 | 82. Executing OPT_CLEAN pass (remove unused cells and wires).
+12.1s rss=291 jsheap=12 buffers=25 | 83. Executing OPT_EXPR pass (perform const folding).
+12.1s rss=291 jsheap=12 buffers=26 | 84. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+12.1s rss=291 jsheap=12 buffers=27 | 85. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+12.1s rss=291 jsheap=12 buffers=27 | 86. Executing OPT_MERGE pass (detect identical cells).
+12.1s rss=291 jsheap=13 buffers=28 | 87. Executing OPT_DFF pass (perform DFF optimizations).
+12.2s rss=291 jsheap=13 buffers=29 | 88. Executing OPT_CLEAN pass (remove unused cells and wires).
+12.3s rss=291 jsheap=13 buffers=30 | 89. Executing OPT_EXPR pass (perform const folding).
+12.3s rss=291 jsheap=13 buffers=31 | 90. Executing MEMORY pass.
+12.3s rss=291 jsheap=13 buffers=31 | 90.1. Executing OPT_MEM pass (optimize memories).
+12.3s rss=291 jsheap=13 buffers=32 | 90.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+12.3s rss=291 jsheap=13 buffers=32 | 90.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+12.4s rss=291 jsheap=13 buffers=33 | 90.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+12.4s rss=291 jsheap=13 buffers=34 | 90.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+12.4s rss=291 jsheap=13 buffers=34 | 90.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+12.5s rss=291 jsheap=13 buffers=35 | 90.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+12.5s rss=292 jsheap=13 buffers=36 | 90.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+12.5s rss=292 jsheap=13 buffers=36 | 90.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+12.6s rss=292 jsheap=13 buffers=38 | 90.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+12.6s rss=292 jsheap=13 buffers=38 | 91. Executing OPT_CLEAN pass (remove unused cells and wires).
+12.6s rss=292 jsheap=13 buffers=39 | 92. Executing OPT_EXPR pass (perform const folding).
+12.8s rss=293 jsheap=13 buffers=40 | 93. Executing OPT_MERGE pass (detect identical cells).
+12.8s rss=293 jsheap=14 buffers=41 | 94. Executing OPT_DFF pass (perform DFF optimizations).
+12.8s rss=294 jsheap=14 buffers=41 | 95. Executing OPT_CLEAN pass (remove unused cells and wires).
+12.9s rss=295 jsheap=14 buffers=43 | 96. Executing OPT_EXPR pass (perform const folding).
+13.0s rss=296 jsheap=14 buffers=44 | 97. Executing OPT_MERGE pass (detect identical cells).
+13.0s rss=297 jsheap=14 buffers=44 | 98. Executing OPT_DFF pass (perform DFF optimizations).
+13.1s rss=297 jsheap=14 buffers=45 | 99. Executing OPT_CLEAN pass (remove unused cells and wires).
+13.1s rss=298 jsheap=14 buffers=46 | 100. Executing OPT_EXPR pass (perform const folding).
+13.2s rss=300 jsheap=14 buffers=47 | 101. Executing OPT_MERGE pass (detect identical cells).
+13.2s rss=300 jsheap=14 buffers=48 | 102. Executing OPT_DFF pass (perform DFF optimizations).
+13.3s rss=301 jsheap=14 buffers=48 | 103. Executing OPT_CLEAN pass (remove unused cells and wires).
+13.3s rss=302 jsheap=14 buffers=49 | 104. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+13.3s rss=302 jsheap=14 buffers=50 | 105. Executing OPT_EXPR pass (perform const folding).
+13.4s rss=304 jsheap=14 buffers=51 | 106. Executing OPT_MERGE pass (detect identical cells).
+13.4s rss=304 jsheap=14 buffers=52 | 107. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+13.4s rss=305 jsheap=14 buffers=52 | 108. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+13.5s rss=303 jsheap=15 buffers=86 | 109. Executing OPT_MERGE pass (detect identical cells).
+13.5s rss=310 jsheap=15 buffers=86 | 110. Executing OPT_SHARE pass.
+13.6s rss=250 jsheap=12 buffers=22 | 111. Executing OPT_DFF pass (perform DFF optimizations).
+13.6s rss=247 jsheap=12 buffers=23 | 112. Executing OPT_CLEAN pass (remove unused cells and wires).
+13.7s rss=242 jsheap=12 buffers=24 | 113. Executing OPT_EXPR pass (perform const folding).
+13.8s rss=244 jsheap=12 buffers=26 | 114. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+13.8s rss=244 jsheap=13 buffers=26 | 115. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+13.8s rss=245 jsheap=13 buffers=27 | 116. Executing OPT_MERGE pass (detect identical cells).
+13.9s rss=246 jsheap=13 buffers=28 | 117. Executing OPT_SHARE pass.
+13.9s rss=246 jsheap=13 buffers=28 | 118. Executing OPT_DFF pass (perform DFF optimizations).
+13.9s rss=247 jsheap=13 buffers=29 | 119. Executing OPT_CLEAN pass (remove unused cells and wires).
+14.0s rss=248 jsheap=13 buffers=30 | 120. Executing OPT_EXPR pass (perform const folding).
+14.0s rss=250 jsheap=13 buffers=31 | 121. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+14.1s rss=250 jsheap=13 buffers=32 | 122. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+14.1s rss=252 jsheap=13 buffers=34 | 123. Executing OPT_MERGE pass (detect identical cells).
+14.1s rss=253 jsheap=13 buffers=35 | 124. Executing OPT_SHARE pass.
+14.1s rss=254 jsheap=13 buffers=35 | 125. Executing OPT_DFF pass (perform DFF optimizations).
+14.2s rss=252 jsheap=12 buffers=23 | 126. Executing OPT_CLEAN pass (remove unused cells and wires).
+14.2s rss=252 jsheap=12 buffers=24 | 127. Executing OPT_EXPR pass (perform const folding).
+14.3s rss=253 jsheap=12 buffers=26 | 128. Executing TECHMAP pass (map to technology primitives).
+14.3s rss=253 jsheap=13 buffers=26 | 128.1. Executing Verilog-2005 frontend: /share/techmap.v
+14.5s rss=284 jsheap=14 buffers=35 | 128.29. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+14.5s rss=284 jsheap=12 buffers=23 | 128.30. Executing OPT_EXPR pass (perform const folding).
+15.0s rss=285 jsheap=15 buffers=37 | 129. Executing OPT_EXPR pass (perform const folding).
+15.5s rss=286 jsheap=15 buffers=38 | 130. Executing OPT_MERGE pass (detect identical cells).
+15.8s rss=288 jsheap=15 buffers=40 | 131. Executing OPT_DFF pass (perform DFF optimizations).
+15.9s rss=289 jsheap=15 buffers=41 | 132. Executing OPT_CLEAN pass (remove unused cells and wires).
+16.2s rss=290 jsheap=15 buffers=42 | 133. Executing OPT_EXPR pass (perform const folding).
+16.5s rss=292 jsheap=15 buffers=43 | 134. Executing OPT_MERGE pass (detect identical cells).
+16.5s rss=292 jsheap=15 buffers=44 | 135. Executing OPT_DFF pass (perform DFF optimizations).
+16.7s rss=293 jsheap=15 buffers=45 | 136. Executing OPT_CLEAN pass (remove unused cells and wires).
+16.8s rss=294 jsheap=15 buffers=46 | 137. Executing OPT_EXPR pass (perform const folding).
+17.0s rss=295 jsheap=15 buffers=47 | 138. Executing OPT_MERGE pass (detect identical cells).
+17.0s rss=296 jsheap=16 buffers=48 | 139. Executing OPT_DFF pass (perform DFF optimizations).
+17.2s rss=297 jsheap=16 buffers=49 | 140. Executing OPT_CLEAN pass (remove unused cells and wires).
+17.3s rss=298 jsheap=16 buffers=50 | 141. Executing OPT_EXPR pass (perform const folding).
+17.5s rss=299 jsheap=16 buffers=51 | 142. Executing OPT_MERGE pass (detect identical cells).
+17.5s rss=300 jsheap=16 buffers=52 | 143. Executing OPT_DFF pass (perform DFF optimizations).
+17.7s rss=301 jsheap=16 buffers=53 | 144. Executing OPT_CLEAN pass (remove unused cells and wires).
+17.8s rss=302 jsheap=16 buffers=54 | 145. Executing OPT_EXPR pass (perform const folding).
+18.0s rss=303 jsheap=16 buffers=55 | 146. Executing OPT_MERGE pass (detect identical cells).
+18.0s rss=304 jsheap=16 buffers=56 | 147. Executing OPT_DFF pass (perform DFF optimizations).
+18.2s rss=305 jsheap=16 buffers=57 | 148. Executing OPT_CLEAN pass (remove unused cells and wires).
+18.3s rss=293 jsheap=12 buffers=25 | 149. Executing OPT_EXPR pass (perform const folding).
+18.6s rss=293 jsheap=12 buffers=26 | 150. Executing OPT_MERGE pass (detect identical cells).
+18.6s rss=293 jsheap=12 buffers=26 | 151. Executing OPT_DFF pass (perform DFF optimizations).
+18.8s rss=293 jsheap=13 buffers=27 | 152. Executing OPT_CLEAN pass (remove unused cells and wires).
+19.0s rss=293 jsheap=13 buffers=28 | 153. Executing ABC pass (technology mapping using ABC).
+19.0s rss=301 jsheap=13 buffers=29 | 153.1. Extracting gate netlist of module `\ibex_top' to `<abc-temp-dir>/input.blif'..
+60.5s rss=359 jsheap=15 buffers=36 | 153.1.2. Re-integrating ABC results.
+60.7s rss=359 jsheap=15 buffers=38 | 154. Executing OPT pass (performing simple optimizations).
+60.7s rss=359 jsheap=15 buffers=39 | 154.1. Executing OPT_EXPR pass (perform const folding).
+61.0s rss=359 jsheap=15 buffers=40 | 154.2. Executing OPT_MERGE pass (detect identical cells).
+61.0s rss=359 jsheap=15 buffers=41 | 154.3. Executing OPT_DFF pass (perform DFF optimizations).
+61.1s rss=359 jsheap=15 buffers=42 | 154.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+61.5s rss=359 jsheap=15 buffers=44 | 155. Executing HIERARCHY pass (managing design hierarchy).
+61.5s rss=359 jsheap=16 buffers=46 | 156. Executing CHECK pass (checking for obvious problems).
+61.7s rss=360 jsheap=16 buffers=47 | 157. Executing OPT pass (performing simple optimizations).
+61.7s rss=360 jsheap=16 buffers=48 | 157.1. Executing OPT_EXPR pass (perform const folding).
+61.8s rss=360 jsheap=16 buffers=49 | 157.2. Executing OPT_MERGE pass (detect identical cells).
+61.8s rss=360 jsheap=16 buffers=50 | 157.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+61.8s rss=360 jsheap=16 buffers=50 | 157.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+61.8s rss=360 jsheap=16 buffers=51 | 157.5. Executing OPT_MERGE pass (detect identical cells).
+61.9s rss=360 jsheap=16 buffers=52 | 157.6. Executing OPT_DFF pass (perform DFF optimizations).
+62.0s rss=360 jsheap=16 buffers=54 | 157.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+62.1s rss=360 jsheap=16 buffers=55 | 157.8. Executing OPT_EXPR pass (perform const folding).
+62.2s rss=360 jsheap=16 buffers=57 | 157.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+62.2s rss=360 jsheap=16 buffers=58 | 157.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+62.2s rss=360 jsheap=16 buffers=58 | 157.12. Executing OPT_MERGE pass (detect identical cells).
+62.2s rss=360 jsheap=16 buffers=59 | 157.13. Executing OPT_DFF pass (perform DFF optimizations).
+62.4s rss=360 jsheap=16 buffers=60 | 157.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+62.4s rss=360 jsheap=16 buffers=61 | 157.15. Executing OPT_EXPR pass (perform const folding).
+62.6s rss=360 jsheap=16 buffers=63 | 158. Executing OPT_CLEAN pass (remove unused cells and wires).
+62.8s rss=355 jsheap=14 buffers=23 |     16526 cells
+62.8s rss=355 jsheap=14 buffers=24 | 160. Executing TECHMAP pass (map to technology primitives).
+62.8s rss=355 jsheap=14 buffers=25 | 160.1. Executing Verilog-2005 frontend: latch_map.v
+62.8s rss=355 jsheap=14 buffers=27 | 161. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+62.9s rss=355 jsheap=14 buffers=27 | 162. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+62.9s rss=355 jsheap=15 buffers=31 | 162.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+62.9s rss=355 jsheap=15 buffers=32 | 163. Executing ABC pass (technology mapping using ABC).
+63.0s rss=356 jsheap=16 buffers=33 | 163.1. Extracting gate netlist of module `\ibex_top' to `/tmp/yosys-abc-000003/input.blif'..

@@ -1,0 +1,5 @@
+R coverage=0
+[4] %Error: cover.sv:16: Assertion failed in tb: coverage hole
+%Error: benches/cover.sv:16: Verilog $stop
+Aborting...
+vlt cover-good exit 1

@@ -1,0 +1,6 @@
+{
+  "name": "counter10", "top": "counter10", "rtl": "counter10.v",
+  "sha256": "a0e2c941db6314c8b20221dc9578e038235888f84a2ff57c2c9fd50b4f62f8c8",
+  "clockPort": "clk", "periodNs": 24, "dieW": 120, "dieH": 120, "density": 50,
+  "webRef": "main", "recipe": "librelane", "minFreeGB": 2.5, "alsoStudioRecipe": true
+}

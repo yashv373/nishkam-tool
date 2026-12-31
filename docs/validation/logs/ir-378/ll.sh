@@ -1,0 +1,1 @@
+for p in gf180mcuD sky130A ihp-sg13g2; do cd /foss/designs/nishkam_378/ll/$p; librelane --manual-pdk --pdk-root /foss/pdks --pdk $p --run-tag run --overwrite --to OpenROAD.IRDropReport config.json > ll.log 2>&1; echo "$p rc $?"; done

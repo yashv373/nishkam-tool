@@ -1,0 +1,5 @@
+R a=xxxx eqz=x case_x=1 sum=xxxx
+R and=0x00 or=1111 red=x
+FATAL: benches/imm.sv:10: stopping here
+       Time: 2  Scope: tb
+ivl imm-bad exit 1

@@ -1,0 +1,6 @@
+gf180mcuD_counter10 cells 369 differ 0 max rel 0 total native 1.142018e-3 browser-61932e8 1.142018e-3
+gf180mcuD_tiny8 cells 742 differ 0 max rel 0 total native 4.464580e-3 browser-61932e8 4.464580e-3
+ihp-sg13g2_counter10 cells 466 differ 0 max rel 0 total native 1.502149e-4 browser-61932e8 1.502149e-4
+ihp-sg13g2_tiny8 cells 1014 differ 0 max rel 0 total native 3.555248e-4 browser-61932e8 3.555248e-4
+sky130A_counter10 cells 1429 differ 0 max rel 0 total native 1.215597e-4 browser-61932e8 1.215597e-4
+sky130A_tiny8 cells 1835 differ 0 max rel 0 total native 4.194850e-4 browser-61932e8 4.194850e-4

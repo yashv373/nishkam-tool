@@ -1,0 +1,46 @@
+yowasp-yosys: fetched 0% (0 / 77829808)
+yowasp-yosys: fetched 14% (10598400 / 77829808)
+yowasp-yosys: fetched 100% (77793115 / 77829808)
+yowasp-yosys: fetched 100% (77827796 / 77829808)
+yowasp-yosys: fetched 100% (77829178 / 77829808)
+yowasp-yosys: fetched 100% (77829808 / 77829808)
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.\state_q' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.$proc$d.v:9228$3095'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.\obi_atop_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.$proc$d.v:9224$3094'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.\obi_wdata_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.$proc$d.v:9221$3093'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.\obi_be_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.$proc$d.v:9218$3092'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.\obi_we_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.$proc$d.v:9215$3091'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.\obi_addr_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.$proc$d.v:9212$3090'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.\obi_req_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000001.$proc$d.v:9209$3089'.
+No latch inferred for signal `$paramod$d898ac60989516db11328d99169ca91f3b4445b7\cv32e40p_core.\sv2v_cast_12$func$d.v:10305$5230.$result' from process `$paramod$d898ac60989516db11328d99169ca91f3b4445b7\cv32e40p_core.$proc$d.v:10305$5236'.
+No latch inferred for signal `\cv32e40p_aligner.\_sv2v_0' from process `\cv32e40p_aligner.$proc$d.v:3325$987'.
+No latch inferred for signal `\cv32e40p_aligner.\aligner_ready_o' from process `\cv32e40p_aligner.$proc$d.v:3249$965'.
+No latch inferred for signal `\cv32e40p_aligner.\instr_aligned_o' from process `\cv32e40p_aligner.$proc$d.v:3249$965'.
+No latch inferred for signal `\cv32e40p_aligner.\instr_valid_o' from process `\cv32e40p_aligner.$proc$d.v:3249$965'.
+No latch inferred for signal `\cv32e40p_aligner.\next_state' from process `\cv32e40p_aligner.$proc$d.v:3249$965'.
+No latch inferred for signal `\cv32e40p_aligner.\pc_n' from process `\cv32e40p_aligner.$proc$d.v:3249$965'.
+No latch inferred for signal `\cv32e40p_aligner.\update_state' from process `\cv32e40p_aligner.$proc$d.v:3249$965'.
+No latch inferred for signal `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.\_sv2v_0' from process `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.$proc$d.v:6030$3022'.
+No latch inferred for signal `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.\data_o' from process `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.$proc$d.v:5964$2970'.
+No latch inferred for signal `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.\gate_clock' from process `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.$proc$d.v:5964$2970'.
+No latch inferred for signal `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.\read_pointer_n' from process `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.$proc$d.v:5964$2970'.
+No latch inferred for signal `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.\write_pointer_n' from process `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.$proc$d.v:5964$2970'.
+No latch inferred for signal `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.\status_cnt_n' from process `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.$proc$d.v:5964$2970'.
+No latch inferred for signal `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.\mem_n' from process `$paramod$5be3f9a38c4f1cecfa91613443c8b56c0bbc76f4\cv32e40p_fifo.$proc$d.v:5964$2970'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.\_sv2v_0' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.$proc$d.v:9294$2968'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.\obi_req_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.$proc$d.v:9252$2960'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.\obi_addr_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.$proc$d.v:9252$2960'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.\obi_we_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.$proc$d.v:9252$2960'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.\obi_be_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.$proc$d.v:9252$2960'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.\obi_wdata_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.$proc$d.v:9252$2960'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.\obi_atop_o' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.$proc$d.v:9252$2960'.
+No latch inferred for signal `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.\next_state' from process `$paramod\cv32e40p_obi_interface\TRANS_STABLE=s32'00000000000000000000000000000000.$proc$d.v:9239$2957'.
+No latch inferred for signal `$paramod$f4aa3b86a584f6883f84a7acf67674322785e43d\cv32e40p_compressed_decoder.\_sv2v_0' from process `$paramod$f4aa3b86a584f6883f84a7acf67674322785e43d\cv32e40p_compressed_decoder.$proc$d.v:5910$2955'.
+No latch inferred for signal `$paramod$f4aa3b86a584f6883f84a7acf67674322785e43d\cv32e40p_compressed_decoder.\instr_o' from process `$paramod$f4aa3b86a584f6883f84a7acf67674322785e43d\cv32e40p_compressed_decoder.$proc$d.v:5762$2933'.
+No latch inferred for signal `$paramod$f4aa3b86a584f6883f84a7acf67674322785e43d\cv32e40p_compressed_decoder.\illegal_instr_o' from process `$paramod$f4aa3b86a584f6883f84a7acf67674322785e43d\cv32e40p_compressed_decoder.$proc$d.v:5762$2933'.
+Warning: Latch inferred for signal `\cv32e40p_clock_gate.\clk_en' from process `\cv32e40p_clock_gate.$proc$d.v:10498$2929': $auto$proc_dlatch.cc:547:proc_dlatch$24857
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Found and reported 0 problems.
+     6925 cells
+        1   $dlatch
+       20   $mul
+Warnings: 4 unique messages, 4 total

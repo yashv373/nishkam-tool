@@ -1,0 +1,35 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798001347" />
+    <testcase name="d01_read_right_after_edge" classname="test_dff" file="/foss/designs/nishkam_373/cocotb/test_dff.py" lineno="12" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="d02_read_after_readonly" classname="test_dff" file="/foss/designs/nishkam_373/cocotb/test_dff.py" lineno="20" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="d03_read_after_1ns" classname="test_dff" file="/foss/designs/nishkam_373/cocotb/test_dff.py" lineno="29" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="d04_write_then_read_back" classname="test_dff" file="/foss/designs/nishkam_373/cocotb/test_dff.py" lineno="38" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="d05_comb_without_wait" classname="test_dff" file="/foss/designs/nishkam_373/cocotb/test_dff.py" lineno="45" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="d06_write_after_edge_not_sampled" classname="test_dff" file="/foss/designs/nishkam_373/cocotb/test_dff.py" lineno="52" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="d07_write_in_readonly" classname="test_dff" file="/foss/designs/nishkam_373/cocotb/test_dff.py" lineno="61" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="d08_edge_and_first" classname="test_dff" file="/foss/designs/nishkam_373/cocotb/test_dff.py" lineno="69" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="d09_monitor_task" classname="test_dff" file="/foss/designs/nishkam_373/cocotb/test_dff.py" lineno="79" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="d10_rising_edge_of_data_bus" classname="test_dff" file="/foss/designs/nishkam_373/cocotb/test_dff.py" lineno="97" time="0.006886482238769531" sim_time_ns="5.0" ratio_time="726.060102478881">
+      <failure error_type="TypeError" error_msg="RisingEdge requires a scalar LogicObject. Got LogicArrayObject(dff.d) of type LogicArrayObject" />
+    </testcase>
+  </testsuite>
+</testsuites>

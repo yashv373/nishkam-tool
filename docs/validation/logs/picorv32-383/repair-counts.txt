@@ -1,0 +1,40 @@
+# RSZ lines of repair_design on LibreLane's own placed PicoRV32 database, 2026-12-31. ll = OpenROAD 26Q1-1024-gdcf36133a, new = 6f3f28c; stock / list = without / with Studio's extra do-not-use cells.
+== ll_stock
+[INFO RSZ-0027] Inserted 34 gf180mcu_fd_sc_mcu7t5v0__dlyb_1 input buffers.
+[INFO RSZ-0028] Inserted 201 gf180mcu_fd_sc_mcu7t5v0__dlyb_1 output buffers.
+[INFO RSZ-0034] Found 135 slew violations.
+[INFO RSZ-0036] Found 126 capacitance violations.
+[INFO RSZ-0039] Resized 68 instances.
+[INFO RSZ-0038] Inserted 319 buffers in 128 nets.
+== ll_list
+[INFO RSZ-0027] Inserted 34 gf180mcu_fd_sc_mcu7t5v0__dlyb_1 input buffers.
+[INFO RSZ-0028] Inserted 201 gf180mcu_fd_sc_mcu7t5v0__dlyb_1 output buffers.
+[INFO RSZ-0034] Found 135 slew violations.
+[INFO RSZ-0036] Found 126 capacitance violations.
+[INFO RSZ-0039] Resized 68 instances.
+[INFO RSZ-0038] Inserted 319 buffers in 128 nets.
+== new_stock
+[INFO RSZ-0027] Inserted 34 gf180mcu_fd_sc_mcu7t5v0__buf_1 input buffers.
+[INFO RSZ-0028] Inserted 201 gf180mcu_fd_sc_mcu7t5v0__buf_1 output buffers.
+[INFO RSZ-0034] Found 133 slew violations.
+[INFO RSZ-0035] Found 60 fanout violations.
+[INFO RSZ-0036] Found 64 capacitance violations.
+[INFO RSZ-0039] Resized 117 instances.
+[INFO RSZ-0038] Inserted 604 buffers in 126 nets.
+== new_list
+[INFO RSZ-0027] Inserted 34 gf180mcu_fd_sc_mcu7t5v0__dlyb_1 input buffers.
+[INFO RSZ-0028] Inserted 201 gf180mcu_fd_sc_mcu7t5v0__dlyb_1 output buffers.
+[INFO RSZ-0034] Found 133 slew violations.
+[INFO RSZ-0035] Found 60 fanout violations.
+[INFO RSZ-0036] Found 64 capacitance violations.
+[INFO RSZ-0039] Resized 117 instances.
+[INFO RSZ-0038] Inserted 604 buffers in 126 nets.
+== Studio in the page, commit 9beb5b7
+[INFO RSZ-0027] Inserted 34 gf180mcu_fd_sc_mcu7t5v0__dlyb_1 input buffers.
+[INFO RSZ-0028] Inserted 201 gf180mcu_fd_sc_mcu7t5v0__dlyb_1 output buffers.
+[INFO RSZ-0034] Found 135 slew violations.
+[INFO RSZ-0035] Found 60 fanout violations.
+[INFO RSZ-0036] Found 64 capacitance violations.
+[INFO RSZ-0039] Resized 117 instances.
+[INFO RSZ-0038] Inserted 575 buffers in 126 nets.
+[INFO RSZ-0058] Using max wire length 11309um.

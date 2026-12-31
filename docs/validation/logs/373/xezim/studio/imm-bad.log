@@ -1,0 +1,8 @@
+=== xezim 0.11.5 ===
+git 20cdd4d9-dirty (2026-11-08T22:01:18-08:00)
+R a=xxxx eqz=x case_x=1 sum=xxxx
+R and=0x00 or=1111 red=x
+** Fatal: stopping here
+   Time: 2  Scope: tb
+Simulation finished at time 2 ($finish called)
+xezim exited with code 1

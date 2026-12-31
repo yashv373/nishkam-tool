@@ -1,0 +1,95 @@
+c01_counts_up | ours pass 40 | real pass 45 | same | time differs
+c02_wrong_value | ours fail 20 | real fail 25 | same | time differs
+    ours: AssertionError: counter should be 9, got 1
+    real: AssertionError counter should be 9, got 1 assert 1 == 9 + where 1 = int(LogicArray('0001', Range(3, 'downto', 0))) + where LogicArray('0001', Range(3, 'downto', 0)) = Log
+    real, whole file in one simulation: fail 25 AssertionError counter should be 9, got 1
+assert 1 == 9
+ +  where 1 = int(LogicArray('0001', Range(3, 'downto', 0)))
+ + 
+c03_test_timeout | ours pass 1005 | real fail 60 | DIFFER | time differs
+    ours: 
+    real: SimTimeoutError
+    real, whole file in one simulation: fail 60 SimTimeoutError
+c04_with_timeout | ours fail 50 | real fail 55 | same | time differs
+    ours: SimTimeoutError: timed out after 40 ns
+    real: SimTimeoutError
+c05_python_exception | ours fail 10 | real fail 15 | same | time differs
+    ours: KeyError: 'missing'
+    real: KeyError 'missing'
+c06_edge_that_never_comes | ours pass 0 | real fail 0 | DIFFER | time same
+    ours: 
+    real: SimFailure Simulator shut down prematurely
+    real, whole file in one simulation: fail 4.999 SimFailure Simulator shut down prematurely
+c07_expected_failure | ours pass 10 | real pass 15 | same | time differs
+    ours: expected failure
+    real: 
+    real, whole file in one simulation: fail 0 SimFailure Simulator shut down prematurely
+c08_skipped | ours skip 0 | real skip 0 | same | time same
+c09_no_such_signal | ours fail 0 | real fail 0 | same | time same
+    ours: AttributeError: the design has no port 'enable'. Ports: clk, rst, en, q
+    real: AttributeError counter contains no child object named enable
+c10_sim_time | ours fail 15 | real pass 20 | DIFFER | time differs
+    ours: AssertionError: rising edge at 15.0 ns
+    real: 
+    real, whole file in one simulation: fail 0 SimFailure Simulator shut down prematurely
+c11_first_rising_edge | ours fail 5 | real pass 0 | DIFFER | time differs
+    ours: AssertionError: first rising edge at 5.0 ns
+    real: 
+    real, whole file in one simulation: fail 0 SimFailure Simulator shut down prematurely
+c12_unit_keyword | ours fail 0 | real pass 12 | DIFFER | time differs
+    ours: TypeError: Clock.__init__() got an unexpected keyword argument 'unit'. Did you mean 'units'?
+    real: 
+    real, whole file in one simulation: fail 0 SimFailure Simulator shut down prematurely
+c13_expected_error | ours fail 0 | real pass 0 | DIFFER | time same
+    ours: KeyError: 'missing'
+    real: 
+    real, whole file in one simulation: fail 0 SimFailure Simulator shut down prematurely
+c14_reset_forgotten | ours fail 20 | real fail 25 | same | time differs
+    ours: TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+    real: ValueError Can't convert LogicArray to int: it contains non-0/1 values
+    real, whole file in one simulation: fail 0 SimFailure Simulator shut down prematurely
+d01_read_right_after_edge | ours fail 5 | real fail 10 | same | time differs
+    ours: AssertionError: q right after the edge is 0
+    real: AssertionError q right after the edge is 0 assert 0 == 5 + where 0 = int(LogicArray('0000', Range(3, 'downto', 0))) + where LogicArray('0000', Range(3, 'downto', 0)) = Lo
+d02_read_after_readonly | ours fail 5 | real pass 10 | DIFFER | time differs
+    ours: AssertionError: q in ReadOnly is 0
+    real: 
+    real, whole file in one simulation: pass 10 
+d03_read_after_1ns | ours pass 6 | real pass 11 | same | time differs
+d04_write_then_read_back | ours fail 0 | real fail 5 | same | time differs
+    ours: TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+    real: AssertionError d read back at once is 0 assert 0 == 3 + where 0 = int(LogicArray('0000', Range(3, 'downto', 0))) + where LogicArray('0000', Range(3, 'downto', 0)) = Logic
+d05_comb_without_wait | ours fail 0 | real fail 5 | same | time differs
+    ours: TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+    real: AssertionError y with no wait is 15 assert 15 == 13 + where 15 = int(LogicArray('1111', Range(3, 'downto', 0))) + where LogicArray('1111', Range(3, 'downto', 0)) = LogicA
+d06_write_after_edge_not_sampled | ours pass 5 | real pass 10 | same | time differs
+d07_write_in_readonly | ours pass 1 | real fail 5 | DIFFER | time differs
+    ours: 
+    real: RuntimeError Attempting settings a value during the ReadOnly phase.
+d08_edge_and_first | ours pass 5 | real pass 10 | same | time differs
+    real, whole file in one simulation: pass 10 
+d09_monitor_task | ours fail 30 | real pass 35 | DIFFER | time differs
+    ours: AssertionError: monitor saw [0, 1, 2]
+    real: 
+d10_rising_edge_of_data_bus | ours pass 0 | real fail 5 | DIFFER | time differs
+    ours: 
+    real: TypeError RisingEdge requires a scalar LogicObject. Got LogicArrayObject(dff.d) of type LogicArrayObject
+x01_int_of_x | ours fail 0 | real fail 5 | same | time differs
+    ours: TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+    real: ValueError Can't convert LogicArray to int: it contains non-0/1 values
+x02_x_is_not_zero | ours pass 0 | real pass 5 | same | time differs
+    real, whole file in one simulation: pass 5 
+x03_x_in_message | ours fail 0 | real fail 5 | same | time differs
+    ours: AssertionError: r is None
+    real: AssertionError r is XXXX assert LogicArray('XXXX', Range(3, 'downto', 0)) == 0 + where LogicArray('XXXX', Range(3, 'downto', 0)) = LogicArrayObject(xr.r).value + where Lo
+x04_str_of_x | ours fail 0 | real pass 5 | DIFFER | time differs
+    ours: AssertionError: str(r) is 'None'
+    real: 
+x05_partly_x | ours fail 0 | real pass 5 | DIFFER | time differs
+    ours: AssertionError: str(part) is 'None'
+    real: 
+x06_after_load | ours pass 10 | real pass 15 | same | time differs
+    real, whole file in one simulation: pass 15 
+x07_value_in_message | ours fail 10 | real fail 15 | same | time differs
+    ours: AssertionError: r is 10
+    real: AssertionError r is 1010 assert LogicArray('1010', Range(3, 'downto', 0)) == 11 + where LogicArray('1010', Range(3, 'downto', 0)) = LogicArrayObject(xr.r).value + where L

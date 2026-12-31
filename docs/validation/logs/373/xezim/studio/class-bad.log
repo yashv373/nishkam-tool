@@ -1,0 +1,7 @@
+=== xezim 0.11.5 ===
+git 20cdd4d9-dirty (2026-11-08T22:01:18-08:00)
+R area=49 sum=15 first=1 size=4 keys=2 got=42
+** Error: area mismatch
+   Time: 0  Scope: tb
+Simulation finished at time 0 ($finish called)
+The testbench reported 1 failing line: "** Error: area mismatch" (output line 4)

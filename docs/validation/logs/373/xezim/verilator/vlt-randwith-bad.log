@@ -1,0 +1,9 @@
+R with_ok=1 len=12
+%Warning-UNSATCONSTR: benches/randwith.sv:9: Unsatisfied constraint: 'ok2 = p.randomize() with { len > 30; };'
+%Warning-UNSATCONSTR: benches/randwith.sv:3: Unsatisfied constraint: 'class pkt; rand bit [7:0] len; constraint c { len < 20; } endclass'
+%Warning-UNSATCONSTR: benches/randwith.sv:9: Unsatisfied constraint: 'ok2 = p.randomize() with { len > 30; };'
+R impossible_ok=0
+[0] %Error: randwith.sv:13: Assertion failed in tb.unnamedblk1: randomize returned 0
+%Error: benches/randwith.sv:13: Verilog $stop
+Aborting...
+vlt randwith-bad exit 1

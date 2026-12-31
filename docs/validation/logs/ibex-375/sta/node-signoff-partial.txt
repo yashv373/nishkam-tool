@@ -1,0 +1,6 @@
+15s Magic: reading tech, LEF, GDS and routed DEF done in 14.57 s
+92s Magic: writing GDS done in 77.39 s
+248s Magic: DRC done in 155.48 s
+248s DRC: 0 error tiles (0 inside library cells, 0 from the layout)
+285s Magic: extracting for LVS done in 37.42 s
+453s Magic: R/C extraction: flatten + extract with capacitance done in 168 s

@@ -1,0 +1,1 @@
+for x in sky130A:sky130_fd_sc_hd ihp-sg13g2:sg13g2_stdcell; do p=${x%:*}; cd /foss/designs/nishkam_378/ll/$p; librelane --manual-pdk --pdk-root /foss/pdks --pdk $p --scl ${x#*:} --run-tag run --overwrite --to OpenROAD.IRDropReport config.json > ll.log 2>&1; echo "$p rc $?"; done

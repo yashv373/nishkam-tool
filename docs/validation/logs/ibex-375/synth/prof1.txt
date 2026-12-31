@@ -1,0 +1,15 @@
+{'js:bundle-patched.mjs': 57.8, 'wasm': 39.0, '(gc)': 1.4, 'wasm-to-js': 0.6, 'now': 0.3, 'js:wasm_web_api': 0.2, 'js:validators': 0.2, '(idle)': 0.1} total_s 61.3
+ 33.2% js:bundle-patched.mjs _debugLog
+  8.1% js:bundle-patched.mjs write
+  3.4% js:bundle-patched.mjs _lowerImportBackwardsCompat
+  2.7% wasm abc::Dch_ManResimulateOther_rec(abc::Dch_Man_t_*, abc::Aig_Obj_t_*)
+  2.4% wasm abc::sat_solver_propagate(abc::sat_solver_t*)
+  1.8% js:bundle-patched.mjs _withGlobalCurrentTaskMeta
+  1.5% js:bundle-patched.mjs createSubtask
+  1.4% wasm dlfree
+  1.4% wasm (anonymous namespace)::replace_const_cells(Yosys::RTLIL::Design*, Yosy
+  1.4% (gc) (garbage collector)
+  1.4% wasm dlmalloc
+  1.3% js:bundle-patched.mjs _trampoline42
+  1.3% js:bundle-patched.mjs exit
+  1.0% wasm Yosys::hashlib::idict<Yosys::RTLIL::SigBit, 0, Yosys::hashlib::hash_op

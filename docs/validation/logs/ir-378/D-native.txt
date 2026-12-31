@@ -1,0 +1,6 @@
+native-tiny8/gf180mcuD/irdrop.rpt | VDD 0.818 / 0.516 (P 6.380 mW) , VSS 0.902 / 0.509 (P 6.380 mW)
+native-tiny8/ihp-sg13g2/irdrop.rpt | VPWR 0.624 / 0.099 (P 0.403 mW) , VGND 0.735 / 0.144 (P 0.403 mW)
+native-tiny8/sky130A/irdrop.rpt | VPWR 0.483 / 0.130 (P 0.533 mW) , VGND 0.415 / 0.114 (P 0.533 mW)
+native-tiny8/gf180mcuD/own-sdc/irdrop.rpt | VDD 1.080 / 0.479 (P 5.380 mW) , VSS 0.734 / 0.436 (P 5.380 mW)
+native-tiny8/ihp-sg13g2/own-sdc/irdrop.rpt | VPWR 0.551 / 0.099 (P 0.388 mW) , VGND 0.835 / 0.115 (P 0.388 mW)
+native-tiny8/sky130A/own-sdc/irdrop.rpt | VPWR 0.579 / 0.124 (P 0.505 mW) , VGND 0.414 / 0.108 (P 0.505 mW)

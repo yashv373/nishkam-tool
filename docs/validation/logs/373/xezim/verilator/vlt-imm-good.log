@@ -1,0 +1,7 @@
+R a=0000 eqz=1 case_x=0 sum=0001
+R and=0000 or=1111 red=0
+- benches/imm.sv:12: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 2ps; walltime 0.005 s; speed 2.154 ns/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 6 MB
+vlt imm-good exit 0

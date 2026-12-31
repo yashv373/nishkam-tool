@@ -1,0 +1,33 @@
+=== pdk-flow.selftest: pdk=gf180mcuD design=counter10 die=120x120 period=24ns recipe=studio ===
+IR drop (PDNSim, VDD 5 V): worst 0.389 mV, average 0.158 mV, total power 0.820 mW
+ok   PDNSim (VDD 5V): worst 0.389 mV, avg 0.158 mV
+pdk-flow selftest PASS
+=== pdk-flow.selftest: pdk=gf180mcuD design=tiny8 die=135.52x133.28 period=24ns recipe=studio ===
+IR drop (PDNSim, VDD 5 V): worst 0.502 mV, average 0.245 mV, total power 2.720 mW
+ok   PDNSim (VDD 5V): worst 0.502 mV, avg 0.245 mV
+pdk-flow selftest PASS
+=== pdk-flow.selftest: pdk=gf180mcuD design=tiny8 die=135.52x133.28 period=24ns recipe=librelane ===
+ok   PDNSim (VDD 5V): worst 0.564 mV, avg 0.244 mV
+pdk-flow selftest PASS
+=== pdk-flow.selftest: pdk=ihp-sg13g2 design=counter10 die=100x100 period=20ns recipe=studio ===
+IR drop (PDNSim, VDD 1.2 V): worst 1.220 mV, average 0.224 mV, total power 0.133 mW
+ok   PDNSim (VDD 1.2V): worst 1.220 mV, avg 0.224 mV
+pdk-flow selftest PASS
+=== pdk-flow.selftest: pdk=ihp-sg13g2 design=tiny8 die=130x130 period=20ns recipe=studio ===
+IR drop (PDNSim, VDD 1.2 V): worst 2.090 mV, average 0.221 mV, total power 0.528 mW
+ok   PDNSim (VDD 1.2V): worst 2.090 mV, avg 0.221 mV
+pdk-flow selftest PASS
+=== pdk-flow.selftest: pdk=ihp-sg13g2 design=tiny8 die=130x130 period=20ns recipe=librelane ===
+ok   PDNSim (VDD 1.2V): worst 1.260 mV, avg 0.108 mV
+pdk-flow selftest PASS
+=== pdk-flow.selftest: pdk=sky130A design=counter10 die=80x80 period=20ns recipe=studio ===
+IR drop (PDNSim, VPWR 1.8 V): worst 0.176 mV, average 0.020 mV, total power 0.085 mW
+ok   PDNSim (VPWR 1.8V): worst 0.176 mV, avg 0.020 mV
+pdk-flow selftest PASS
+=== pdk-flow.selftest: pdk=sky130A design=tiny8 die=110x110 period=20ns recipe=studio ===
+IR drop (PDNSim, VPWR 1.8 V): worst 0.351 mV, average 0.075 mV, total power 0.278 mW
+ok   PDNSim (VPWR 1.8V): worst 0.351 mV, avg 0.075 mV
+pdk-flow selftest PASS
+=== pdk-flow.selftest: pdk=sky130A design=tiny8 die=110x110 period=20ns recipe=librelane ===
+ok   PDNSim (VPWR 1.8V): worst 0.279 mV, avg 0.075 mV
+pdk-flow selftest PASS

@@ -1,0 +1,6 @@
+gf180mcuD_counter10 cells 369 differ 43 | internal switching leakage total (W) | native 26Q2 7.439e-04 3.981e-04 2.626e-08 1.142e-03 | browser 6f3f28c 5.884e-04 2.316e-04 2.626e-08 8.200e-04
+gf180mcuD_tiny8 cells 742 differ 262 | internal switching leakage total (W) | native 26Q2 2.996e-03 1.469e-03 8.145e-08 4.465e-03 | browser 6f3f28c 1.983e-03 7.706e-04 8.140e-08 2.754e-03
+ihp-sg13g2_counter10 cells 466 differ 41 | internal switching leakage total (W) | native 26Q2 1.138e-04 3.614e-05 3.092e-07 1.502e-04 | browser 6f3f28c 1.054e-04 2.684e-05 3.092e-07 1.325e-04
+ihp-sg13g2_tiny8 cells 1014 differ 323 | internal switching leakage total (W) | native 26Q2 2.577e-04 9.745e-05 4.122e-07 3.555e-04 | browser 6f3f28c 2.185e-04 5.819e-05 4.122e-07 2.771e-04
+sky130A_counter10 cells 1429 differ 41 | internal switching leakage total (W) | native 26Q2 6.798e-05 5.358e-05 2.475e-10 1.216e-04 | browser 6f3f28c 5.552e-05 2.917e-05 2.473e-10 8.470e-05
+sky130A_tiny8 cells 1835 differ 236 | internal switching leakage total (W) | native 26Q2 2.626e-04 1.569e-04 5.561e-09 4.195e-04 | browser 6f3f28c 1.897e-04 8.013e-05 5.567e-09 2.698e-04

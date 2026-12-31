@@ -1,0 +1,10 @@
+{
+  "name": "cv32e40p", "top": "cv32e40p_top",
+  "rtl": "~/.claude/jobs/44da04d1/tmp/big/conv/cv32e40p.v",
+  "make": "bash convert.sh <openhwgroup/cv32e40p at cv32e40p_v1.8.3, commit 360d272898d81806be3377193870dbf83a3ea79f> <sv2v v0.0.13> <out.v>",
+  "sha256": "ad7bd8ca9e113e889c64836b5b766679e1e039f36c954787a931afdac1501c67",
+  "clockPort": "clk_i", "periodNs": 130, "dieW": 1166, "dieH": 1166, "density": 50,
+  "why": "die: Studio-script cell area 495876 um2 at Ibex's share of the die (364704 um2 on 1000 x 1000 um) gives 1166 um. period: no CV32E40P timing was run before choosing; Ibex at 50 ns had slow-corner slack -33.9 ns before layout and -60.9 ns after routing (issue #375), about 84 to 111 ns needed, so 130 ns, a relaxed first period. Both sides get the same value.",
+  "webRef": "main", "recipe": "librelane", "minFreeGB": 5, "latch": true,
+  "cosim": { "src": "~/.claude/jobs/44da04d1/tmp/big/src", "files": ["../mktb.py", "../cosim.sh"], "mutants": 3 }
+}

@@ -1,0 +1,23 @@
+{
+ "pdk": "gf180mcuD",
+ "top": "serv_rf_top",
+ "tb": "",
+ "clockPort": "clk",
+ "clockPeriod": 66.667,
+ "dieW": 510,
+ "dieH": 510,
+ "density": 50,
+ "strategy": "AREA 0",
+ "recipe": "librelane",
+ "repair": true,
+ "uncertainty": 0.1,
+ "loadPf": 0.05,
+ "inDelay": "",
+ "outDelay": "",
+ "extractor": "openroad",
+ "multiCorner": true,
+ "pdEngine": "browser",
+ "pdTool": "openroad",
+ "pdTimeout": 10800,
+ "cores": "auto"
+}

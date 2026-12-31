@@ -1,0 +1,105 @@
+Warning: Replacing memory \pmp_addr_rdata with list of registers. See ibex_small.v:5998
+Warning: Replacing memory \mhpmevent with list of registers. See ibex_small.v:6063
+Warning: Replacing memory \fill_data_q with list of registers. See ibex_small.v:9056
+Warning: Replacing memory \fill_way_q with list of registers. See ibex_small.v:9032
+Warning: Replacing memory \fill_addr_q with list of registers. See ibex_small.v:9028
+Functional verification: Usually a few seconds. The first run downloads the simulator.
+Functional verification skipped: no testbench selected.
+Functional verification: skipped: no testbench
+Synthesis: Usually 5 to 15 seconds. The first run downloads Yosys (about 11 MB).
+Warning: Replacing memory \pmp_addr_rdata with list of registers. See ibex_small.v:5998
+Warning: Replacing memory \mhpmevent with list of registers. See ibex_small.v:6063
+Warning: Latch inferred for signal `\prim_clock_gating.\en_latch' from process `\prim_clock_gating.$proc$ibex_small.v:16135$401': $auto$proc_dlatch.cc:547:proc_dlatch$14184
+======== ABC command line "source /tmp/yosys-liberty-scl-cache/yosys_merged_scl_convert_4a74e843.script"
+Parsing finished successfully.  Parsing time =     0.01 sec
+synth: skipped 86 cells the mapper can't use (Scl_LibertyReadGenlib)
+gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1".
+gf180mcu_fd_sc_mcu7t5v0__dffrnq_1".
+gf180mcu_fd_sc_mcu7t5v0__fill_4" without logic function.
+" without logic function.
+gf180mcu_fd_sc_mcu7t5v0__invz_8".
+gf180mcu_fd_sc_mcu7t5v0__latsnq_1
+".
+gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_2
+".
+Library "gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00" from "./cells.lib" has 143 cells (86 skipped: 48 seq; 15 tri-state; 21 no func; 2 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.03 sec
+Memory =    0.68 MB. Time =     0.03 sec
+Warning: Detected 6 multi-output cells (for example, "gf180mcu_fd_sc_mcu7t5v0__addf_1").
+NOTE: This design has 14353 cells. PicoRV32 (8,083 cells) ran the full browser flow, signoff included, in about 20 to 50 minutes (longer when the computer is busy). Bigger designs take longer. Step time limits are raised for you. The local runner (LibreLane) is faster.
+NOTE: Estimate for 14353 cells: the whole browser flow takes about 23–48 min; Signoff (DRC + LVS) is: 7–16 min.
+Synthesis passed.
+NOTE: 8503 cells exceeds the inline schematic limit (500). Use Open SVG in new tab or Download schematic.svg in the Schematic tab.
+Schematic passed.
+OpenSTA: setup WS 5.1386 ns, hold WS 0.4215 ns, Fmax 22.29 MHz, OpenSTA total power 26100.0 µW (14858 ms)
+OpenSTA: setup WS -33.9332 ns, hold WS 0.8806 ns, Fmax 11.91 MHz, OpenSTA total power 12400.0 µW (13615 ms)
+OpenSTA: setup WS 12.7503 ns, hold WS 0.2186 ns, Fmax 26.85 MHz, OpenSTA total power 49900.0 µW (13764 ms)
+Floorplan is part of Placement in the browser flow (the die is sized from the cells). Experimental: OpenROAD place and route in WebAssembly (or the older graywolf + qrouter), then Magic and Netgen. Choose Flow recipe 'LibreLane Classic' in Properties for LibreLane's steps; results can differ from a LibreLane run (see Reports).
+Floorplan passed.
+Placement: Can take a few seconds to a minute.
+WARNING: This design has 14353 cells. PicoRV32 (8,083 cells) ran the full browser flow, signoff included, in about 20 to 50 minutes (longer when the computer is busy). Bigger designs take longer. Step time limits are raised for you. The local runner (LibreLane) is faster.
+OpenROAD threads: 4
+OpenROAD: tap cells
+OpenROAD: power grid
+OpenROAD: global placement
+OpenROAD: pin placement
+OpenROAD: buffers
+OpenROAD: detailed placement
+Placement: 21878 instances (with tap cells), die 1000 x 1000 um (52357 ms)
+LibreLane fit check for a 1000.0 x 1000.0 µm die (core 986.2 x 968.2 µm = 954,878 µm²):
+  cells 364,704 µm² + taps and endcaps 28,906 + port buffers 34,382 + repair buffers 32,823 + clock buffers 22,976 = 483,793 µm² = 51% of the core.
+  Global placement (where GPL-0301 is raised) sees 44%: cells plus pin-density padding 40,117 µm² over the core minus the taps.
+Placement passed.
+OpenROAD threads: 4
+CTS: 170 clock buffers, 1947 sinks, latency 2.3 ns, skew 0.41 ns (91121 ms)
+Clock Tree passed.
+Routing: Can take a few seconds to a minute.
+OpenROAD threads: 4
+OpenROAD: global route
+OpenROAD: detailed route
+TritonRoute: 10731 DRC violations after this iteration
+TritonRoute: 3753 DRC violations after this iteration
+TritonRoute: 3405 DRC violations after this iteration
+TritonRoute: 127 DRC violations after this iteration
+TritonRoute: 3 DRC violations after this iteration
+TritonRoute: 0 DRC violations after this iteration
+OpenROAD: fill cells
+OpenROAD: parasitics (OpenRCX nom)
+OpenROAD: parasitics (OpenRCX min)
+OpenROAD: parasitics (OpenRCX max)
+OpenROAD: IR drop (PDNSim)
+Routing: DRC 0 after 6 iterations, wire 1228818 um, 125011 vias (747802 ms)
+IR drop (PDNSim, VDD 5 V): worst 1.620 mV, average 0.292 mV, total power 208.000 mW
+Routing passed.
+Post-route STA: Usually a few seconds.
+OpenSTA: setup WS -6.5375 ns, hold WS 0.5873 ns, Fmax 17.69 MHz, OpenSTA total power 138000.0 µW (23421 ms)
+OpenSTA: setup WS -54.0863 ns, hold WS 1.2189 ns, Fmax 9.61 MHz, OpenSTA total power 108000.0 µW (21831 ms)
+ERROR: OpenSTA (post-route.nom_ff_n40C_5v50):
+OpenSTA crashed (wasm exception 97768392). Last output:
+@@SPEF
+Found 495 unannotated drivers.
+Found 0 partially unannotated drivers.
+@@SPEFEND
+@@TIMING
+@@MAX
+OpenSTA: setup WS -3.5017 ns, hold WS 0.5839 ns, Fmax 18.69 MHz, OpenSTA total power 132000.0 µW (21814 ms)
+OpenSTA: setup WS -48.4021 ns, hold WS 1.2131 ns, Fmax 10.16 MHz, OpenSTA total power 104000.0 µW (19511 ms)
+OpenSTA: setup WS 13.2416 ns, hold WS 0.3159 ns, Fmax 27.2 MHz, OpenSTA total power 169000.0 µW (20403 ms)
+ERROR: OpenSTA (post-route.max_tt_025C_5v00):
+OpenSTA crashed (wasm exception 98261312). Last output:
+@@SPEF
+Found 495 unannotated drivers.
+Found 0 partially unannotated drivers.
+@@SPEFEND
+@@TIMING
+@@MAX
+OpenSTA: setup WS -60.9072 ns, hold WS 1.2258 ns, Fmax 9.02 MHz, OpenSTA total power 113000.0 µW (21397 ms)
+ERROR: OpenSTA (post-route.max_ff_n40C_5v50):
+OpenSTA crashed (wasm exception 98261600). Last output:
+@@SPEF
+Found 495 unannotated drivers.
+Found 0 partially unannotated drivers.
+@@SPEFEND
+@@TIMING
+@@MAX
+ERROR: Post-route STA failed. OpenSTA crashed (wasm exception 97768392). Last output:
+Signoff: skipped: needs Post-route STA

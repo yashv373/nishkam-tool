@@ -42,7 +42,7 @@ All engines are WebAssembly builds, shipped in `web/vendor/` (sources and licenc
 |---|---|---|
 | Synthesis | Yosys (YoWASP) | `@yowasp/yosys` 0.68.1207 |
 | Placement | graywolf | commit 33fbcaa |
-| Clock tree | OpenROAD TritonCTS | commit 61932e8 (same commit as the container's OpenROAD, 26Q2-254-g61932e897) |
+| Clock tree | OpenROAD TritonCTS | commit 61932e8 (the commit of the container's plain OpenROAD, 26Q2-254-g61932e897, not of the build LibreLane used) |
 | Routing | qrouter | commit c8f1111 (with vlog2Cel, addspacers from qflow 52ecda1) |
 | Layout, DRC, extraction | Magic | commit bed8d4f |
 | LVS | Netgen | commit 3cb047b (v1.5.324, one use-after-free fix) |
@@ -57,7 +57,7 @@ node web/studio/engines/parity/browser.mjs <design> <outdir>     # HEADROOM=0,44
 
 ## How LibreLane was installed and run
 
-- Container image `hpretl/iic-osic-tools:chipathon26`, running as container `gf180`. LibreLane 3.0.2 (`pip show librelane`), Yosys 0.64, OpenROAD 26Q2-254-g61932e897, PDK gf180mcuD.
+- Container image `hpretl/iic-osic-tools:chipathon26`, running as container `gf180`. LibreLane 3.0.2 (`pip show librelane`), Yosys 0.64, OpenROAD 26Q1-1024-gdcf36133a (the run script started the container's `librelane` command, a wrapper that puts this build first on `PATH`; the files of the original runs are no longer there to print it, and later runs of the same script have SPEF files that do), PDK gf180mcuD.
 - Nothing was installed by hand: LibreLane comes with the image.
 - Command (one job at a time), inside `/foss/designs/nishkam_jobs/parity_<design>_<tag>`:
 
@@ -148,7 +148,7 @@ Meaning of the marks: match = within 2%; close = same behaviour, within 35%; dif
 | Area / die | 47.7% | 62.1% (core 90.1%) | differs | different reference area; LibreLane counts the core only |
 | Wire length (um) | 13,644 | 15,669 | close (+15%) | different router, extra buffers |
 | Vias | 3,088 | 2,546 | close (-18%) | |
-| CTS buffers | 5 | 9 | differs | same CTS engine commit, but the flow around it differs (LibreLane counts its 9 clock-class cells; cause not investigated further) |
+| CTS buffers | 5 | 9 | differs | the two TritonCTS builds are from different OpenROAD commits (61932e8 in the browser, dcf36133a in LibreLane) and the flow around them differs (LibreLane counts its 9 clock-class cells; cause not investigated further) |
 | Clock skew (ns) | 0.01 | 0.27 | differs | likely because ours is measured by our OpenSTA run on extracted wires of a different placement and LibreLane's is its own post-route number; not investigated further |
 | Setup WNS (ns) | 13.00 | 9.62 | close | both meet; LibreLane includes its added buffers and a different parasitic model |
 | Hold WNS (ns) | 0.956 | 0.665 | close | both meet |

@@ -1,0 +1,4 @@
+benches/rand.sv:5: sorry: "inside" expressions not supported yet.
+benches/rand.sv:5: sorry: Constraint declarations not supported.
+benches/rand.sv:6: sorry: Constraint declarations not supported.
+benches/rand.sv:7: sorry: Constraint declarations not supported.

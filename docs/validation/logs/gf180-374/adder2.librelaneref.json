@@ -1,0 +1,51 @@
+{
+ "design": "adder2",
+ "cfg": {
+  "meta": {
+   "version": 3,
+   "flow": "Classic"
+  },
+  "PDK": "gf180mcuD",
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+   0,
+   0,
+   77.28,
+   74.48
+  ],
+  "CLOCK_PERIOD": 24,
+  "CTS_CLK_BUFFERS": [
+   "gf180mcu_fd_sc_mcu7t5v0__clkbuf_8",
+   "gf180mcu_fd_sc_mcu7t5v0__clkbuf_4",
+   "gf180mcu_fd_sc_mcu7t5v0__clkbuf_2"
+  ],
+  "CTS_ROOT_BUFFER": "gf180mcu_fd_sc_mcu7t5v0__clkbuf_8",
+  "PL_TARGET_DENSITY_PCT": 50,
+  "DESIGN_NAME": "add",
+  "CLOCK_PORT": null,
+  "VERILOG_FILES": [
+   "dir::add.v"
+  ]
+ },
+ "rc": 0,
+ "seconds": 412.208,
+ "cells": 119,
+ "cellArea": 2164.47,
+ "dieArea": 5755.81,
+ "coreArea": 2752.78,
+ "util": 0.786284,
+ "setupWs": 10.405692602106381,
+ "setupTns": 0,
+ "holdWs": 10.527140346294114,
+ "holdTns": 0,
+ "skew": 0,
+ "timingRepairBufs": 33,
+ "tapCells": 19,
+ "fillCells": 40,
+ "wirelength": 1903,
+ "vias": 395,
+ "drtDrc": 0,
+ "magicDrc": 0,
+ "lvsErrors": 0,
+ "power_uW": 488.39038936421275
+}

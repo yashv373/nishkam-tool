@@ -1,0 +1,414 @@
+[
+ {
+  "name": "TinyQV",
+  "id": "tinyqv",
+  "runCommit": "3399f17efd00387c1603e3e64df32e192c0725bd",
+  "rtlSource": "https://github.com/MichaelBell/tinyQV",
+  "rtlCommit": "9a83e584b6a95d38c75defa3bc2d3d280214e23a",
+  "rtlSha256": "5ca3f66bd163d91ef1eabe34394489ec58107c6a659ed436b0fc9a6f9142178e",
+  "clockNs": 66.667,
+  "fmaxMHz": {
+   "max": 20.16,
+   "ss": 20.16,
+   "tt": 35.76,
+   "ff": 54.92
+  },
+  "fmaxCorners": {
+   "max": "max_ss_125C_4v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "periodMinNs": {
+   "max": 49.61,
+   "ss": 49.61,
+   "tt": 27.96,
+   "ff": 18.21
+  },
+  "periodWithPortPathsNs": 60.46,
+  "powerMw": {
+   "max": 17.6,
+   "ss": 11.2,
+   "tt": 14.0,
+   "ff": 17.6
+  },
+  "powerCorners": {
+   "max": "max_ff_n40C_5v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "dieUm": [
+   430,
+   430
+  ],
+  "dieMm2": 0.1849,
+  "cellAreaUm2": 109331.936,
+  "cells": 3798,
+  "flipFlops": 891,
+  "latches": 0,
+  "nand2AreaUm2": 10.976,
+  "gateEquivalents": 9961,
+  "studioRuntime": "16:34",
+  "drcRouter": 0,
+  "drcMagic": 0,
+  "lvs": "match",
+  "setupSlackNs": 6.209,
+  "setupCorner": "max_ss_125C_4v50",
+  "holdSlackNs": 0.1932,
+  "holdCorner": "max_ff_n40C_5v50",
+  "met": true,
+  "maxSlewViolations": 145,
+  "maxCapViolations": 16,
+  "maxFanoutViolations": 0,
+  "designer": "Michael Bell",
+  "designerSource": "https://github.com/MichaelBell/tinyQV/blob/9a83e584b6a95d38c75defa3bc2d3d280214e23a/LICENSE",
+  "designerSources": [
+   "https://github.com/MichaelBell/tinyQV/blob/9a83e584b6a95d38c75defa3bc2d3d280214e23a/LICENSE",
+   "https://github.com/MichaelBell/tinyQV#readme"
+  ]
+ },
+ {
+  "name": "SERV",
+  "id": "serv",
+  "runCommit": "3399f17efd00387c1603e3e64df32e192c0725bd",
+  "rtlSource": "https://github.com/olofk/serv",
+  "rtlCommit": "f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8",
+  "rtlSha256": "72ffa9905e1d89610425fe5380a6f7ab543dc36bd3548b65fdee2bddc1edd606",
+  "clockNs": 66.667,
+  "fmaxMHz": {
+   "max": 32.87,
+   "ss": 32.87,
+   "tt": 59.2,
+   "ff": 92.6
+  },
+  "fmaxCorners": {
+   "max": "max_ss_125C_4v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "periodMinNs": {
+   "max": 30.42,
+   "ss": 30.42,
+   "tt": 16.89,
+   "ff": 10.8
+  },
+  "periodWithPortPathsNs": 34.34,
+  "powerMw": {
+   "max": 29.5,
+   "ss": 19.0,
+   "tt": 23.6,
+   "ff": 29.5
+  },
+  "powerCorners": {
+   "max": "max_ff_n40C_5v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "dieUm": [
+   510,
+   510
+  ],
+  "dieMm2": 0.2601,
+  "cellAreaUm2": 159942.272,
+  "cells": 5865,
+  "flipFlops": 1336,
+  "latches": 0,
+  "nand2AreaUm2": 10.976,
+  "gateEquivalents": 14572,
+  "studioRuntime": "32:20",
+  "drcRouter": 0,
+  "drcMagic": 0,
+  "lvs": "match",
+  "setupSlackNs": 32.3234,
+  "setupCorner": "max_ss_125C_4v50",
+  "holdSlackNs": 0.2386,
+  "holdCorner": "min_ff_n40C_5v50",
+  "met": true,
+  "maxSlewViolations": 191,
+  "maxCapViolations": 20,
+  "maxFanoutViolations": 0,
+  "designer": "Olof Kindgren",
+  "designerSource": "https://github.com/olofk/serv/blob/f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8/rtl/serv_top.v",
+  "designerSources": [
+   "https://github.com/olofk/serv/blob/f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8/rtl/serv_top.v"
+  ]
+ },
+ {
+  "name": "FemtoRV32 Quark",
+  "id": "femtorv32-quark",
+  "runCommit": "3399f17efd00387c1603e3e64df32e192c0725bd",
+  "rtlSource": "https://github.com/BrunoLevy/learn-fpga",
+  "rtlCommit": "f5ada24ae6cca67d99889daec2c4ee44a6e59417",
+  "rtlSha256": "afa186a835442616ae92ab258037d5f365305cfa77a2736d88576fa1f9b32020",
+  "clockNs": 66.667,
+  "fmaxMHz": {
+   "max": 21.4,
+   "ss": 21.4,
+   "tt": 39.33,
+   "ff": 62.58
+  },
+  "fmaxCorners": {
+   "max": "max_ss_125C_4v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "periodMinNs": {
+   "max": 46.74,
+   "ss": 46.74,
+   "tt": 25.43,
+   "ff": 15.98
+  },
+  "periodWithPortPathsNs": 48.14,
+  "powerMw": {
+   "max": 66.7,
+   "ss": 42.3,
+   "tt": 53.0,
+   "ff": 66.7
+  },
+  "powerCorners": {
+   "max": "max_ff_n40C_5v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "dieUm": [
+   530,
+   530
+  ],
+  "dieMm2": 0.2809,
+  "cellAreaUm2": 169708.7168,
+  "cells": 6663,
+  "flipFlops": 1182,
+  "latches": 0,
+  "nand2AreaUm2": 10.976,
+  "gateEquivalents": 15462,
+  "studioRuntime": "30:47",
+  "drcRouter": 0,
+  "drcMagic": 0,
+  "lvs": "match",
+  "setupSlackNs": 18.527,
+  "setupCorner": "max_ss_125C_4v50",
+  "holdSlackNs": 0.4227,
+  "holdCorner": "min_ff_n40C_5v50",
+  "met": true,
+  "maxSlewViolations": 309,
+  "maxCapViolations": 26,
+  "maxFanoutViolations": 0,
+  "designer": "Bruno Levy (Inria) and Matthias Koch",
+  "designerSource": "https://github.com/BrunoLevy/learn-fpga/blob/f5ada24ae6cca67d99889daec2c4ee44a6e59417/FemtoRV/RTL/PROCESSOR/femtorv32_quark.v",
+  "designerSources": [
+   "https://github.com/BrunoLevy/learn-fpga/blob/f5ada24ae6cca67d99889daec2c4ee44a6e59417/FemtoRV/RTL/PROCESSOR/femtorv32_quark.v",
+   "https://github.com/BrunoLevy"
+  ]
+ },
+ {
+  "name": "PicoRV32",
+  "id": "picorv32",
+  "runCommit": "9beb5b7801798f3c07ac52ccb0355d3fed8b9a5a",
+  "rtlSource": "https://github.com/YosysHQ/picorv32",
+  "rtlCommit": "f99cd747dae83c29d1df6e6eb2c5019854f084f7",
+  "rtlSha256": "a85bb3798a58ef5b288042b55b7d413918c83937e0c2ed9f95c600f7a4c299ee",
+  "clockNs": 66.667,
+  "fmaxMHz": {
+   "max": 23.46,
+   "ss": 23.46,
+   "tt": 44.14,
+   "ff": 71.42
+  },
+  "fmaxCorners": {
+   "max": "max_ss_125C_4v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "periodMinNs": {
+   "max": 42.63,
+   "ss": 42.63,
+   "tt": 22.66,
+   "ff": 14
+  },
+  "periodWithPortPathsNs": 43.27,
+  "powerMw": {
+   "max": 63.6,
+   "ss": 40.0,
+   "tt": 50.3,
+   "ff": 63.6
+  },
+  "powerCorners": {
+   "max": "max_ff_n40C_5v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "dieUm": [
+   600,
+   600
+  ],
+  "dieMm2": 0.36,
+  "cellAreaUm2": 229365.472,
+  "cells": 9147,
+  "flipFlops": 1564,
+  "latches": 0,
+  "nand2AreaUm2": 10.976,
+  "gateEquivalents": 20897,
+  "studioRuntime": "48:40",
+  "drcRouter": 0,
+  "drcMagic": 0,
+  "lvs": "match",
+  "setupSlackNs": 23.3945,
+  "setupCorner": "max_ss_125C_4v50",
+  "holdSlackNs": 0.4318,
+  "holdCorner": "min_ff_n40C_5v50",
+  "met": true,
+  "maxSlewViolations": 480,
+  "maxCapViolations": 30,
+  "maxFanoutViolations": 0,
+  "designer": "Claire Xenia Wolf (YosysHQ)",
+  "designerSource": "https://github.com/YosysHQ/picorv32/blob/main/picorv32.v",
+  "designerSources": [
+   "https://github.com/YosysHQ/picorv32/blob/main/picorv32.v"
+  ]
+ },
+ {
+  "name": "Ibex",
+  "id": "ibex",
+  "runCommit": "3399f17efd00387c1603e3e64df32e192c0725bd",
+  "rtlSource": "https://github.com/lowRISC/ibex",
+  "rtlCommit": "85b41d552f14f17c3ef7e45d49f92fa216289785",
+  "rtlSha256": "a52679c8774d9598cef29050efdd52da3ff6b501a7308173e1d88549cdc49d6d",
+  "clockNs": 50,
+  "fmaxMHz": {
+   "max": 14.15,
+   "ss": 14.15,
+   "tt": 25.8,
+   "ff": 40.91
+  },
+  "fmaxCorners": {
+   "max": "max_ss_125C_4v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "periodMinNs": {
+   "max": 70.65,
+   "ss": 70.65,
+   "tt": 38.76,
+   "ff": 24.44
+  },
+  "periodWithPortPathsNs": 70.65,
+  "powerMw": {
+   "max": 177.0,
+   "ss": 112.0,
+   "tt": 141.0,
+   "ff": 177.0
+  },
+  "powerCorners": {
+   "max": "max_ff_n40C_5v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "dieUm": [
+   1000,
+   1000
+  ],
+  "dieMm2": 1.0,
+  "cellAreaUm2": 364703.9424,
+  "cells": 14353,
+  "flipFlops": 1948,
+  "latches": 1,
+  "nand2AreaUm2": 10.976,
+  "gateEquivalents": 33227,
+  "studioRuntime": "1:30:47",
+  "drcRouter": 0,
+  "drcMagic": 0,
+  "lvs": "match",
+  "setupSlackNs": -20.6497,
+  "setupCorner": "max_ss_125C_4v50",
+  "holdSlackNs": 0.3119,
+  "holdCorner": "min_ff_n40C_5v50",
+  "met": false,
+  "maxSlewViolations": 1570,
+  "maxCapViolations": 160,
+  "maxFanoutViolations": 0,
+  "designer": "lowRISC; started as Zero-riscy (PULP), ETH Zurich and University of Bologna",
+  "designerSource": "https://github.com/lowRISC/ibex#readme",
+  "designerSources": [
+   "https://github.com/lowRISC/ibex#readme",
+   "https://github.com/lowRISC/ibex/blob/85b41d552f14f17c3ef7e45d49f92fa216289785/rtl/ibex_alu.sv"
+  ]
+ },
+ {
+  "name": "CV32E40P",
+  "id": "cv32e40p",
+  "runCommit": "3399f17efd00387c1603e3e64df32e192c0725bd",
+  "rtlSource": "https://github.com/openhwgroup/cv32e40p",
+  "rtlCommit": "360d272898d81806be3377193870dbf83a3ea79f",
+  "rtlSha256": "ad7bd8ca9e113e889c64836b5b766679e1e039f36c954787a931afdac1501c67",
+  "clockNs": 130,
+  "fmaxMHz": {
+   "max": 12.68,
+   "ss": 12.68,
+   "tt": 23.26,
+   "ff": 36.91
+  },
+  "fmaxCorners": {
+   "max": "max_ss_125C_4v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "periodMinNs": {
+   "max": 78.85,
+   "ss": 78.85,
+   "tt": 43,
+   "ff": 27.09
+  },
+  "periodWithPortPathsNs": 103.38,
+  "powerMw": {
+   "max": 85.7,
+   "ss": 53.7,
+   "tt": 67.8,
+   "ff": 85.7
+  },
+  "powerCorners": {
+   "max": "max_ff_n40C_5v50",
+   "ss": "max_ss_125C_4v50",
+   "tt": "max_tt_025C_5v00",
+   "ff": "max_ff_n40C_5v50"
+  },
+  "dieUm": [
+   1166,
+   1166
+  ],
+  "dieMm2": 1.359556,
+  "cellAreaUm2": 495875.9232,
+  "cells": 20760,
+  "flipFlops": 2151,
+  "latches": 1,
+  "nand2AreaUm2": 10.976,
+  "gateEquivalents": 45178,
+  "studioRuntime": "1:35:01",
+  "drcRouter": 0,
+  "drcMagic": 0,
+  "lvs": "match",
+  "setupSlackNs": 17.139,
+  "setupCorner": "max_ss_125C_4v50",
+  "holdSlackNs": 0.2901,
+  "holdCorner": "min_ff_n40C_5v50",
+  "met": true,
+  "maxSlewViolations": 2438,
+  "maxCapViolations": 244,
+  "maxFanoutViolations": 0,
+  "designer": "ETH Zurich and University of Bologna (as RI5CY), now OpenHW Group",
+  "designerSource": "https://github.com/openhwgroup/cv32e40p#readme",
+  "designerSources": [
+   "https://github.com/openhwgroup/cv32e40p#readme",
+   "https://github.com/openhwgroup/cv32e40p/blob/master/rtl/cv32e40p_core.sv"
+  ]
+ }
+]

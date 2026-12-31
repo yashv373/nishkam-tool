@@ -1,0 +1,40 @@
+build_sv=0
+build_v=0
+build_mut=0
+ORIGINAL
+cycle 20000 fetches 8756 data 1398 out_hash 3acbbc40e455b30f pc 00000010 wdata 41000002
+cycle 40000 fetches 17533 data 2748 out_hash e958218cdcc2278d pc 02f51b54 wdata 2502f515
+cycle 60000 fetches 26092 data 4090 out_hash 9cfb62eb4204cc6b pc 00000720 wdata 00000000
+cycle 80000 fetches 34724 data 5368 out_hash 64ea403e3eed85c1 pc 00000ad4 wdata 349b7ac8
+cycle 100000 fetches 43108 data 6620 out_hash 8eb6fdef10546e16 pc 00000008 wdata 7a6e007d
+cycle 120000 fetches 51855 data 7926 out_hash 72435b95320f1acc pc fffffae0 wdata fffffff9
+cycle 140000 fetches 60217 data 9292 out_hash b1c8d29c1cb85e14 pc 00000010 wdata bf6a88bc
+cycle 160000 fetches 68300 data 10632 out_hash cae0c8f5da67f07d pc fffffb50 wdata c7801916
+cycle 180000 fetches 76891 data 12008 out_hash b293796d7bd6c4d4 pc 00000000 wdata 00010000
+cycle 200000 fetches 85267 data 13335 out_hash 159b9559b1371701 pc fffff720 wdata 00000000
+CONVERTED
+cycle 20000 fetches 8756 data 1398 out_hash 3acbbc40e455b30f pc 00000010 wdata 41000002
+cycle 40000 fetches 17533 data 2748 out_hash e958218cdcc2278d pc 02f51b54 wdata 2502f515
+cycle 60000 fetches 26092 data 4090 out_hash 9cfb62eb4204cc6b pc 00000720 wdata 00000000
+cycle 80000 fetches 34724 data 5368 out_hash 64ea403e3eed85c1 pc 00000ad4 wdata 349b7ac8
+cycle 100000 fetches 43108 data 6620 out_hash 8eb6fdef10546e16 pc 00000008 wdata 7a6e007d
+cycle 120000 fetches 51855 data 7926 out_hash 72435b95320f1acc pc fffffae0 wdata fffffff9
+cycle 140000 fetches 60217 data 9292 out_hash b1c8d29c1cb85e14 pc 00000010 wdata bf6a88bc
+cycle 160000 fetches 68300 data 10632 out_hash cae0c8f5da67f07d pc fffffb50 wdata c7801916
+cycle 180000 fetches 76891 data 12008 out_hash b293796d7bd6c4d4 pc 00000000 wdata 00010000
+cycle 200000 fetches 85267 data 13335 out_hash 159b9559b1371701 pc fffff720 wdata 00000000
+MUTANT
+cycle 160000 fetches 68634 data 10857 out_hash ba912094582106e4 pc 00000020 wdata ffffffff
+cycle 180000 fetches 77176 data 12200 out_hash faf8a328fe44a94e pc 00000004 wdata efb63591
+cycle 200000 fetches 85769 data 13514 out_hash 90148a165603544b pc 00000270 wdata 00000000
+SAME_TRACE
+build=0
+cycle 20000 fetches 8473 data 1296 out_hash 730181257ac4d463 pc 00000544 wdata 00000000
+cycle 40000 fetches 16714 data 2630 out_hash b5c7c5ce9753ae48 pc 00000008 wdata 00000008
+cycle 60000 fetches 25395 data 3947 out_hash 934ec62b2d510abc pc 6fa00908 wdata 00000000
+MUL_MUTANT_SEEN
+build=0
+DIV_MUTANT_SEEN
+counts, original then converted
+run_sv.txt:stats retired 56940 mul 3114 div 3163 stores 6531 exceptions 9593
+run_v.txt:stats retired 56940 mul 3114 div 3163 stores 6531 exceptions 9593

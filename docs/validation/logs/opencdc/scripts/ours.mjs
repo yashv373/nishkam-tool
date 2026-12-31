@@ -1,10 +1,10 @@
 // node web/cdc.test.mjs   (also run by grader.test.mjs; same @yowasp/yosys setup)
 // CDC verdicts: right designs pass, designs with a missing or broken synchronizer fail with a message or a counterexample.
 import assert from "node:assert/strict";
-import { CDC_PROBLEMS } from "file:///C:/Users/Asus/Desktop/Keller/web/cdc-problems.js";
-import { grade } from "file:///C:/Users/Asus/Desktop/Keller/web/grader.js";
+import { CDC_PROBLEMS } from "file:///C:/Users/me/Desktop/Keller/web/cdc-problems.js";
+import { grade } from "file:///C:/Users/me/Desktop/Keller/web/grader.js";
 
-const { runYosys, Exit } = await import("file:///C:/Users/Asus/Desktop/Keller/node_modules/@yowasp/yosys/gen/bundle.js");
+const { runYosys, Exit } = await import("file:///C:/Users/me/Desktop/Keller/node_modules/@yowasp/yosys/gen/bundle.js");
 const P = Object.fromEntries(CDC_PROBLEMS.map((p) => [p.id, p]));
 if (process.env.STEPS) CDC_PROBLEMS.forEach((p) => { p.cdc.steps = +process.env.STEPS; });
 const swap = (src, a, b) => { assert.ok(src.includes(a), `fixture text not found: ${a}`); return src.replace(a, b); };
@@ -51,7 +51,7 @@ const CASES = [
   ["cdc-pulse-sync", "1 flop", swap(swap(PULSE, "assign pulse_out = s2 ^ s3;", "assign pulse_out = s1 ^ s2;"), "s3 <= s2; end", "s3 <= s2; end"), "struct"],
 ];
 
-import fs from "node:fs"; const OUT="C:/Users/Asus/eda/designs/opencdc/cases"; const V={}; let worst = 0;
+import fs from "node:fs"; const OUT="C:/Users/me/eda/designs/opencdc/cases"; const V={}; let worst = 0;
 for (const [id, label, code, want] of CASES) {
   const nm=label.replace(/[^a-z0-9]+/gi,"_").replace(/_$/,""); fs.mkdirSync(`${OUT}/${id}`,{recursive:true}); fs.writeFileSync(`${OUT}/${id}/${nm}.v`,code); const t0 = Date.now();
   const r = await grade(runYosys, Exit, P[id], code);

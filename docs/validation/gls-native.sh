@@ -7,7 +7,7 @@
 #     Verilator on the gates is tried twice: with the PDK files as shipped (log vg-orig.log) and with a copy where only `buf (weak0, weak1)` lost its strengths (vg.log).
 # Takes the shared docker lock around every container call.
 export MSYS_NO_PATHCONV=1
-OUT=$(cygpath -m "$1"); C=${CONTAINER:-gf180}; L=/c/Users/Asus/Nishkam/locks/docker; W=/tmp/nishkam_gls; HERE=$(cygpath -m "$(cd "$(dirname "$0")" && pwd)")
+OUT=$(cygpath -m "$1"); C=${CONTAINER:-gf180}; L=/c/Users/me/Nishkam/locks/docker; W=/tmp/nishkam_gls; HERE=$(cygpath -m "$(cd "$(dirname "$0")" && pwd)")
 P=/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog
 lock() { until mkdir $L 2>/dev/null; do sleep 20; done; trap 'rmdir $L 2>/dev/null' EXIT; }
 unlock() { rmdir $L 2>/dev/null; trap - EXIT; }

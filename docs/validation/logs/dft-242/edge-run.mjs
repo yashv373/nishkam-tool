@@ -1,9 +1,9 @@
 import { createRequire } from "module";
 import fs from "fs";
-const require = createRequire("C:/Users/Asus/AppData/Local/Temp/nk/package.json");
-const { chromium } = require("C:/Users/Asus/AppData/Local/Temp/nk/node_modules/playwright");
-const REPO = "C:/Users/Asus/Desktop/Keller/.claude/worktrees/agent-a928df954af89280c";
-const OUT = "C:/Users/Asus/Nishkam/research/dft-242";
+const require = createRequire("C:/Users/me/AppData/Local/Temp/nk/package.json");
+const { chromium } = require("C:/Users/me/AppData/Local/Temp/nk/node_modules/playwright");
+const REPO = "C:/Users/me/Desktop/Keller/.claude/worktrees/agent-a928df954af89280c";
+const OUT = "C:/Users/me/Nishkam/research/dft-242";
 const keys = (process.argv[2] || "counter,c17").split(",");
 const b = await chromium.launch({ channel: "msedge", headless: true });
 const res = { browser: b.version(), runs: [] };

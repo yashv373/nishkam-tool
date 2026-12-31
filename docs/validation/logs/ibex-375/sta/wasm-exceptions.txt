@@ -1,0 +1,5 @@
+# cmp.mjs on Ibex, seconds per corner: wasm-exceptions build / -fexceptions build; reports byte-identical 9 of 9
+tt 23,19,19 / 28,28,28
+ss 19,18,20 / 27,27,28
+ff 21,19,19 / 28,28,29
+original build: nom_tt 21, min_tt 19, max_tt crash

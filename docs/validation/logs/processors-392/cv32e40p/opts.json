@@ -1,0 +1,23 @@
+{
+ "pdk": "gf180mcuD",
+ "top": "cv32e40p_top",
+ "tb": "",
+ "clockPort": "clk_i",
+ "clockPeriod": 130,
+ "dieW": 1166,
+ "dieH": 1166,
+ "density": 50,
+ "strategy": "AREA 0",
+ "recipe": "librelane",
+ "repair": true,
+ "uncertainty": 0.1,
+ "loadPf": 0.05,
+ "inDelay": "",
+ "outDelay": "",
+ "extractor": "openroad",
+ "multiCorner": true,
+ "pdEngine": "browser",
+ "pdTool": "openroad",
+ "pdTimeout": 10800,
+ "cores": "auto"
+}

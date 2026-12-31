@@ -1,0 +1,18 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798001379" />
+    <testcase name="x01_int_of_x" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="13" time="0.013778209686279297" sim_time_ns="5.0" ratio_time="362.8918498010036">
+      <failure error_type="ValueError" error_msg="Can't convert LogicArray to int: it contains non-0/1 values" />
+    </testcase>
+    <testcase name="x02_x_is_not_zero" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="19" time="0.0008857250213623047" sim_time_ns="4.999999999999999" ratio_time="5645.092866756392" />
+    <testcase name="x03_x_in_message" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="25" time="0.0040934085845947266" sim_time_ns="5.0" ratio_time="1221.4759158949269">
+      <failure error_type="AssertionError" error_msg="r is XXXX&#10;assert LogicArray('XXXX', Range(3, 'downto', 0)) == 0&#10; +  where LogicArray('XXXX', Range(3, 'downto', 0)) = LogicArrayObject(xr.r).value&#10; +    where LogicArrayObject(xr.r) = HierarchyObject(xr).r" />
+    </testcase>
+    <testcase name="x04_str_of_x" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="31" time="0.0004296302795410156" sim_time_ns="5.0" ratio_time="11637.913429522752" />
+    <testcase name="x05_partly_x" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="38" time="0.0007684230804443359" sim_time_ns="5.0" ratio_time="6506.83214396525" />
+    <testcase name="x06_after_load" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="45" time="0.0005657672882080078" sim_time_ns="15.000000000000004" ratio_time="26512.667509481675" />
+    <testcase name="x07_value_in_message" classname="test_xr" file="/foss/designs/nishkam_373/cocotb/test_xr.py" lineno="54" time="0.0036935806274414062" sim_time_ns="15.0" ratio_time="4061.0999225406663">
+      <failure error_type="AssertionError" error_msg="r is 1010&#10;assert LogicArray('1010', Range(3, 'downto', 0)) == 11&#10; +  where LogicArray('1010', Range(3, 'downto', 0)) = LogicArrayObject(xr.r).value&#10; +    where LogicArrayObject(xr.r) = HierarchyObject(xr).r" />
+    </testcase>
+  </testsuite>
+</testsuites>

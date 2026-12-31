@@ -1,0 +1,6 @@
+R assertion_fired=0
+- benches/sva.sv:17: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 60ps; walltime 0.004 s; speed 86.620 ns/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 6 MB
+vlt sva-good exit 0

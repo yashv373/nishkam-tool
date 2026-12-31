@@ -1,0 +1,9 @@
+Edge 159.0.4402.72
+counter during Run All 7.0 s: Chain test passed: every pattern was shifted in, checked before the clock edge, and shifted out.
+counter visible text has result (old probe): true active tab: Schematic
+counter broken (third flop fed from the first link source, one flop skipped) 0.3 s: Chain test failed: AssertionError: pattern 1: output q is wrong (line 29 of test_chain.py).
+changed
+acc during Run All 7.5 s: Chain test passed: every pattern was shifted in, checked before the clock edge, and shifted out.
+acc visible text has result (old probe): true active tab: Layout
+acc broken (third flop fed from the first link source, one flop skipped) 0.3 s: Chain test failed: AssertionError: pattern 1: output q is wrong (line 28 of test_chain.py).
+changed

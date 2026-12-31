@@ -1,0 +1,6 @@
+{
+  "name": "picorv32", "top": "picorv32", "rtl": "~/Nishkam/research/picorv32-15mhz/src/picorv32.v",
+  "sha256": "a85bb3798a58ef5b288042b55b7d413918c83937e0c2ed9f95c600f7a4c299ee",
+  "clockPort": "clk", "periodNs": 66.667, "dieW": 600, "dieH": 600, "density": 50,
+  "webRef": "main", "recipe": "librelane", "minFreeGB": 4
+}

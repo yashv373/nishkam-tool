@@ -1,0 +1,441 @@
+The first run downloads the tools (about 45 MB). After that they load from your browser's cache.
+Got it
+Nishkam Studio
+finished with 1 problem
+48:40
+Run finished with 1 problem in 48:40.
+PDK
+gf180mcuD
+sky130A
+ihp-sg13g2
+Run All
+AR
+Asha
+Sources: passed
+Sources & RTL
+Sources
+Pass
+Lint
+Pass
+Verification
+Functional verification
+Synthesis
+Synthesis
+Pass
+Schematic
+Pass
+Pre-PnR STA
+Fail
+Physical Design
+Floorplan
+Pass
+Placement
+Pass
+Clock Tree
+Pass
+Routing
+Pass
+Signoff
+Post-route STA
+Pass
+Signoff
+Pass
+Reports
+Final Reports
+Editor
+Schematic
+Waveform
+Layout
+GDS
+PPA
+Compare
+Reports
+More details about these results
+?
+Synthesis report
+Synthesized cells
+9147
+Area
+229365.47 µm²
+nand2_1
+2137
+dffq_1
+1564
+oai21_1
+1536
+aoi21_1
+489
+oai221_1
+412
+clkinv_1
+403
+nor2_1
+388
+aoi22_1
+280
+oai211_1
+278
+mux2_2
+216
+aoi221_1
+213
+and2_1
+174
+Timing (OpenSTA in browser)
+pre-layout setup worst slack
+13.259 ns
+pre-layout setup TNS
+0 ns
+pre-layout hold worst slack
+0.731 ns
+pre-layout hold TNS
+0 ns
+pre-layout worst setup, all 3 corners
+-29.937 ns at nom_ss_125C_4v50
+pre-layout worst hold, all 3 corners
+0.41 ns at nom_ff_n40C_5v50
+post-route setup worst slack
+31.031 ns
+post-route setup TNS
+0 ns
+post-route hold worst slack
+0.765 ns
+post-route hold TNS
+0 ns
+post-route worst setup, all 9 corners
+23.395 ns at max_ss_125C_4v50
+post-route worst hold, all 9 corners
+0.432 ns at min_ff_n40C_5v50
+Physical (in browser, experimental)
+Placed instances (incl. buffers, taps, fill)
+12380
+Die
+600.0 x 600.0 µm
+Placement time
+n/a
+LibreLane fit (estimate)
+87% of the core
+TritonRoute DRC violations
+0
+Nets with antenna violations
+0
+Wire length
+592929 µm
+Vias
+78127
+Routing time
+n/a
+IR drop on VDD, worst (PDNSim, 5 V)
+0.918 mV (0.018%)
+IR drop on VDD, average
+0.178 mV
+Ground bounce on VSS, worst / average
+0.506 mV / 0.172 mV
+Power used for the IR-drop run (OpenSTA)
+48500 µW (default switching activity)
+IR drop note
+Same result as LibreLane 3.0.2 on the same layout.
+DRC error tiles
+0
+inside library cells
+0
+from the layout
+0
+GDS size
+13586.1 KB
+Magic time
+160.1 s
+LVS
+match
+devices (layout / netlist)
+10146 / 10146
+nets (layout / netlist)
+10181 / 10181
+Power (OpenSTA, default switching activity)
+pre-layout total
+51100 µW
+pre-layout internal
+44100 µW
+pre-layout switching
+7070 µW
+pre-layout leakage
+1.48 µW
+post-route total
+48500 µW
+post-route internal
+28700 µW
+post-route switching
+19800 µW
+post-route leakage
+1.68 µW
+Signoff not run yet
+Setup slack
+n/a
+not reported
+Hold slack
+n/a
+not reported
+Setup violations
+n/a
+not reported
+Hold violations
+n/a
+not reported
+Max slew violations
+n/a
+not reported
+Max cap violations
+n/a
+not reported
+Max fanout violations
+n/a
+not reported
+Routing DRC
+n/a
+not reported
+Magic DRC
+n/a
+not reported
+LVS errors
+n/a
+not reported
+GDS XOR differences
+n/a
+not reported
+Antenna nets
+n/a
+not reported
+Antenna violations (route)
+n/a
+not reported
+Power grid violations
+n/a
+not reported
+Design
+Total power
+n/a
+Internal
+n/a
+Switching
+n/a
+Leakage
+n/a
+Cell area
+n/a
+Utilization
+n/a
+Die area
+n/a
+Core area
+n/a
+Wirelength
+n/a
+IR drop (worst)
+n/a
+Clock skew (setup)
+n/a
+Clock skew (hold)
+n/a
+Instances
+n/a
+All corners (12)
+Open layout
+Open PPA
+Download GDS
+Download metrics.json
+Console
+Raw logs
+Messages 2W
+0 errors, 2 warnings
+Files / Artifacts
+all stages
+2920 s
+Clear
+netlist.v
+netlist.json
+rtl.json
+stat.txt
+stat.json
+latch.rpt
+chk.rpt
+browser/sta/stapostpnr/pre-layout/max.rpt
+browser/sta/stapostpnr/pre-layout/min.rpt
+browser/sta/pre-layout/timing.rpt
+browser/sta/pre-layout/check.rpt
+browser/sta/pre-layout/power.rpt
+browser/sta/pre-layout/constraints.sdc
+browser/sta/stapostpnr/pre-layout.nom_ss_125C_4v50/max.rpt
+browser/sta/stapostpnr/pre-layout.nom_ss_125C_4v50/min.rpt
+browser/sta/pre-layout.nom_ss_125C_4v50/timing.rpt
+browser/sta/pre-layout.nom_ss_125C_4v50/check.rpt
+browser/sta/pre-layout.nom_ss_125C_4v50/power.rpt
+browser/sta/pre-layout.nom_ss_125C_4v50/constraints.sdc
+browser/sta/stapostpnr/pre-layout.nom_ff_n40C_5v50/max.rpt
+browser/sta/stapostpnr/pre-layout.nom_ff_n40C_5v50/min.rpt
+browser/sta/pre-layout.nom_ff_n40C_5v50/timing.rpt
+browser/sta/pre-layout.nom_ff_n40C_5v50/check.rpt
+browser/sta/pre-layout.nom_ff_n40C_5v50/power.rpt
+browser/sta/pre-layout.nom_ff_n40C_5v50/constraints.sdc
+browser/place/picorv32.librelane.json
+browser/place/ll.odb
+browser/place/ll.sdc
+browser/place/picorv32.def
+browser/place/picorv32_place.v
+browser/cts/picorv32.librelane.json
+browser/cts/ll.odb
+browser/cts/ll.sdc
+browser/cts/picorv32.def
+browser/cts/picorv32.v
+browser/route/picorv32.librelane.json
+browser/route/picorv32_route.def
+browser/route/ll.odb
+browser/route/ll.sdc
+browser/route/picorv32_route.v
+browser/route/picorv32.spef
+browser/route/ir_cell_power.rpt
+browser/route/picorv32_min.spef
+browser/route/picorv32_max.spef
+browser/route/route.log
+browser/sta/stapostpnr/post-route/max.rpt
+browser/sta/stapostpnr/post-route/min.rpt
+browser/sta/post-route/timing.rpt
+browser/sta/post-route/check.rpt
+browser/sta/post-route/power.rpt
+browser/sta/post-route/constraints.sdc
+browser/sta/stapostpnr/post-route.nom_ss_125C_4v50/max.rpt
+browser/sta/stapostpnr/post-route.nom_ss_125C_4v50/min.rpt
+browser/sta/post-route.nom_ss_125C_4v50/timing.rpt
+browser/sta/post-route.nom_ss_125C_4v50/check.rpt
+browser/sta/post-route.nom_ss_125C_4v50/power.rpt
+browser/sta/post-route.nom_ss_125C_4v50/constraints.sdc
+browser/sta/stapostpnr/post-route.nom_ff_n40C_5v50/max.rpt
+browser/sta/stapostpnr/post-route.nom_ff_n40C_5v50/min.rpt
+browser/sta/post-route.nom_ff_n40C_5v50/timing.rpt
+browser/sta/post-route.nom_ff_n40C_5v50/check.rpt
+browser/sta/post-route.nom_ff_n40C_5v50/power.rpt
+browser/sta/post-route.nom_ff_n40C_5v50/constraints.sdc
+browser/sta/stapostpnr/post-route.min_tt_025C_5v00/max.rpt
+browser/sta/stapostpnr/post-route.min_tt_025C_5v00/min.rpt
+browser/sta/post-route.min_tt_025C_5v00/timing.rpt
+browser/sta/post-route.min_tt_025C_5v00/check.rpt
+browser/sta/post-route.min_tt_025C_5v00/power.rpt
+browser/sta/post-route.min_tt_025C_5v00/constraints.sdc
+browser/sta/stapostpnr/post-route.min_ss_125C_4v50/max.rpt
+browser/sta/stapostpnr/post-route.min_ss_125C_4v50/min.rpt
+browser/sta/post-route.min_ss_125C_4v50/timing.rpt
+browser/sta/post-route.min_ss_125C_4v50/check.rpt
+browser/sta/post-route.min_ss_125C_4v50/power.rpt
+browser/sta/post-route.min_ss_125C_4v50/constraints.sdc
+browser/sta/stapostpnr/post-route.min_ff_n40C_5v50/max.rpt
+browser/sta/stapostpnr/post-route.min_ff_n40C_5v50/min.rpt
+browser/sta/post-route.min_ff_n40C_5v50/timing.rpt
+browser/sta/post-route.min_ff_n40C_5v50/check.rpt
+browser/sta/post-route.min_ff_n40C_5v50/power.rpt
+browser/sta/post-route.min_ff_n40C_5v50/constraints.sdc
+browser/sta/stapostpnr/post-route.max_tt_025C_5v00/max.rpt
+browser/sta/stapostpnr/post-route.max_tt_025C_5v00/min.rpt
+browser/sta/post-route.max_tt_025C_5v00/timing.rpt
+browser/sta/post-route.max_tt_025C_5v00/check.rpt
+browser/sta/post-route.max_tt_025C_5v00/power.rpt
+browser/sta/post-route.max_tt_025C_5v00/constraints.sdc
+browser/sta/stapostpnr/post-route.max_ss_125C_4v50/max.rpt
+browser/sta/stapostpnr/post-route.max_ss_125C_4v50/min.rpt
+browser/sta/post-route.max_ss_125C_4v50/timing.rpt
+browser/sta/post-route.max_ss_125C_4v50/check.rpt
+browser/sta/post-route.max_ss_125C_4v50/power.rpt
+browser/sta/post-route.max_ss_125C_4v50/constraints.sdc
+browser/sta/stapostpnr/post-route.max_ff_n40C_5v50/max.rpt
+browser/sta/stapostpnr/post-route.max_ff_n40C_5v50/min.rpt
+browser/sta/post-route.max_ff_n40C_5v50/timing.rpt
+browser/sta/post-route.max_ff_n40C_5v50/check.rpt
+browser/sta/post-route.max_ff_n40C_5v50/power.rpt
+browser/sta/post-route.max_ff_n40C_5v50/constraints.sdc
+browser/signoff/picorv32.gds
+browser/signoff/picorv32.spice
+browser/signoff/picorv32.lvs.txt
+Properties
+›
+Config
+Config format
+JSON
+YAML
+Tcl
+Export config
+Import config
+Top module
+Testbench
+(none)
+Optional stages
+CDC check (early)
+Formal verification
+Scan + ATPG (early)
+Gate-level simulation (early)
+Equivalence check (early)
+Compilers
+Lint engine
+Yosys
+Verilator (wasm)
+Simulation engine
+Icarus Verilog
+Python / cocotb (compatible subset, early)
+SystemVerilog / UVM (xezim)
+Verilator (C++ compiled in your browser)
+Formal depth (cycles, Yosys prove)
+Formal start state (Yosys prove)
+Unknown (design needs a reset)
+All zeros (no reset needed)
+Synthesis strategy
+AREA 0
+AREA 1
+AREA 2
+AREA 3
+AREA 4
+DELAY 0
+DELAY 1
+DELAY 2
+DELAY 3
+DELAY 4
+runner setting
+Physical engine
+Automatic (runner if connected)
+Runner (LibreLane)
+In browser: experimental
+Flow recipe
+Studio (fast)
+LibreLane Classic (closer to LibreLane)
+In-browser place and route
+OpenROAD (TritonRoute)
+graywolf + qrouter (old)
+Parasitic extractor
+OpenRCX (default)
+Magic
+Timing repair
+runner setting
+Allow routing congestion
+runner setting
+Design constraints
+Clock port
+Clock period (ns)
+runner setting
++ Add clock
+Clock uncertainty (ns)
+Input delay (ns)
+Output delay (ns)
+Output load (pF)
+Multi-corner
+runner setting
+Die width (um)
+runner setting
+Die height (um)
+runner setting
+Target density (%)
+runner setting
+Compute resources
+OpenROAD cores
+Auto
+1
+2
+4
+8
+Browser step time limit (s)
+Show the tool working (live)

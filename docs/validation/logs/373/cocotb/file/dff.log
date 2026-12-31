@@ -1,0 +1,111 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798001350
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_dff.d01_read_right_after_edge (1/10)
+     0.00ns WARNING  py.warnings                        /foss/designs/nishkam_373/cocotb/test_dff.py:8: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    10.00ns WARNING  ..r_edge.d01_read_right_after_edge q right after the edge is 0
+                                                        assert 0 == 5
+                                                         +  where 0 = int(LogicArray('0000', Range(3, 'downto', 0)))
+                                                         +    where LogicArray('0000', Range(3, 'downto', 0)) = LogicArrayObject(dff.q).value
+                                                         +      where LogicArrayObject(dff.q) = HierarchyObject(dff).q
+                                                        Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_dff.py", line 17, in d01_read_right_after_edge
+                                                            assert int(dut.q.value) == 5, f"q right after the edge is {int(dut.q.value)}"
+                                                        AssertionError: q right after the edge is 0
+                                                        assert 0 == 5
+                                                         +  where 0 = int(LogicArray('0000', Range(3, 'downto', 0)))
+                                                         +    where LogicArray('0000', Range(3, 'downto', 0)) = LogicArrayObject(dff.q).value
+                                                         +      where LogicArrayObject(dff.q) = HierarchyObject(dff).q
+    10.00ns WARNING  cocotb.regression                  test_dff.d01_read_right_after_edge failed
+    10.00ns INFO     cocotb.regression                  running test_dff.d02_read_after_readonly (2/10)
+    20.00ns INFO     cocotb.regression                  test_dff.d02_read_after_readonly passed
+    20.00ns INFO     cocotb.regression                  running test_dff.d03_read_after_1ns (3/10)
+    30.00ns WARNING  py.warnings                        /foss/designs/nishkam_373/cocotb/test_dff.py:34: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          await Timer(1, units="ns")
+    31.00ns INFO     cocotb.regression                  test_dff.d03_read_after_1ns passed
+    31.00ns INFO     cocotb.regression                  running test_dff.d04_write_then_read_back (4/10)
+    36.00ns WARNING  ..ad_back.d04_write_then_read_back d read back at once is 0
+                                                        assert 0 == 3
+                                                         +  where 0 = int(LogicArray('0000', Range(3, 'downto', 0)))
+                                                         +    where LogicArray('0000', Range(3, 'downto', 0)) = LogicArrayObject(dff.d).value
+                                                         +      where LogicArrayObject(dff.d) = HierarchyObject(dff).d
+                                                        Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_dff.py", line 42, in d04_write_then_read_back
+                                                            assert int(dut.d.value) == 3, f"d read back at once is {int(dut.d.value)}"
+                                                        AssertionError: d read back at once is 0
+                                                        assert 0 == 3
+                                                         +  where 0 = int(LogicArray('0000', Range(3, 'downto', 0)))
+                                                         +    where LogicArray('0000', Range(3, 'downto', 0)) = LogicArrayObject(dff.d).value
+                                                         +      where LogicArrayObject(dff.d) = HierarchyObject(dff).d
+    36.00ns WARNING  cocotb.regression                  test_dff.d04_write_then_read_back failed
+    36.00ns INFO     cocotb.regression                  running test_dff.d05_comb_without_wait (5/10)
+    41.00ns WARNING  ..thout_wait.d05_comb_without_wait y with no wait is 15
+                                                        assert 15 == 13
+                                                         +  where 15 = int(LogicArray('1111', Range(3, 'downto', 0)))
+                                                         +    where LogicArray('1111', Range(3, 'downto', 0)) = LogicArrayObject(dff.y).value
+                                                         +      where LogicArrayObject(dff.y) = HierarchyObject(dff).y
+                                                        Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_dff.py", line 49, in d05_comb_without_wait
+                                                            assert int(dut.y.value) == 13, f"y with no wait is {int(dut.y.value)}"
+                                                        AssertionError: y with no wait is 15
+                                                        assert 15 == 13
+                                                         +  where 15 = int(LogicArray('1111', Range(3, 'downto', 0)))
+                                                         +    where LogicArray('1111', Range(3, 'downto', 0)) = LogicArrayObject(dff.y).value
+                                                         +      where LogicArrayObject(dff.y) = HierarchyObject(dff).y
+    41.00ns WARNING  cocotb.regression                  test_dff.d05_comb_without_wait failed
+    41.00ns INFO     cocotb.regression                  running test_dff.d06_write_after_edge_not_sampled (6/10)
+    51.01ns INFO     cocotb.regression                  test_dff.d06_write_after_edge_not_sampled passed
+    51.01ns INFO     cocotb.regression                  running test_dff.d07_write_in_readonly (7/10)
+    56.01ns WARNING  ..n_readonly.d07_write_in_readonly Attempting settings a value during the ReadOnly phase.
+                                                        Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_dff.py", line 65, in d07_write_in_readonly
+                                                            dut.d.value = 1
+                                                            ^^^^^^^^^^^
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/handle.py", line 876, in value
+                                                            self.set(value)
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/handle.py", line 1363, in set
+                                                            super().set(value)
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/handle.py", line 907, in set
+                                                            raise RuntimeError("Attempting settings a value during the ReadOnly phase.")
+                                                        RuntimeError: Attempting settings a value during the ReadOnly phase.
+    56.01ns WARNING  cocotb.regression                  test_dff.d07_write_in_readonly failed
+    56.01ns INFO     cocotb.regression                  running test_dff.d08_edge_and_first (8/10)
+    61.01ns WARNING  py.warnings                        /foss/designs/nishkam_373/cocotb/test_dff.py:73: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          t = Timer(100, units="ns")
+    61.01ns WARNING  py.warnings                        /foss/designs/nishkam_373/cocotb/test_dff.py:74: DeprecationWarning: Use `signal.value_change` instead.
+                                                          w = await First(Edge(dut.q), t)
+    66.01ns INFO     cocotb.regression                  test_dff.d08_edge_and_first passed
+    66.01ns INFO     cocotb.regression                  running test_dff.d09_monitor_task (9/10)
+   101.01ns INFO     cocotb.regression                  test_dff.d09_monitor_task passed
+   101.01ns INFO     cocotb.regression                  running test_dff.d10_rising_edge_of_data_bus (10/10)
+   106.01ns WARNING  .._bus.d10_rising_edge_of_data_bus RisingEdge requires a scalar LogicObject. Got LogicArrayObject(dff.d) of type LogicArrayObject
+                                                        Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_dff.py", line 100, in d10_rising_edge_of_data_bus
+                                                            await RisingEdge(dut.d)
+                                                                  ^^^^^^^^^^^^^^^^^
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/_gpi_triggers.py", line 288, in __new__
+                                                            raise TypeError(
+                                                        TypeError: RisingEdge requires a scalar LogicObject. Got LogicArrayObject(dff.d) of type LogicArrayObject
+   106.01ns WARNING  cocotb.regression                  test_dff.d10_rising_edge_of_data_bus failed
+   106.01ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_dff.d01_read_right_after_edge          FAIL          10.00           0.01        848.14  **
+                                                        ** test_dff.d02_read_after_readonly            PASS          10.00           0.00      15403.25  **
+                                                        ** test_dff.d03_read_after_1ns                 PASS          11.00           0.00       4032.98  **
+                                                        ** test_dff.d04_write_then_read_back           FAIL           5.00           0.00       1367.38  **
+                                                        ** test_dff.d05_comb_without_wait              FAIL           5.00           0.00       1696.86  **
+                                                        ** test_dff.d06_write_after_edge_not_sampled   PASS          10.00           0.00      14711.69  **
+                                                        ** test_dff.d07_write_in_readonly              FAIL           5.00           0.00       1205.47  **
+                                                        ** test_dff.d08_edge_and_first                 PASS          10.00           0.00       3352.76  **
+                                                        ** test_dff.d09_monitor_task                   PASS          35.00           0.00      25499.50  **
+                                                        ** test_dff.d10_rising_edge_of_data_bus        FAIL           5.00           0.00       1454.44  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=10 PASS=5 FAIL=5 SKIP=0                            106.01           0.09       1181.19  **
+                                                        ***************************************************************************************************
+make[1]: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: /foss/designs/nishkam_373/cocotb/file/dff.xml] Error 5
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2

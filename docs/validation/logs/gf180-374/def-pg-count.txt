@@ -1,0 +1,6 @@
+base_tiny8/tiny8_route.def instances 726 VDD 372/726 VSS 372/726 VNW 236/590 VPW 0/590
+b_tiny8/tiny8_route.def instances 787 VDD 787/787 VSS 787/787 VNW 651/651 VPW 651/651
+base_adder2/adder2_route.def instances 196 VDD 76/196 VSS 76/196 VNW 35/155 VPW 0/155
+b_adder2/adder2_route.def instances 196 VDD 196/196 VSS 196/196 VNW 155/155 VPW 155/155
+base_cpu4004/cpu4004_route.def instances 2534 VDD 1303/2534 VSS 1303/2534 VNW 971/2202 VPW 0/2202
+b_cpu4004/cpu4004_route.def instances 2638 VDD 2638/2638 VSS 2638/2638 VNW 2306/2306 VPW 2306/2306

@@ -1,5 +1,5 @@
 import { createRequire } from "node:module"; import {pathToFileURL} from "node:url"; import fs from "node:fs";
-const W="file:///C:/Users/Asus/Desktop/Keller/.claude/worktrees/lec-244/web/studio/engines/";
+const W="file:///C:/Users/me/Desktop/Keller/.claude/worktrees/lec-244/web/studio/engines/";
 const req=createRequire(process.cwd()+"/"); globalThis.__yosysModule=await import(pathToFileURL(req.resolve("@yowasp/yosys")).href);
 const Y=await import(W+"yosys.worker.js"), {text}=await import(W+"_rpc.js"), {lecRun}=await import(W+"lec-core.js");
 const nop={log(){},progress(){},raw(){}};

@@ -1,0 +1,91 @@
+3.8s page error: Access to fetch at 'https://nishkam-api.nishkam-backend.workers.dev/flags' from origin 'http://127.0.0.1:8375' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+3.8s page error: Failed to load resource: net::ERR_FAILED
+4.2s page error: Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'http://127.0.0.1:8375' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://127.0.0.1' that is not equal to 
+4.2s page error: Failed to load resource: net::ERR_FAILED
+4.8s worker start c9784b26-5c11-4d72-9bc8-2b34774886bf
+12.6s isolated true edge 159.0.4402.78
+12.6s opts {"top":"ibex_top","tb":"","clockPort":"clk_i","clockPeriod":50,"dieW":1000,"dieH":1000,"density":50,"strategy":"AREA 0","recipe":"studio","extractor":"openroad","multiCorner":true,"pdEngine":"browser","pdTool":"openroad"}
+12.7s run started
+12.7s worker start yosys.worker.js
+15.7s stages Sources=idle | Lint▶=running | Functional verification▶=queued | Synthesis▶=queued | Schematic▶=queued | Pre-PnR STA▶=queued | Floorplan▶=queued | Placement▶=queued | Clock Tree▶=queued | Routing▶=queued | Post-route STA▶=queued | Signoff▶=queued | Final Reports=idle
+21.9s stages Sources=idle | LintPass▶=warn | Functional verification▶=unavailable | Synthesis▶=running | Schematic▶=queued | Pre-PnR STA▶=queued | Floorplan▶=queued | Placement▶=queued | Clock Tree▶=queued | Routing▶=queued | Post-route STA▶=queued | Signoff▶=queued | Final Reports=idle
+454.3s worker end c9784b26-5c11-4d72-9bc8-2b34774886bf
+1295.7s stages Sources=idle | LintPass▶=warn | Functional verification▶=unavailable | SynthesisPass▶=passed | SchematicPass▶=passed | Pre-PnR STA▶=running | Floorplan▶=queued | Placement▶=queued | Clock Tree▶=queued | Routing▶=queued | Post-route STA▶=queued | Signoff▶=queued | Final Reports=idle
+1295.7s worker start opensta.worker.js
+1351.1s worker start pnr.worker.js
+1351.8s worker start openroad.js
+1351.8s worker start openroad.js
+1351.8s worker start openroad.js
+1351.8s worker start openroad.js
+1351.8s worker start openroad.js
+1351.8s worker start openroad.js
+1351.8s worker start openroad.js
+1351.8s worker start openroad.js
+1353.1s stages Sources=idle | LintPass▶=warn | Functional verification▶=unavailable | SynthesisPass▶=passed | SchematicPass▶=passed | Pre-PnR STAFail▶=failed | FloorplanPass▶=passed | Placement▶=running | Clock Tree▶=queued | Routing▶=queued | Post-route STA▶=queued | Signoff▶=queued | Final Reports=idle
+1404.6s worker end openroad.js
+1404.6s worker end openroad.js
+1404.6s worker end openroad.js
+1404.6s worker end openroad.js
+1404.6s worker end openroad.js
+1404.6s worker end openroad.js
+1404.6s worker end openroad.js
+1404.6s worker end openroad.js
+1404.9s worker start layout.worker.js
+1405.1s worker start openroad.js
+1405.1s worker start openroad.js
+1405.1s worker start openroad.js
+1405.1s worker start openroad.js
+1405.1s worker start openroad.js
+1405.1s worker start openroad.js
+1405.1s worker start openroad.js
+1405.1s worker start openroad.js
+1405.2s worker end layout.worker.js
+1407.4s stages Sources=idle | LintPass▶=warn | Functional verification▶=unavailable | SynthesisPass▶=passed | SchematicPass▶=passed | Pre-PnR STAFail▶=failed | FloorplanPass▶=passed | PlacementPass▶=passed | Clock Tree▶=running | Routing▶=queued | Post-route STA▶=queued | Signoff▶=queued | Final Reports=idle
+1495.8s worker end openroad.js
+1495.8s worker end openroad.js
+1495.8s worker end openroad.js
+1495.8s worker end openroad.js
+1495.8s worker end openroad.js
+1495.8s worker end openroad.js
+1495.8s worker end openroad.js
+1495.8s worker end openroad.js
+1496.1s worker start layout.worker.js
+1496.3s worker start openroad.js
+1496.3s worker start openroad.js
+1496.3s worker start openroad.js
+1496.3s worker start openroad.js
+1496.3s worker start openroad.js
+1496.3s worker start openroad.js
+1496.3s worker start openroad.js
+1496.3s worker start openroad.js
+1496.3s worker end layout.worker.js
+1498.0s stages Sources=idle | LintPass▶=warn | Functional verification▶=unavailable | SynthesisPass▶=passed | SchematicPass▶=passed | Pre-PnR STAFail▶=failed | FloorplanPass▶=passed | PlacementPass▶=passed | Clock TreePass▶=passed | Routing▶=running | Post-route STA▶=queued | Signoff▶=queued | Final Reports=idle
+2237.3s worker end openroad.js
+2237.3s worker end openroad.js
+2237.3s worker end openroad.js
+2237.3s worker end openroad.js
+2237.3s worker end openroad.js
+2237.3s worker end openroad.js
+2237.3s worker end openroad.js
+2237.3s worker end openroad.js
+2238.6s worker start layout.worker.js
+2239.7s worker end layout.worker.js
+2240.3s stages Sources=idle | LintPass▶=warn | Functional verification▶=unavailable | SynthesisPass▶=passed | SchematicPass▶=passed | Pre-PnR STAFail▶=failed | FloorplanPass▶=passed | PlacementPass▶=passed | Clock TreePass▶=passed | RoutingPass▶=passed | Post-route STA▶=running | Signoff▶=queued | Final Reports=idle
+2539.4s stages Sources=idle | LintPass▶=warn | Functional verification▶=unavailable | SynthesisPass▶=passed | SchematicPass▶=passed | Pre-PnR STAFail▶=failed | FloorplanPass▶=passed | PlacementPass▶=passed | Clock TreePass▶=passed | RoutingPass▶=passed | Post-route STAFail▶=failed | Signoff▶=running | Final Reports=idle
+2539.5s worker start magic.worker.js
+2750.9s worker start lvs.worker.js
+2755.3s worker start gds.worker.js
+2756.6s stages SourcesPass=passed | LintPass▶=warn | Functional verification▶=unavailable | SynthesisPass▶=passed | SchematicPass▶=passed | Pre-PnR STAFail▶=failed | FloorplanPass▶=passed | PlacementPass▶=passed | Clock TreePass▶=passed | RoutingPass▶=passed | Post-route STAFail▶=failed | SignoffPass▶=passed | Final ReportsPass=passed
+2756.7s run ended
+2762.4s tab Reports ok
+2767.4s tab PPA ok
+2787.8s tab Layout ok
+2809.3s tab GDS ok
+2813.5s tab Schematic ok
+2813.5s done
+2813.5s worker end opensta.worker.js
+2813.5s worker end pnr.worker.js
+2813.5s worker end gds.worker.js
+2813.5s worker end magic.worker.js
+2813.5s worker end lvs.worker.js
+2813.5s worker end yosys.worker.js

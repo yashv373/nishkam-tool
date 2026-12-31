@@ -1,0 +1,537 @@
+The first run downloads the tools (about 45 MB). After that they load from your browser's cache.
+Got it
+Nishkam Studio
+finished with 2 problems
+43:02
+Run finished with 2 problems in 43:02.
+PDK
+gf180mcuD
+sky130A
+ihp-sg13g2
+Run All
+AR
+Asha
+Signoff: unavailable
+Sources & RTL
+Sources
+Lint
+Pass
+Verification
+Functional verification
+Synthesis
+Synthesis
+Pass
+Schematic
+Pass
+Pre-PnR STA
+Fail
+Physical Design
+Floorplan
+Pass
+Placement
+Pass
+Clock Tree
+Pass
+Routing
+Pass
+Signoff
+Post-route STA
+Fail
+Signoff
+Reports
+Final Reports
+Editor
+Schematic
+Waveform
+Layout
+GDS
+PPA
+Compare
+Reports
+Post-route STA failed: OpenSTA crashed (wasm exception 97768392). Last output:. Fix the cause and run again.
+Tables
+Raw
+9 timing rows
+More details about these results
+?
+Performance (clock speed)
+9.02 MHz
+Post-route, max_ss_125C_4v50: timing FAILS
+Power
+113 mW
+OpenSTA Post-route, max_ss_125C_4v50 corner
+Area
+405660 µm²
+Standard-cell area
+Timing
+Clock period
+50 ns
+Worst setup slack
+-60.907 ns
+Worst hold slack
+1.226 ns
+Stage
+Post-route
+Corner
+max_ss_125C_4v50
+Power breakdown
+Internal
+55.3 mW
+(49.1%)
+Switching
+57.3 mW
+(50.9%)
+Leakage
+10.9 µW
+(0.0%)
+Area detail
+Die
+1 mm²
+Core
+954840 µm²
+Fill / tap
+549180 µm²
+Utilization (cells / core)
+42.5 %
+Placed instances (incl. buffers, fill)
+55,736
+Without fill and tap cells (OpenROAD routed layout (DEF), cell sizes from the LEF)
+Timing per stage and corner
+Slack, WNS and TNS in ns.
+Timing per stage and corner
+Stage	Corner	Setup WNS (ns)	Setup TNS (ns)	Hold WNS (ns)	Hold TNS (ns)	Setup violations	Hold violations	Slew / cap / fanout violations	
+Paths
+
+Pre-PnR	nom_tt_025C_5v00	5.139	0	0.4215	0	0	0	yes, see Raw	paths
+Pre-PnR	nom_ss_125C_4v50	-33.93	-17800	0.8806	0	yes	0	yes, see Raw	paths
+Pre-PnR	nom_ff_n40C_5v50	12.75	0	0.2186	0	0	0	yes, see Raw	paths
+Post-route	nom_tt_025C_5v00	-6.537	-613.2	0.5873	0	yes	0	yes, see Raw	paths
+Post-route	nom_ss_125C_4v50	-54.09	-46100	1.219	0	yes	0	yes, see Raw	paths
+Post-route	min_tt_025C_5v00	-3.502	-84.75	0.5839	0	yes	0	yes, see Raw	paths
+Post-route	min_ss_125C_4v50	-48.4	-38490	1.213	0	yes	0	yes, see Raw	paths
+Post-route	min_ff_n40C_5v50	13.24	0	0.3159	0	0	0	yes, see Raw	paths
+Post-route	max_ss_125C_4v50	-60.91	-55670	1.226	0	yes	0	yes, see Raw	paths
+Worst setup paths
+post-route.max_ss_125C_4v50. 51 listed, 50 violating (OpenSTA lists up to 50 per clock group).
+Worst setup paths
+#	Startpoint	Endpoint	Clock	Slack (ns)
+1	_25893_	_25904_	clk_i	-60.91
+2	_25893_	_25888_	clk_i	-60.72
+3	_25893_	_25876_	clk_i	-60.32
+4	_25893_	_25880_	clk_i	-60.28
+5	_25893_	_25910_	clk_i	-59.73
+6	_25893_	_25882_	clk_i	-59.11
+7	_25893_	_25361_	clk_i	-57.89
+8	_25893_	_24987_	clk_i	-57.78
+9	_25893_	_25054_	clk_i	-57.73
+10	_25893_	_25477_	clk_i	-57.73
+Power by group
+Power by group
+Group	Internal	Switching	Leakage	Total	Share of total
+Sequential	20.8 mW	3.51 mW	2.38 µW	24.3 mW	
+21.6 %
+
+Combinational	28.7 mW	45.8 mW	8.23 µW	74.5 mW	
+66.2 %
+
+Clock	5.76 mW	7.97 mW	279 nW	13.7 mW	
+12.2 %
+
+Macro	0 pW	0 pW	0 pW	0 pW	
+0 %
+
+Pad	0 pW	0 pW	0 pW	0 pW	
+0 %
+
+Total	55.3 mW	57.3 mW	10.9 µW	113 mW	
+100 %
+Area by cell kind
+Area by cell kind
+Kind	Cells	Area	Share of cell area
+Fill / tap	40,267	549180 µm²	
+57.5 %
+
+Logic gate	11,768	221670 µm²	
+23.2 %
+
+Flip-flop / latch	1,949	142500 µm²	
+14.9 %
+
+Clock buffer	1,024	22312 µm²	
+2.34 %
+
+Buffer / inverter	728	19177 µm²	
+2.01 %
+
+All cells	55,736	954840 µm²	
+Console
+Raw logs
+Messages 4E 10W
+4 errors, 10 warnings
+Files / Artifacts
+all stages
+2581 s
+Clear
+Warning: Replacing memory \pmp_addr_rdata with list of registers. See ibex_small.v:5998
+Warning: Replacing memory \mhpmevent with list of registers. See ibex_small.v:6063
+Warning: Replacing memory \fill_data_q with list of registers. See ibex_small.v:9056
+Warning: Replacing memory \fill_way_q with list of registers. See ibex_small.v:9032
+Warning: Replacing memory \fill_addr_q with list of registers. See ibex_small.v:9028
+Functional verification: Usually a few seconds. The first run downloads the simulator.
+Functional verification skipped: no testbench selected.
+Functional verification: skipped: no testbench
+Synthesis: Usually 5 to 15 seconds. The first run downloads Yosys (about 11 MB).
+Warning: Replacing memory \pmp_addr_rdata with list of registers. See ibex_small.v:5998
+Warning: Replacing memory \mhpmevent with list of registers. See ibex_small.v:6063
+Warning: Latch inferred for signal `\prim_clock_gating.\en_latch' from process `\prim_clock_gating.$proc$ibex_small.v:16135$401': $auto$proc_dlatch.cc:547:proc_dlatch$14184
+synth still running, 6 s
+synth still running, 21 s
+synth still running, 36 s
+======== ABC command line "source /tmp/yosys-liberty-scl-cache/yosys_merged_scl_convert_4a74e843.script"
+Parsing finished successfully.  Parsing time =     0.01 sec
+synth: skipped 86 cells the mapper can't use (Scl_LibertyReadGenlib)
+gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1".
+gf180mcu_fd_sc_mcu7t5v0__dffrnq_1".
+gf180mcu_fd_sc_mcu7t5v0__fill_4" without logic function.
+" without logic function.
+gf180mcu_fd_sc_mcu7t5v0__invz_8".
+gf180mcu_fd_sc_mcu7t5v0__latsnq_1
+".
+gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_2
+".
+Library "gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00" from "./cells.lib" has 143 cells (86 skipped: 48 seq; 15 tri-state; 21 no func; 2 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.03 sec
+Memory =    0.68 MB. Time =     0.03 sec
+Warning: Detected 6 multi-output cells (for example, "gf180mcu_fd_sc_mcu7t5v0__addf_1").
+synth still running, 51 s
+synth still running, 66 s
+synth still running, 81 s
+synth still running, 96 s
+synth still running, 111 s
+synth still running, 126 s
+synth still running, 141 s
+synth still running, 156 s
+synth still running, 171 s
+synth still running, 186 s
+synth still running, 201 s
+synth still running, 216 s
+synth still running, 231 s
+synth still running, 246 s
+synth still running, 261 s
+synth still running, 276 s
+synth still running, 291 s
+synth still running, 306 s
+synth still running, 321 s
+synth still running, 336 s
+synth still running, 351 s
+synth still running, 366 s
+synth still running, 381 s
+synth still running, 396 s
+synth still running, 411 s
+synth still running, 426 s
+synth still running, 441 s
+synth still running, 456 s
+synth still running, 471 s
+synth still running, 486 s
+synth still running, 501 s
+synth still running, 516 s
+synth still running, 531 s
+synth still running, 546 s
+synth still running, 561 s
+synth still running, 576 s
+synth still running, 591 s
+synth still running, 606 s
+synth still running, 621 s
+synth still running, 636 s
+synth still running, 651 s
+synth still running, 666 s
+synth still running, 681 s
+synth still running, 696 s
+synth still running, 711 s
+synth still running, 726 s
+synth still running, 741 s
+synth still running, 756 s
+synth still running, 771 s
+synth still running, 786 s
+synth still running, 801 s
+synth still running, 816 s
+synth still running, 831 s
+synth still running, 846 s
+synth still running, 861 s
+synth still running, 876 s
+synth still running, 891 s
+synth still running, 906 s
+synth still running, 921 s
+synth still running, 936 s
+synth still running, 951 s
+synth still running, 966 s
+synth still running, 981 s
+synth still running, 996 s
+synth still running, 1011 s
+synth still running, 1026 s
+synth still running, 1041 s
+synth still running, 1056 s
+synth still running, 1071 s
+synth still running, 1086 s
+synth still running, 1101 s
+synth still running, 1116 s
+synth still running, 1131 s
+synth still running, 1146 s
+synth still running, 1161 s
+synth still running, 1176 s
+synth still running, 1191 s
+synth still running, 1206 s
+synth still running, 1221 s
+synth still running, 1236 s
+synth still running, 1251 s
+synth still running, 1266 s
+synth still running, 1281 s
+synth still running, 1296 s
+synth still running, 1311 s
+synth still running, 1326 s
+synth still running, 1341 s
+synth still running, 1356 s
+synth still running, 1371 s
+synth still running, 1386 s
+synth still running, 1401 s
+synth still running, 1416 s
+synth still running, 1431 s
+synth still running, 1446 s
+synth still running, 1461 s
+NOTE: This design has 14353 cells. PicoRV32 (8,083 cells) ran the full browser flow, signoff included, in about 20 to 50 minutes (longer when the computer is busy). Bigger designs take longer. Step time limits are raised for you. The local runner (LibreLane) is faster.
+NOTE: Estimate for 14353 cells: the whole browser flow takes about 23–48 min; Signoff (DRC + LVS) is: 7–16 min.
+Synthesis passed.
+NOTE: 8503 cells exceeds the inline schematic limit (500). Use Open SVG in new tab or Download schematic.svg in the Schematic tab.
+Schematic passed.
+presta still running, 5 s (usually about 35–70 s for this size)
+OpenSTA: setup WS 5.1386 ns, hold WS 0.4215 ns, Fmax 22.29 MHz, OpenSTA total power 26100.0 µW (14858 ms)
+presta still running, 20 s (usually about 35–70 s for this size)
+OpenSTA: setup WS -33.9332 ns, hold WS 0.8806 ns, Fmax 11.91 MHz, OpenSTA total power 12400.0 µW (13615 ms)
+presta still running, 35 s (usually about 35–70 s for this size)
+OpenSTA: setup WS 12.7503 ns, hold WS 0.2186 ns, Fmax 26.85 MHz, OpenSTA total power 49900.0 µW (13764 ms)
+Floorplan is part of Placement in the browser flow (the die is sized from the cells). Experimental: OpenROAD place and route in WebAssembly (or the older graywolf + qrouter), then Magic and Netgen. Choose Flow recipe 'LibreLane Classic' in Properties for LibreLane's steps; results can differ from a LibreLane run (see Reports).
+Floorplan passed.
+Placement: Can take a few seconds to a minute.
+WARNING: This design has 14353 cells. PicoRV32 (8,083 cells) ran the full browser flow, signoff included, in about 20 to 50 minutes (longer when the computer is busy). Bigger designs take longer. Step time limits are raised for you. The local runner (LibreLane) is faster.
+OpenROAD threads: 4
+place still running, 7 s (usually about 35–70 s for this size)
+OpenROAD: tap cells
+OpenROAD: power grid
+OpenROAD: global placement
+OpenROAD: pin placement
+place still running, 22 s (usually about 35–70 s for this size)
+OpenROAD: buffers
+place still running, 37 s (usually about 35–70 s for this size)
+OpenROAD: detailed placement
+place still running, 52 s (usually about 35–70 s for this size)
+Placement: 21878 instances (with tap cells), die 1000 x 1000 um (52357 ms)
+LibreLane fit check for a 1000.0 x 1000.0 µm die (core 986.2 x 968.2 µm = 954,878 µm²):
+  cells 364,704 µm² + taps and endcaps 28,906 + port buffers 34,382 + repair buffers 32,823 + clock buffers 22,976 = 483,793 µm² = 51% of the core.
+  Global placement (where GPL-0301 is raised) sees 44%: cells plus pin-density padding 40,117 µm² over the core minus the taps.
+Placement passed.
+OpenROAD threads: 4
+cts still running, 13 s (usually about 1–2 min for this size)
+cts still running, 28 s (usually about 1–2 min for this size)
+cts still running, 43 s (usually about 1–2 min for this size)
+cts still running, 58 s (usually about 1–2 min for this size)
+cts still running, 73 s (usually about 1–2 min for this size)
+cts still running, 88 s (usually about 1–2 min for this size)
+CTS: 170 clock buffers, 1947 sinks, latency 2.3 ns, skew 0.41 ns (91121 ms)
+Clock Tree passed.
+Routing: Can take a few seconds to a minute.
+OpenROAD threads: 4
+OpenROAD: global route
+route still running, 11 s (usually about 11–22 min for this size)
+OpenROAD: detailed route
+route still running, 26 s (usually about 11–22 min for this size)
+route still running, 41 s (usually about 11–22 min for this size)
+route still running, 56 s (usually about 11–22 min for this size)
+route still running, 71 s (usually about 11–22 min for this size)
+route still running, 86 s (usually about 11–22 min for this size)
+route still running, 101 s (usually about 11–22 min for this size)
+route still running, 116 s (usually about 11–22 min for this size)
+route still running, 131 s (usually about 11–22 min for this size)
+route still running, 146 s (usually about 11–22 min for this size)
+route still running, 161 s (usually about 11–22 min for this size)
+route still running, 176 s (usually about 11–22 min for this size)
+route still running, 191 s (usually about 11–22 min for this size)
+route still running, 206 s (usually about 11–22 min for this size)
+TritonRoute: 10731 DRC violations after this iteration
+route still running, 221 s (usually about 11–22 min for this size)
+route still running, 236 s (usually about 11–22 min for this size)
+route still running, 251 s (usually about 11–22 min for this size)
+route still running, 266 s (usually about 11–22 min for this size)
+route still running, 281 s (usually about 11–22 min for this size)
+route still running, 296 s (usually about 11–22 min for this size)
+route still running, 311 s (usually about 11–22 min for this size)
+route still running, 326 s (usually about 11–22 min for this size)
+route still running, 341 s (usually about 11–22 min for this size)
+route still running, 356 s (usually about 11–22 min for this size)
+route still running, 371 s (usually about 11–22 min for this size)
+route still running, 386 s (usually about 11–22 min for this size)
+TritonRoute: 3753 DRC violations after this iteration
+route still running, 401 s (usually about 11–22 min for this size)
+route still running, 416 s (usually about 11–22 min for this size)
+route still running, 431 s (usually about 11–22 min for this size)
+route still running, 446 s (usually about 11–22 min for this size)
+route still running, 461 s (usually about 11–22 min for this size)
+route still running, 476 s (usually about 11–22 min for this size)
+route still running, 491 s (usually about 11–22 min for this size)
+route still running, 506 s (usually about 11–22 min for this size)
+route still running, 521 s (usually about 11–22 min for this size)
+route still running, 536 s (usually about 11–22 min for this size)
+TritonRoute: 3405 DRC violations after this iteration
+route still running, 551 s (usually about 11–22 min for this size)
+route still running, 566 s (usually about 11–22 min for this size)
+route still running, 581 s (usually about 11–22 min for this size)
+route still running, 596 s (usually about 11–22 min for this size)
+route still running, 611 s (usually about 11–22 min for this size)
+route still running, 626 s (usually about 11–22 min for this size)
+TritonRoute: 127 DRC violations after this iteration
+route still running, 641 s (usually about 11–22 min for this size)
+route still running, 656 s (usually about 11–22 min for this size)
+TritonRoute: 3 DRC violations after this iteration
+TritonRoute: 0 DRC violations after this iteration
+OpenROAD: fill cells
+OpenROAD: parasitics (OpenRCX nom)
+route still running, 671 s (usually about 11–22 min for this size)
+OpenROAD: parasitics (OpenRCX min)
+route still running, 686 s (usually about 11–22 min for this size)
+OpenROAD: parasitics (OpenRCX max)
+OpenROAD: IR drop (PDNSim)
+route still running, 701 s (usually about 11–22 min for this size)
+route still running, 716 s (usually about 11–22 min for this size)
+route still running, 731 s (usually about 11–22 min for this size)
+route still running, 746 s (usually about 11–22 min for this size)
+Routing: DRC 0 after 6 iterations, wire 1228818 um, 125011 vias (747802 ms)
+IR drop (PDNSim, VDD 5 V): worst 1.620 mV, average 0.292 mV, total power 208.000 mW
+Routing passed.
+Post-route STA: Usually a few seconds.
+sta still running, 13 s (usually about 2–5 min for this size)
+OpenSTA: setup WS -6.5375 ns, hold WS 0.5873 ns, Fmax 17.69 MHz, OpenSTA total power 138000.0 µW (23421 ms)
+sta still running, 28 s (usually about 2–5 min for this size)
+sta still running, 43 s (usually about 2–5 min for this size)
+OpenSTA: setup WS -54.0863 ns, hold WS 1.2189 ns, Fmax 9.61 MHz, OpenSTA total power 108000.0 µW (21831 ms)
+sta still running, 58 s (usually about 2–5 min for this size)
+ERROR: OpenSTA (post-route.nom_ff_n40C_5v50):
+OpenSTA crashed (wasm exception 97768392). Last output:
+@@SPEF
+Found 495 unannotated drivers.
+Found 0 partially unannotated drivers.
+@@SPEFEND
+@@TIMING
+@@MAX
+sta still running, 73 s (usually about 2–5 min for this size)
+OpenSTA: setup WS -3.5017 ns, hold WS 0.5839 ns, Fmax 18.69 MHz, OpenSTA total power 132000.0 µW (21814 ms)
+sta still running, 88 s (usually about 2–5 min for this size)
+OpenSTA: setup WS -48.4021 ns, hold WS 1.2131 ns, Fmax 10.16 MHz, OpenSTA total power 104000.0 µW (19511 ms)
+sta still running, 103 s (usually about 2–5 min for this size)
+sta still running, 118 s (usually about 2–5 min for this size)
+OpenSTA: setup WS 13.2416 ns, hold WS 0.3159 ns, Fmax 27.2 MHz, OpenSTA total power 169000.0 µW (20403 ms)
+ERROR: OpenSTA (post-route.max_tt_025C_5v00):
+OpenSTA crashed (wasm exception 98261312). Last output:
+@@SPEF
+Found 495 unannotated drivers.
+Found 0 partially unannotated drivers.
+@@SPEFEND
+@@TIMING
+@@MAX
+sta still running, 133 s (usually about 2–5 min for this size)
+sta still running, 148 s (usually about 2–5 min for this size)
+OpenSTA: setup WS -60.9072 ns, hold WS 1.2258 ns, Fmax 9.02 MHz, OpenSTA total power 113000.0 µW (21397 ms)
+sta still running, 163 s (usually about 2–5 min for this size)
+ERROR: OpenSTA (post-route.max_ff_n40C_5v50):
+OpenSTA crashed (wasm exception 98261600). Last output:
+@@SPEF
+Found 495 unannotated drivers.
+Found 0 partially unannotated drivers.
+@@SPEFEND
+@@TIMING
+@@MAX
+ERROR: Post-route STA failed. OpenSTA crashed (wasm exception 97768392). Last output:
+Signoff: skipped: needs Post-route STA
+Properties
+›
+Config
+Config format
+JSON
+YAML
+Tcl
+Export config
+Import config
+Top module
+Testbench
+(none)
+Optional stages
+CDC check (early)
+Formal verification
+Scan + ATPG (early)
+Gate-level simulation (early)
+Equivalence check (early)
+Compilers
+Lint engine
+Yosys
+Verilator (wasm)
+Simulation engine
+Icarus Verilog
+Python / cocotb (compatible subset, early)
+SystemVerilog / UVM (xezim)
+Verilator (C++ compiled in your browser)
+Formal depth (cycles, Yosys prove)
+Formal start state (Yosys prove)
+Unknown (design needs a reset)
+All zeros (no reset needed)
+Synthesis strategy
+AREA 0
+AREA 1
+AREA 2
+AREA 3
+AREA 4
+DELAY 0
+DELAY 1
+DELAY 2
+DELAY 3
+DELAY 4
+runner setting
+Physical engine
+Automatic (runner if connected)
+Runner (LibreLane)
+In browser: experimental
+Flow recipe
+Studio (fast)
+LibreLane Classic (closer to LibreLane)
+In-browser place and route
+OpenROAD (TritonRoute)
+graywolf + qrouter (old)
+Parasitic extractor
+OpenRCX (default)
+Magic
+Timing repair
+runner setting
+Allow routing congestion
+runner setting
+Design constraints
+Clock port
+Clock period (ns)
+runner setting
++ Add clock
+Clock uncertainty (ns)
+Input delay (ns)
+Output delay (ns)
+Output load (pF)
+Multi-corner
+runner setting
+Die width (um)
+runner setting
+Die height (um)
+runner setting
+Target density (%)
+runner setting
+Compute resources
+OpenROAD cores
+Auto
+1
+2
+4
+8
+Browser step time limit (s)
+Show the tool working (live)

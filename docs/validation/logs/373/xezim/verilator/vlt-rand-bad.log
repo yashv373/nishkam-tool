@@ -1,0 +1,5 @@
+R violations=1 all_kinds_seen=1
+[0] %Error: rand.sv:21: Assertion failed in tb.unnamedblk1: constraint violations
+%Error: benches/rand.sv:21: Verilog $stop
+Aborting...
+vlt rand-bad exit 1

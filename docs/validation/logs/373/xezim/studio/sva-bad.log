@@ -1,0 +1,7 @@
+=== xezim 0.11.5 ===
+git 20cdd4d9-dirty (2026-11-08T22:01:18-08:00)
+** Error: ack missing
+   Time: 25  Scope: tb
+R assertion_fired=1
+Simulation finished at time 70 ($finish called)
+The testbench reported 1 failing line: "** Error: ack missing" (output line 3)

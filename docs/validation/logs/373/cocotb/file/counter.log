@@ -1,0 +1,82 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798001307
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_counter.c01_counts_up (1/14)
+     0.00ns WARNING  py.warnings                        /foss/designs/nishkam_373/cocotb/test_counter.py:8: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+    45.00ns INFO     cocotb.counter                     q is 3
+    45.00ns INFO     cocotb.regression                  test_counter.c01_counts_up passed
+    45.00ns INFO     cocotb.regression                  running test_counter.c02_wrong_value (2/14)
+    70.00ns WARNING  .. c02_wrong_value.c02_wrong_value counter should be 9, got 1
+                                                        assert 1 == 9
+                                                         +  where 1 = int(LogicArray('0001', Range(3, 'downto', 0)))
+                                                         +    where LogicArray('0001', Range(3, 'downto', 0)) = LogicArrayObject(counter.q).value
+                                                         +      where LogicArrayObject(counter.q) = HierarchyObject(counter).q
+                                                        Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_counter.py", line 29, in c02_wrong_value
+                                                            assert int(dut.q.value) == 9, f"counter should be 9, got {int(dut.q.value)}"
+                                                        AssertionError: counter should be 9, got 1
+                                                        assert 1 == 9
+                                                         +  where 1 = int(LogicArray('0001', Range(3, 'downto', 0)))
+                                                         +    where LogicArray('0001', Range(3, 'downto', 0)) = LogicArrayObject(counter.q).value
+                                                         +      where LogicArrayObject(counter.q) = HierarchyObject(counter).q
+    70.00ns WARNING  cocotb.regression                  test_counter.c02_wrong_value failed
+    70.00ns INFO     cocotb.regression                  running test_counter.c03_test_timeout (3/14)
+   130.00ns WARNING  ..03_test_timeout.c03_test_timeout Traceback (most recent call last):
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/regression.py", line 378, in func
+                                                            await with_timeout(f(*args, **kwargs), timeout, self._test.timeout_unit)
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/_extended_awaitables.py", line 417, in with_timeout
+                                                            raise SimTimeoutError
+                                                        cocotb.triggers.SimTimeoutError
+   130.00ns WARNING  cocotb.regression                  test_counter.c03_test_timeout failed
+   130.00ns INFO     cocotb.regression                  running test_counter.c04_with_timeout (4/14)
+   185.00ns WARNING  ..04_with_timeout.c04_with_timeout Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_counter.py", line 41, in c04_with_timeout
+                                                            await with_timeout(ClockCycles(dut.clk, 100), 40, "ns")
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/_extended_awaitables.py", line 417, in with_timeout
+                                                            raise SimTimeoutError
+                                                        cocotb.triggers.SimTimeoutError
+   185.00ns WARNING  cocotb.regression                  test_counter.c04_with_timeout failed
+   185.00ns INFO     cocotb.regression                  running test_counter.c05_python_exception (5/14)
+   200.00ns WARNING  ..n_exception.c05_python_exception 'missing'
+                                                        Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_counter.py", line 48, in c05_python_exception
+                                                            table["missing"] += 1
+                                                            ~~~~~^^^^^^^^^^^
+                                                        KeyError: 'missing'
+   200.00ns WARNING  cocotb.regression                  test_counter.c05_python_exception failed
+   200.00ns INFO     cocotb.regression                  running test_counter.c06_edge_that_never_comes (6/14)
+   205.00ns WARNING  cocotb.regression                  test_counter.c06_edge_that_never_comes failed
+   205.00ns WARNING  cocotb.regression                  test_counter.c07_expected_failure failed: expected failure, but errored with unexpected type
+   205.00ns INFO     cocotb.regression                  skipping test_counter.c08_skipped (8/14)
+   205.00ns WARNING  cocotb.regression                  test_counter.c09_no_such_signal failed
+   205.00ns WARNING  cocotb.regression                  test_counter.c10_sim_time failed
+   205.00ns WARNING  cocotb.regression                  test_counter.c11_first_rising_edge failed
+   205.00ns WARNING  cocotb.regression                  test_counter.c12_unit_keyword failed
+   205.00ns WARNING  cocotb.regression                  test_counter.c13_expected_error failed: errored with unexpected type
+   205.00ns WARNING  cocotb.regression                  test_counter.c14_reset_forgotten failed
+   205.00ns INFO     cocotb.regression                  ************************************************************************************************
+                                                        ** TEST                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************
+                                                        ** test_counter.c01_counts_up               PASS          45.00           0.01       4599.80  **
+                                                        ** test_counter.c02_wrong_value             FAIL          25.00           0.01       4852.27  **
+                                                        ** test_counter.c03_test_timeout            FAIL          60.00           0.00      12592.36  **
+                                                        ** test_counter.c04_with_timeout            FAIL          55.00           0.00      11986.84  **
+                                                        ** test_counter.c05_python_exception        FAIL          15.00           0.00       3587.74  **
+                                                        ** test_counter.c06_edge_that_never_comes   FAIL           5.00           0.00      11035.43  **
+                                                        ** test_counter.c07_expected_failure        FAIL           0.00           0.00           nan  **
+                                                        ** test_counter.c08_skipped                 SKIP           0.00           0.00          -.--  **
+                                                        ** test_counter.c09_no_such_signal          FAIL           0.00           0.00           nan  **
+                                                        ** test_counter.c10_sim_time                FAIL           0.00           0.00           nan  **
+                                                        ** test_counter.c11_first_rising_edge       FAIL           0.00           0.00           nan  **
+                                                        ** test_counter.c12_unit_keyword            FAIL           0.00           0.00           nan  **
+                                                        ** test_counter.c13_expected_error          FAIL           0.00           0.00           nan  **
+                                                        ** test_counter.c14_reset_forgotten         FAIL           0.00           0.00           nan  **
+                                                        ************************************************************************************************
+                                                        ** TESTS=14 PASS=1 FAIL=12 SKIP=1                        205.00           0.09       2325.07  **
+                                                        ************************************************************************************************
+make[1]: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: /foss/designs/nishkam_373/cocotb/file/counter.xml] Error 12
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2

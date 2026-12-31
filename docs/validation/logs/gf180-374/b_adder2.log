@@ -1,0 +1,12 @@
+{"design":"adder2","die":[77.28,74.48],"place":{"violations":null,"drcTrajectory":[],"irDrop":null,"wirelengthUm":null,"vias":null,"instances":109,"ms":12931,"memMB":173,"top":"add","components":109,"die":"( 0 0 ) ( 154560 148960 )"},"route":{"violations":0,"drcTrajectory":[3,0],"irDrop":{"VDD":{"supplyV":5,"worstV":0.00108,"avgV":0.000524,"powerW":0.00252},"VSS":{"supplyV":0,"worstV":0.000649,"avgV":0.000454,"powerW":0.00252}},"wirelengthUm":1282,"vias":314,"instances":null,"ms":21064,"memMB":299,"top":"add"},"magicDrc":0,"drcInCells":0,"drcFromLayout":0,"lvs":true,"lvsDevices":[68,68],"lvsNets":[86,86],"preSetupWs":21.4085,"preHoldWs":0.079,"equiv":true,"equivRtl":true,"equivNegativeControlFails":true,"buffersBefore":1,"buffersAfter":34,"T":{"synth":9.8,"place":15.3,"cts":0,"route":21.7,"magic":6,"lvs":1.1,"sta":7.9}}
+FAIL Pre-PnR STA: setup + hold + check_setup + limits report, uncertainty in the SDC
+ok   Post-route STA: propagated clock + SPEF
+ok   TritonRoute final violations 0
+ok   OpenRCX wrote a SPEF with nets
+ok   PDNSim VDD worst IR drop 0.00108 V (supply 5 V, under 1%)
+ok   Magic DRC 0 (got 0, 0 inside library cells)
+ok   Netgen LVS match
+ok   post-PnR netlist (port/repair/CTS buffers) equivalent to the pre-PnR synthesized netlist (Yosys equiv_induct)
+ok   post-PnR netlist equivalent to the RTL (same proof)
+ok   negative control: the same proof fails when one gate is changed
+pnr-flow selftest FAILED

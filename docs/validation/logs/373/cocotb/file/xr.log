@@ -1,0 +1,73 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /usr/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798001379
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_xr.x01_int_of_x (1/7)
+     0.00ns WARNING  py.warnings                        /foss/designs/nishkam_373/cocotb/test_xr.py:9: DeprecationWarning: The 'units' argument has been renamed to 'unit'.
+                                                          cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())
+     5.00ns WARNING  ..b.Test x01_int_of_x.x01_int_of_x Can't convert LogicArray to int: it contains non-0/1 values
+                                                        Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_xr.py", line 16, in x01_int_of_x
+                                                            assert int(dut.r.value) == 0
+                                                                   ^^^^^^^^^^^^^^^^
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/types/_logic_array.py", line 787, in __int__
+                                                            return self.to_unsigned()
+                                                                   ^^^^^^^^^^^^^^^^^^
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/types/_logic_array.py", line 655, in to_unsigned
+                                                            return self._get_int()
+                                                                   ^^^^^^^^^^^^^^^
+                                                          File "/usr/local/lib/python3.12/dist-packages/cocotb/types/_logic_array.py", line 304, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+     5.00ns WARNING  cocotb.regression                  test_xr.x01_int_of_x failed
+     5.00ns INFO     cocotb.regression                  running test_xr.x02_x_is_not_zero (2/7)
+    10.00ns INFO     cocotb.regression                  test_xr.x02_x_is_not_zero passed
+    10.00ns INFO     cocotb.regression                  running test_xr.x03_x_in_message (3/7)
+    15.00ns WARNING  ..03_x_in_message.x03_x_in_message r is XXXX
+                                                        assert LogicArray('XXXX', Range(3, 'downto', 0)) == 0
+                                                         +  where LogicArray('XXXX', Range(3, 'downto', 0)) = LogicArrayObject(xr.r).value
+                                                         +    where LogicArrayObject(xr.r) = HierarchyObject(xr).r
+                                                        Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_xr.py", line 28, in x03_x_in_message
+                                                            assert dut.r.value == 0, f"r is {dut.r.value}"
+                                                        AssertionError: r is XXXX
+                                                        assert LogicArray('XXXX', Range(3, 'downto', 0)) == 0
+                                                         +  where LogicArray('XXXX', Range(3, 'downto', 0)) = LogicArrayObject(xr.r).value
+                                                         +    where LogicArrayObject(xr.r) = HierarchyObject(xr).r
+    15.00ns WARNING  cocotb.regression                  test_xr.x03_x_in_message failed
+    15.00ns INFO     cocotb.regression                  running test_xr.x04_str_of_x (4/7)
+    20.00ns INFO     cocotb.regression                  test_xr.x04_str_of_x passed
+    20.00ns INFO     cocotb.regression                  running test_xr.x05_partly_x (5/7)
+    25.00ns INFO     cocotb.regression                  test_xr.x05_partly_x passed
+    25.00ns INFO     cocotb.regression                  running test_xr.x06_after_load (6/7)
+    40.01ns INFO     cocotb.regression                  test_xr.x06_after_load passed
+    40.01ns INFO     cocotb.regression                  running test_xr.x07_value_in_message (7/7)
+    55.01ns WARNING  .._in_message.x07_value_in_message r is 1010
+                                                        assert LogicArray('1010', Range(3, 'downto', 0)) == 11
+                                                         +  where LogicArray('1010', Range(3, 'downto', 0)) = LogicArrayObject(xr.r).value
+                                                         +    where LogicArrayObject(xr.r) = HierarchyObject(xr).r
+                                                        Traceback (most recent call last):
+                                                          File "/foss/designs/nishkam_373/cocotb/test_xr.py", line 60, in x07_value_in_message
+                                                            assert dut.r.value == 11, f"r is {dut.r.value}"
+                                                        AssertionError: r is 1010
+                                                        assert LogicArray('1010', Range(3, 'downto', 0)) == 11
+                                                         +  where LogicArray('1010', Range(3, 'downto', 0)) = LogicArrayObject(xr.r).value
+                                                         +    where LogicArrayObject(xr.r) = HierarchyObject(xr).r
+    55.01ns WARNING  cocotb.regression                  test_xr.x07_value_in_message failed
+    55.01ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_xr.x01_int_of_x           FAIL           5.00           0.01        362.89  **
+                                                        ** test_xr.x02_x_is_not_zero      PASS           5.00           0.00       5645.09  **
+                                                        ** test_xr.x03_x_in_message       FAIL           5.00           0.00       1221.48  **
+                                                        ** test_xr.x04_str_of_x           PASS           5.00           0.00      11637.91  **
+                                                        ** test_xr.x05_partly_x           PASS           5.00           0.00       6506.83  **
+                                                        ** test_xr.x06_after_load         PASS          15.00           0.00      26512.67  **
+                                                        ** test_xr.x07_value_in_message   FAIL          15.00           0.00       4061.10  **
+                                                        **************************************************************************************
+                                                        ** TESTS=7 PASS=4 FAIL=3 SKIP=0                 55.01           0.07        846.23  **
+                                                        **************************************************************************************
+make[1]: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: /foss/designs/nishkam_373/cocotb/file/xr.xml] Error 3
+make: *** [/usr/local/lib/python3.12/dist-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2

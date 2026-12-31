@@ -1,0 +1,45 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798001292" />
+    <testcase name="c01_counts_up" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="16" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c02_wrong_value" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="25" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c03_test_timeout" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="32" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c04_with_timeout" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="38" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c05_python_exception" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="44" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c06_edge_that_never_comes" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="51" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c07_expected_failure" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="58" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c08_skipped" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="64" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c09_no_such_signal" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="69" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c10_sim_time" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="74" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c11_first_rising_edge" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="82" time="0.002994537353515625" sim_time_ns="0.0" ratio_time="0.0" />
+    <testcase name="c12_unit_keyword" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="90" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c13_expected_error" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="97" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="c14_reset_forgotten" classname="test_counter" file="/foss/designs/nishkam_373/cocotb/test_counter.py" lineno="102" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+  </testsuite>
+</testsuites>

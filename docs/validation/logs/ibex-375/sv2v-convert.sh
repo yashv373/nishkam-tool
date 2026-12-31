@@ -1,0 +1,3 @@
+$DL/sv2v/sv2v-Windows/sv2v.exe --define=SYNTHESIS --define=YOSYS --top=ibex_top -I$DL/ibex/vendor/lowrisc_ip/ip/prim/rtl -I$DL/ibex/vendor/lowrisc_ip/dv/sv/dv_utils -w ibex_small_sv2v.v \
+  src/ibex_pkg.sv src/ibex_cheriot_pkg.sv $DL/ibex/vendor/lowrisc_ip/ip/prim_generic/rtl/prim_ram_1p_pkg.sv $DL/ibex/vendor/lowrisc_ip/ip/prim/rtl/{prim_mubi_pkg,prim_secded_pkg,prim_util_pkg,prim_count_pkg,prim_cipher_pkg}.sv \
+  $(ls src/*.sv | grep -v _pkg.sv) $DL/ibex/vendor/lowrisc_ip/ip/prim_generic/rtl/{prim_buf,prim_flop}.sv $DL/ibex/vendor/lowrisc_ip/ip/prim/rtl/{prim_secded_inv_39_32_dec,prim_secded_inv_39_32_enc,prim_lfsr,prim_count,prim_mubi4_sender,prim_mubi4_sync,prim_sec_anchor_buf}.sv

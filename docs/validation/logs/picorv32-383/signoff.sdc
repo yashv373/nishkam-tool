@@ -1,0 +1,6 @@
+create_clock -name clk -period 66.667 [get_ports clk]
+set_input_delay 13.3334 -clock clk [lsearch -all -inline -not -exact [all_inputs] [get_ports clk]]
+set_output_delay 13.3334 -clock clk [all_outputs]
+set_load 0.05 [all_outputs]
+set_propagated_clock [all_clocks]
+set_clock_uncertainty 0.1 [all_clocks]

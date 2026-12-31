@@ -18,7 +18,7 @@ Two place-and-route flows exist in Studio:
 | Timing and power (section 4) | OpenSTA defec0b (3.1.0) | native `sta` 3.1.0 | full report text identical on 2 designs (and 4 more, section 33); with OpenRCX SPEF on tiny8, all 9 corners identical (sections 14, 15); with Magic SPEF on tiny8 (all register-bit nets now annotated, #215) and with a virtual clock on adder2, full text identical (section 4.1) | other designs with Magic SPEF (OpenRCX SPEF on afifo, afifo small and sha1 also gave 0 differing lines, section 25) |
 | OpenROAD place and route (section 8) | OpenROAD 61932e8 | native OpenROAD, same commit, 1 thread | same netlist; on tiny8 (native against browser) HPWL +1.2%, wire +0.1%, vias -0.6%, but 127 of 305 cells (41.6%) sit elsewhere and the router's first-iteration violations differ (33 against 50); both end at 0 violations; not bit-identical | large or hard designs; why cells move |
 | OpenROAD 6f3f28c, the current default (section 8.x, run in Node) | OpenROAD 6f3f28c | native OpenROAD built from 6f3f28c (first run without `-threads 1`; the 2026-11-10 re-run with `-threads 1` gave the same numbers) | placement and clock tree: every cell at the same spot, HPWL equal; routed wire +0.4%, vias -0.05% (browser against native); both end at 0 violations | other designs; in-page run. Native OpenRCX and timing on the native route: run 2026-11-23 on tiny8 at 24 ns, setup 11.6175 native against 11.6006 browser ns (close, routes differ), DRC 0, LVS match |
-| OpenROAD flow vs LibreLane (section 8B) | Studio recipe | LibreLane 3.0.2 | both clean (0 violations, 0 DRC tiles, LVS match), but cell count, clock buffers, wire length, vias and setup path time differ by 14% to 37%; not the same steps; numbers given as percentages | why LibreLane's wire is 29% longer |
+| OpenROAD flow vs LibreLane (section 8B) | Studio recipe | LibreLane 3.0.2 | both clean (0 violations, 0 DRC tiles, LVS match), but cell count, clock buffers, wire length, vias and setup path time differ by 14% to 37%; not the same steps; numbers given as percentages | why LibreLane's wire is 29% longer; re-run 2026-12-23 after the gf180 power-pin and cell-list fix (#374): tiny8 wire -33%, adder2 -33%, cpu4004 -27% against LibreLane, 0 violations, 0 DRC, LVS match |
 | graywolf + qrouter (section 6) | graywolf 33fbcaa, qrouter c8f1111 | same sources built natively | placement files identical; routed DEF differs in wire choices | clocked designs |
 | Formal equivalence (sections 7, 8) | section 7: native Yosys 0.64 in the container (not WebAssembly); section 8: YoWASP Yosys | RTL | netlists proven equal to the RTL (tiny8, adder2) | not a general proof |
 | Analog Lab features (section 18C) | ngspice-46 WASM: `.step`, diode/BJT/E parts, junction parasitics (ad/as/pd/ps) | native ngspice-46, same decks | `.step` R and temperature, diode clipper, BJT stage, E source, ring5 and OTA with parasitics: same numbers on both sides (the first five were rebuilt and re-run 2026-11-24 with decks and both logs kept in `logs/18c-2026-11-24/`; the old decks were lost, so the RC `.step` and diode temperature rows are new numbers, not matched to the old ones; for the parasitics rows only the browser script is kept); five starter circuits are examples, not compared | parasitic formula vs layout extraction, pnp/F/G/H, op table under `.step`, starter circuits, other browsers |
@@ -29,7 +29,9 @@ Two place-and-route flows exist in Studio:
 | Gate-level simulation, early (section 23, Node + one Edge page run on `counter10`) | Icarus 14.0 (devel) WebAssembly + stripped gf180 models | native Icarus 14.0 (devel) + the PDK's own models | all signals, all time steps identical on 3 designs and 6 cases; warnings (x to the end, runs of different length) are shown as warnings, not as a match (#243) | timing models, multi-clock, latches, Verilator on gates; the Studio stage is still early |
 | Equivalence check, early (section 24) | Yosys 0.68.1207 WebAssembly | native Yosys 0.64 (two model sources) and EQY | same verdicts on 18 cases (section 24); no changed netlist is reported proven; a match with init values or with an output that can be x after reset is shown as "bounded" with the reason (#244); tiny8 (236 cells) proven in the browser and native | designs larger than tiny8, latches, multiple clocks, differences beyond 40 cycles, EQY setup not tuned |
 | OpenSTA + OpenROAD on sha1 (6.8k cells) and a two-clock FIFO (2.9k cells) (section 25, Node only, 14 GB heap) | OpenSTA defec0b, OpenROAD 6f3f28c | native sta 3.1.0, native OpenROAD 6f3f28c | 0 differing STA lines (sha1 2026-11-21; afifo re-run 2026-11-24 after the clock-group fix: 21,286 lines in 2 reports); both route to 0 violations; placement differs (49% of cells elsewhere on afifo, 60% on sha1), HPWL native -0.30% (afifo) and +0.27% (sha1) against browser | native DRC/LVS, why placement differs, an in-page run (the default heap ran out on sha1 in Node) |
-| Scan + ATPG, early (section 27) | Yosys 0.68.1207 + `dft-core.js` + Quaigh 0.0.6 (WASM) | native Quaigh 0.0.6 + native Difetto (`difetto.so` + `nl2bench` 0.13.0 on gf180mcuD, immutable flake ref) | Studio Quaigh vs native Quaigh on the same `.bench`: faults, coverage and grading on one fixed fault list agree on all 6 designs, pattern counts equal or close (2026-11-29, Node); flop counts match Difetto on all 6; the scan chain is now exercised: every Quaigh pattern is applied through the chain of the emitted `scan.v` (0 mismatches on all 6); Edge run of Run All on `counter` and `c17` passes; chain order vs Difetto NOT compared (Difetto's chain is stitched in OpenROAD, not run); the Studio chain test button did not return in Edge within 5 minutes (open); one fault on `acc` graded differently (not explained) | silicon/gf180 cell coverage in Studio, chain order vs Difetto, full LibreLane `DifettoPNR`/`BoundaryScan`/`DifettoTest`, SAT-ATPG path beyond these 6 small designs, multi-clock/negedge/large designs, Chrome/Firefox/Safari |
+| Python tests, cocotb-compatible subset, early (section 22) | own scheduler in Pyodide + Icarus WebAssembly | cocotb 2.0.1 + native Icarus 14.0 (devel) | same verdict and simulated time on 31 tests over 3 small designs, after fixing 12 verdict differences (2026-12-23); message texts differ | everything those tests do not use; undriven inputs; cocotb 1.x; the practice problems on real cocotb |
+| SystemVerilog / UVM simulation, early (section 34) | xezim 20cdd4d WebAssembly + UVM 1.2 | Verilator 5.046 and Icarus 14.0 (devel) | same verdict and values for classes, `randomize()` with constraints, one concurrent assertion (Verilator) and X values (Icarus) on small benches; coverage and the UVM test were **not** confirmed (Verilator ignores the bins and reads 0 from the adder); a correct bench with an unsolvable `randomize()` is shown as failed | UVM, coverage, most of SystemVerilog, waveforms, large designs |
+| Scan + ATPG, early (section 27) | Yosys 0.68.1207 + `dft-core.js` + Quaigh 0.0.6 (WASM) | native Quaigh 0.0.6 + native Difetto (`difetto.so` + `nl2bench` 0.13.0 on gf180mcuD, immutable flake ref) | Studio Quaigh vs native Quaigh on the same `.bench`: faults, coverage and grading on one fixed fault list agree on all 6 designs, pattern counts equal or close (2026-11-29, Node); flop counts match Difetto on all 6; the scan chain is now exercised: every Quaigh pattern is applied through the chain of the emitted `scan.v` (0 mismatches on all 6); Edge run of Run All on `counter` and `c17` passes; chain order vs Difetto NOT compared (Difetto's chain is stitched in OpenROAD, not run); the Studio chain test passes in Edge on `counter` and `acc` and fails on a chain with one flop skipped (2026-12-23); one fault on `acc` graded differently (not explained) | silicon/gf180 cell coverage in Studio, chain order vs Difetto, full LibreLane `DifettoPNR`/`BoundaryScan`/`DifettoTest`, SAT-ATPG path beyond these 6 small designs, multi-clock/negedge/large designs, Chrome/Firefox/Safari |
 | SkyWater `sky130A` digital flow (`sky130_fd_sc_hd`, section 28; Node + Edge) | Studio browser stack (`@yowasp/yosys` 0.68.1207, Icarus `a275a9a`, OpenROAD `6f3f28c-viz`, OpenSTA `defec0b`, Magic `bed8d4f`, Netgen `3cb047b`) + open_pdks `7b70722` | native LibreLane 3.0.2 Classic in `hpretl/iic-osic-tools:chipathon26` (`tiny8`, `counter10`) + native KLayout 0.30.8 DRC | 0 TritonRoute DRC, 0 Magic DRC, Netgen LVS match, LEC proven, GLS 0 mismatches (`shreg4`, `counter10`), 9-corner STA run (`nom/min/max` × `ss/tt/ff`), setup order ss < tt < ff shown with 3 corners printed for `tiny8` and `counter10` (tiny8 corner tables and run logs stored 2026-11-24 in `logs/pdk-flow-2026-11-24/` and `logs/pdk-native-2026-11-24/`; counter10 and shreg4 logs are not stored); on `tiny8` `nom_tt_025C_1v80` setup slack is 12.100 ns (Studio) / 11.847 ns (LibreLane Classic, re-run 2026-11-24) vs 12.265 ns native; native KLayout `sky130A_mr.drc` on the browser GDS: 0 on `counter10` and `tiny8` (an earlier `tiny8` layout had 3 `nsdm.1`/`psdm.1` implant flags, so it depends on the layout); Edge `counter` passes all 13 stages with KLayout 3D (11 layers) and cell delay lookup; an Edge `counter10` run with 18 stage chips passed is also shown (13 chips by default, 18 with the five optional stages ticked; section 28) | large designs (>500 cells), macros, SRAM, multi-clock, native-vs-browser STA on identical SPEF/netlist, analog `sky130A` SPICE in Analog Lab, Chrome/Firefox/Safari |
 | IHP `ihp-sg13g2` digital flow (`sg13g2_stdcell`, section 29; Node + Edge) | same Studio browser stack + IHP-Open-PDK `be443da` | native LibreLane 3.0.2 Classic in `hpretl/iic-osic-tools:chipathon26` (`tiny8`, `counter10`) + native KLayout 0.30.8 DRC (`ihp-sg13g2.drc`, 581 rules) | 0 TritonRoute DRC, 0 Magic DRC (after adding `sg13g2_decap_8`/`4` fillers like LibreLane), **0 native KLayout DRC violations** on browser GDS (`shreg4`, `counter10`, `tiny8`), Netgen LVS match, LEC proven, GLS 0 mismatches, 3-corner STA run (`nom_slow/typ/fast`), slow < typ < fast setup shown for `counter10` (tiny8 corner tables, run logs and the native `config.json` stored 2026-11-24 in `logs/pdk-flow-2026-11-24/` and `logs/pdk-native-2026-11-24/`; counter10 and shreg4 logs are not stored); on `tiny8` the Studio recipe lands at 11,274 µm wire / 2,477 vias / 14.321 ns setup / 0.187 ns hold, the LibreLane Classic recipe at 10,194 µm / 2,245 vias / 13.699 ns (re-run 2026-11-24), and native at 9,414 µm / 2,263 vias / 13.415 ns / 0.302 ns hold; the 0 KLayout DRC is on the Studio-recipe GDS only (not run on the Classic GDS); Edge `counter` passes all 13 stages with KLayout 3D (13 layers); an Edge `counter10` run with 18 stage chips passed is also shown (13 chips by default, 18 with the five optional stages ticked; section 29) | **analog SPICE (blocked: IHP models need OpenVAF/OSDI dynamic libs, unsupported in `ngspice-46.wasm`)**, large designs, macros, multi-clock, Chrome/Firefox/Safari |
 | Tiny Tapeout Explorer 3D view (section 12) | TT Explorer 59a43fb (upstream binary) | KLayout shape counts on the same GDS | via and Metal5 counts equal on 4 designs; for tiny8 a kept KLayout script and log (`logs/sec12-2026-11-24/`, 2026-11-24) match Studio's own 2D GDS parser (not the explorer) on all 23 layer/datatype pairs that hold shapes; the explorer itself was not re-counted, the other three rest on the lost 2026-10-25 run | other layers one to one (the explorer cuts polygons into rectangles, so its counts are higher) |
@@ -39,8 +41,13 @@ Two place-and-route flows exist in Studio:
 | Cell delay lookup (section 16) | liberty parse + OpenSTA interpolation in JS | native `sta` 3.1.0 | 64 delays + 64 slews equal to 4 digits; one post-route path row differs | clicking a row in the Timing tab |
 | Verilator simulation (section 17, Node only) | verilator-wasm 5.051 + clang WASM | native Verilator 5.046 | VCD byte-identical for a C++ and an SV testbench (tiny8) | other designs, DPI, large designs, an in-page VCD comparison |
 | Parasitic extraction, Magic vs KLayout-PEX (section 19) | not compared (both native) | each other | coupling caps close (-2.4%); totals differ (-22%) | nothing claimed |
-| LibreLane Classic recipe, early, opt-in (section 26) | LibreLane 3.0.2 Tcl in OpenROAD 6f3f28c WASM | native LibreLane 3.0.2 Classic (OpenROAD `26Q1-1024-gdcf36133a`) | adder2: cells and area equal, wire -1.0%; tiny8 with the nine-corner option (not the default), re-measured after #213: cells +0.3%, area +0.08%, wire +2.7%, vias +0.3%, nom_tt setup -0.5% / hold +1.9% (OpenRCX + sta 3.1.0); the default single-corner tiny8 was last measured at -11.3% wire, before the legaliser fix; `repair_design` inserts 24 buffers vs 23, and the logs show the native 61932e8 and 6f3f28c binaries also insert 24 on the browser's DEF while LibreLane's own binary inserts 23 | more designs, multi-clock, macros, signoff vs LibreLane's own |
+| LibreLane Classic recipe, early, opt-in (section 26) | LibreLane 3.0.2 Tcl in OpenROAD 6f3f28c WASM | native LibreLane 3.0.2 Classic (OpenROAD `26Q1-1024-gdcf36133a`) | adder2: cells and area equal, wire -1.0%; tiny8 with the nine-corner option (not the default), re-measured after #213: cells +0.3%, area +0.08%, wire +2.7%, vias +0.3%, nom_tt setup -0.5% / hold +1.9% (OpenRCX + sta 3.1.0); the default single-corner tiny8 is at -2.1% wire (2026-11-24); `repair_design` inserts 24 buffers vs 23, and the logs show the native 61932e8 and 6f3f28c binaries also insert 24 on the browser's DEF while LibreLane's own binary inserts 23; cpu4004 from LibreLane's DEF (2026-12-23): wire -5.2%, vias -4.5%; from RTL wire is -29% (tiny8) and -26% (cpu4004) | more designs, multi-clock, macros, signoff vs LibreLane's own |
 | Threaded OpenROAD, early (section 30) | OpenROAD 6f3f28c-mt (pthreads) | single-thread browser build 6f3f28c-viz | identical DEFs (sha256) at 1, 4, 8 threads on tiny8 and rmult16 | Firefox, Safari, >1,500 cells, low-memory machines |
+| Ibex RTL conversion, sv2v (section 35) | sv2v v0.0.13 | the original SystemVerilog in Verilator 5.046 | same output hashes over 200,000 random-instruction cycles; formal equivalence incomplete (163 points not proven) | timing closure; signoff against native tools (run in Edge to signoff, DRC 0, LVS match, slow corner fails timing) |
+| IR drop on the same layout (section 36) | OpenSTA defec0b + PDNSim in OpenROAD 6f3f28c | LibreLane 3.0.2 IR drop step run with OpenROAD `26Q2-254-g61932e897` | same worst and average IR drop on both power nets, three PDKs, small layouts | the `26Q1` OpenROAD that a normal LibreLane run uses; the number against silicon |
+| PicoRV32 from the same netlist (section 37) | Studio, LibreLane Classic recipe | LibreLane 3.0.2 (OpenROAD `26Q1-1024-gdcf36133a`) | both DRC 0 and LVS match; wire length and vias close; setup slack and buffers differ | signoff from the same RTL in LibreLane (its run failed in routing) |
+| Timing repair, one corner per timing library (section 38) | OpenROAD 6f3f28c with the LibreLane 3.0.2 scripts | LibreLane 3.0.2, and native OpenROAD 6f3f28c | same files as the same OpenROAD build on three small designs; PicoRV32 worst corner setup slack 23.40 ns against 22.87 ns, typical corner 31.03 against 35.08 (differs) | same layout or slack as LibreLane; repair within twice its time (not met) |
+| Processor table on the landing page (section 39) | Studio, LibreLane Classic recipe, six RISC-V cores | PicoRV32 only (sections 37, 38) | DRC 0 and LVS match on all six; Ibex misses its 50 ns clock; all six have slew and capacitance violations | LibreLane for FemtoRV32 Quark, SERV, Ibex, CV32E40P, TinyQV; max clock by a run at that clock; power with a workload; silicon |
 
 **Scope.** Validated: single-clock digital designs on gf180mcuD (7-track cells), up to 48 flip-flops, 50% density, one corner (tt, 25 C, 5.00 V; multi-corner STA is in section 15); STA and place and route on two bigger gf180 designs, one with two clocks (section 25); small single-clock digital designs (tiny8 and smaller) on sky130A and ihp-sg13g2 (sections 28, 29; no analog on IHP); plus 13 small analog decks on gf180mcuD (sections 18 and 18B, incl. ss/ff on the 5T OTA and a -40 to 125 C sweep). LVS was compared with native Netgen on old-flow tiny8 (3,100 devices, 1,537 nets), on the OpenROAD-flow tiny8 layout with tap cells (3,148 devices, 1,558 nets, match) and on old-flow rmult20 (17,885 devices, 10,145 against 9,067 nets, both say mismatch); see section 2. Most runs were made in Node with the same WebAssembly files the page loads; where a real browser page was used, the section says so (section 8 browser run, a few checks in 12 and 13, all 8 Lab decks in Edge in section 18B, and single Edge page runs in sections 10, 18C, 23, 24, 25, 27, 28, 29 and 30).
 
@@ -240,7 +247,7 @@ Log excerpt (rendered from `logs/drc.txt`):
 
 **Test design:** shreg4 and an 8-bit counter (cnt8), clock 10 ns, input/output delay 2 ns, load 0.05 pF.
 
-**Our flow:** OpenSTA commit defec0b (3.1.0) built to WebAssembly, the commit bundled in the container's OpenROAD (`web/vendor/opensta/defec0b/SOURCE.md`). Liberty is the unmodified gf180mcu tt 25C 5V file. Also `node web/studio/engines/opensta.selftest.mjs`.
+**Our flow:** OpenSTA commit defec0b (3.1.0) built to WebAssembly, the commit bundled in the container's OpenROAD (`web/vendor/opensta/defec0b-eh/SOURCE.md`). Liberty is the unmodified gf180mcu tt 25C 5V file. Also `node web/studio/engines/opensta.selftest.mjs`.
 
 **Traditional flow:** `/foss/tools/openroad/bin/sta` (3.1.0) in the container, run by the same script (2026-10-18).
 
@@ -620,16 +627,69 @@ CTS golden (LibreLane tiny8 placed DEF, `cts.selftest.mjs`), regenerated with na
 Reading: with the native binary built from the same commit, the Node (WebAssembly) placement and clock tree put every cell at the same spot as native, with HPWL equal to 0.1 um, and routing is within 0.4% in wire length. The difference between native 61932e8 and native 6f3f28c (8584 vs 8044) is the upstream commit change. Why the 61932e8 WebAssembly build moved 41.6% of the cells away from the native 61932e8 build while the 6f3f28c one does not was not found. Router violation counts per iteration differ (cause not found; the native `-threads 1` re-run above gives the same numbers as the first native run, so the native thread count is not it) but both end at 0. This is now held to the same bar as the older build (about 1%, not bit-identical), and met more tightly for placement.
 Also not covered: the unresolved `_Unwind_GetIP` symbol (never reached in these runs), Firefox/Safari, designs other than tiny8, the old build is no longer the browser default.
 
+### Re-run 2026-12-23: p-well pin, late cells and do-not-use list (issue #374)
+
+Three gf180 differences from LibreLane, taken from the container's own files (`libs.tech/librelane/config.tcl`, `drc_exclude.cells`, `scripts/openroad/common/io.tcl`):
+
+1. **`VPW` was not tied.** LibreLane: `STD_CELL_POWER_PINS "VDD VNW"`, `STD_CELL_GROUND_PINS "VSS VPW"`. Studio tied `VDD`, `VNW`, `VSS` only.
+2. **Cells added after the power grid were tied to nothing.** Buffers, clock buffers and fill cells are created after `global_connect`. LibreLane connects again every time it writes a database (`write_views`: "Setting global connections for newly added cells"). Studio did not. On tiny8's routed DEF, 372 of 726 instances were on `VDD` and `VSS` (`logs/gf180-374/def-pg-count.py`, output `def-pg-count.txt`). LVS did not see this (it takes power from the geometry), but PDNSim did: the missing cells drew no current.
+3. **Synthesis used `mux2_1`.** LibreLane excludes `drc_exclude.cells` (`mux2_1`, `oai33_2`) at synthesis as well as place and route. Studio excluded them in place and route only; Yosys could still use them (tiny8: 42 `mux2_1`).
+
+All three are fixed for gf180mcuD. On the routed DEF of tiny8, adder2 and cpu4004 every instance that has a `VDD`, `VSS`, `VNW` or `VPW` pin is now on it (`filltie` and `endcap` have only `VDD` and `VSS`), and the final netlists hold no `mux2_1` or `oai33_2`, as LibreLane's own final netlists hold none.
+
+**Setup.** `pnr-flow.selftest.mjs` in Node, OpenROAD `6f3f28c-viz`, single corner, 24 ns, density 50%, dies 135.52 x 133.28 (tiny8), 77.28 x 74.48 (adder2), 215 x 215 um (cpu4004, the Studio 4004-style core, new here). "Before" is commit 15256f8 run the same day; "power only" is the new code on the old netlist, so it isolates items 1 and 2. LibreLane 3.0.2 Classic in `gf180` (`parity/librelane.mjs`, job folders under `/foss/designs/nishkam_374`, numbers in `logs/gf180-374/*.librelaneref.json`). Another container was using the PC, so no run time is compared.
+
+| tiny8 | Before | Power only | After | LibreLane |
+|---|---|---|---|---|
+| Cells from synthesis / in the final netlist | 236 / 278 | 236 / 278 | 251 / 293 | 287 / 352 |
+| `mux2_1` in the netlist | 42 | 42 | 0 | 0 |
+| Routed wire (um) / vias | 10,099 / 1,866 | 10,099 / 1,866 | 10,431 / 1,942 | 15,669 / 2,546 |
+| TritonRoute / Magic DRC | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Netgen LVS (devices, nets) | match 278, 298 | match 278, 298 | match 293, 313 | 0 errors |
+| Post-route setup / hold slack (ns) | 11.159 / 0.781 | 11.159 / 0.781 | 10.618 / 0.780 | 9.615 / 0.665 |
+| PDNSim total power (mW) | 4.93 | 7.16 | 7.29 | - |
+| IR drop `VDD` average / worst (mV) | 0.488 / 2.53 | 0.654 / 2.46 | 0.662 / 1.07 | not compared |
+| IR drop `VSS` average / worst (mV) | 0.457 / 1.05 | 0.618 / 1.16 | 0.642 / 1.66 | not compared |
+
+| adder2 (no clock) | Before | Power only | After | LibreLane |
+|---|---|---|---|---|
+| Cells in the final netlist | 68 | 68 | 68 | 78 |
+| Routed wire (um) / vias | 1,282 / 314 | 1,282 / 314 | 1,282 / 314 | 1,903 / 395 |
+| TritonRoute / Magic DRC / LVS | 0 / 0 / match | 0 / 0 / match | 0 / 0 / match | 0 / 0 / 0 errors |
+| PDNSim total power (mW) | 1.42 | 2.52 | 2.52 | - |
+| IR drop `VDD` average / worst (mV) | 0.299 / 0.561 | 0.524 / 1.08 | 0.524 / 1.08 | not compared |
+
+| cpu4004 | Before | Power only | After | LibreLane |
+|---|---|---|---|---|
+| Cells from synthesis / in the final netlist | 971 / 1,052 | 971 / 1,052 | 987 / 1,067 | 1,066 / 1,240 |
+| Routed wire (um) / vias | 41,213 / 7,627 | 41,213 / 7,627 | 41,877 / 7,490 | 57,337 / 9,301 |
+| TritonRoute / Magic DRC / LVS | 0 / 0 / match | 0 / 0 / match | 0 / 0 / match | 0 / 0 / 0 errors |
+| Post-route setup / hold slack (ns) | 6.829 / 0.829 | 6.829 / 0.829 | 6.791 / 0.831 | 7.323 / 0.672 |
+| PDNSim total power (mW) | 16.0 | 21.0 | 21.6 | - |
+
+LibreLane stops on cpu4004 at its Yosys check (64 "used but has no driver" reports on bit-select writes); its run here has `ERROR_ON_SYNTH_CHECKS: false`, nothing else changed.
+
+What this says.
+- The power connections change no placement or routing: wire and vias are identical on all three designs, and so are the slacks of the two that have a clock. They change the IR-drop report. PDNSim's total power was too low (tiny8 4.93 to 7.16 mW) and so was the average drop; the worst drop moved both ways (tiny8 `VDD` 2.53 to 2.46 mV with the fix alone, `VSS` 1.05 to 1.16 mV). Treat earlier gf180 IR-drop and PDNSim power numbers (section 8.y and the Studio report before this date) as out of date. The IR-drop figures here are also affected by how PDNSim models cell pins with stubs (#377, section 29): on `counter10` the worst drop may be understated by about 40%; `tiny8` and `cpu4004` were not re-checked. (The IR figures in these three tables were computed without the SDC and SPEF; section 36 has what Studio does now and the LibreLane comparison.)
+- The do-not-use list costs tiny8 15 cells, 3% wire and 0.54 ns of setup slack. That is a worse layout by these numbers, and it is what LibreLane's cell list gives. cpu4004: +16 cells, +1.6% wire, -0.04 ns setup, 1.8% fewer vias.
+- The netlist equivalence proofs inside `pnr-flow.selftest.mjs` (after place and route against synthesis and RTL) and their negative control pass on all three designs after the change.
+- The slack columns are not like for like: the browser and LibreLane use different SDC (clock uncertainty, derate) and LibreLane's number is its own report.
+- `adder2` fails one check of `pnr-flow.selftest.mjs` before and after ("Pre-PnR STA ... uncertainty in the SDC"): the check expects a clock and adder2 has none. Not changed here.
+
+**Not validated here.** A native count of the `VPW` connections (the count is from the DEF); LibreLane's IR-drop report against ours; `sky130A` and `ihp-sg13g2`, which have the same late-cell gap (on their `counter10` routed DEF, 88 of 1,429 and 30 of 466 instances are on the power net) and were deliberately not changed: their DEF, netlist, SPICE and LVS report from `pdk-flow.selftest.mjs` are byte-identical before and after, and the GDS differs in 40 bytes (timestamps). Numbers in sections that synthesise gf180 designs (7, 23, 24, 32, 33) were measured with the old cell list and were not re-run. Studio's gate-level simulation, LEC and multi-corner STA were run after the change on one design only (`counter10`, `pdk-flow.selftest.mjs gf180mcuD`: GLS 0 mismatches, LEC proven, DRC 0, LVS match, 9 corners). No new screenshots. `sky130A` and `ihp-sg13g2` got the same power connections afterwards (#377, sections 28 and 29). That removed the per-PDK flag; on gf180 `counter10` the routed DEF, netlist, SPICE and LVS report are byte-identical before and after (`logs/pg-377/`). LibreLane's IR-drop step was compared later, in section 36.
+
 **NOT validated in section 8.**
 - Bit-identical results to native OpenROAD (61932e8: they are not, table A; 6f3f28c on tiny8: placement and clock tree are, routing is not).
 - For 8.x: designs other than tiny8, adder2, and any run in a page (all 8.x and 8.y numbers are Node). Native extraction and timing on the native route: done for tiny8 at 24 ns (above); the slack differs by 0.017 ns because the routes differ.
 - Why LibreLane's wire is 29% longer than ours on the same netlist.
 - Magic extraction against OpenRCX; other corners (ss, ff).
 - Large or hard designs. Both designs are tiny, at 50% density with a relaxed 24 ns clock (setup slack above 9 ns). Congestion, tight timing and the browser memory limit are not tested on anything bigger.
-- gf180 setup details not changed because they would move the numbers of sections 8 and 26 (reviewed in #207): the power grid connects only `VSS` (`power.vssPins`), not the p-well pin `VPW`, so the well is not tied in placement; and `dontUse` is the scan-flop list only and does not apply the `mux2_1` / `oai33_2` exclude list that LibreLane's gf180 setup uses. Both were already in the 18fd9d4 worker. Not measured: how much each changes placement, DRC or timing. Tracked in `docs/ROADMAP.md` (Physical design).
+- The two gf180 setup differences noted in the #207 review (`VPW` not tied, `mux2_1` / `oai33_2` allowed) were fixed on 2026-12-23 (#374, above); the tables of this section dated before that were measured without the fix.
 - Firefox and Safari. Power. adder2 timing. A side-by-side native layout picture (there is none for 8, 8.x, 8.y or 8.z; only single-pane Studio screenshots of the 250 um run). The clock tree natively on this exact run. Studio's floorplan DEF against native `initialize_floorplan`.
 
 ## 8.y OpenRCX parasitics and PDNSim IR drop (2026-10-25, #65, #68)
+
+**IR drop figures here were computed without the timing constraints and the SPEF; Studio now reads both and takes cell power from another engine, so its figures today are different (section 36).**
 
 **How ours was built.** The 6f3f28c wasm of section 8.x with two more modules switched on (`rcx`, `psm`; patch `tools/openroad-pnr/openroad-6f3f28c-rcx-psm.patch`, recipe in `web/vendor/openroad-pnr/6f3f28c/SOURCE.md`). Studio runs them in the route step of `engines/pnr.worker.js`: `set_extraction_rules_file` (the PDK's own `rules.openrcx.gf180mcuD.nom`, the file LibreLane uses for nom; vendored in `web/vendor/gf180mcu/rcx-pdk-7b70722/`, sha256-checked), `extract_parasitics`, `write_spef`; then `set_pdnsim_net_voltage` (5 V read from the liberty, 0 V for VSS) and `analyze_power_grid` for VDD and VSS. Post-route STA reads that SPEF.
 
@@ -649,6 +709,8 @@ Also not covered: the unresolved `_Unwind_GetIP` symbol (never reached in these 
 In the Studio flow (a 170 um die, which is not one of the dies in the table above and was not compared with native) the Reports card shows worst 0.593 mV on VDD (0.012% of 5 V). Post-route setup/hold slack on tiny8 moved from 11.527 / 0.913 ns (Magic SPEF, section 8.x) to 11.706 / 0.876 ns (OpenRCX SPEF, ORFS typ rules at the time). The 11.6088 ns above (PDK nom rules) is a different rules file, and the two were not run on the same die in this section; the setup number depends on rules, die and netlist.
 
 **NOT validated.** The PDK-nom re-run kept only the native log (`logs/or-native-6f3f28c/rcx-pdk-nom/nat.log`, `post.tcl`): the browser output, the SPEF diff, the capacitance sum and the Studio 170 um die number were not saved. One design (tiny8), one corner (typical), one rules file (the PDK nom file). The IR numbers use default switching activity, not real activity, and the power grid is our own pdngen script, not LibreLane's. We compared against native OpenROAD, not against Magic, a signoff extractor, or silicon. OpenRCX against Magic extraction was not compared net by net. No IR heat map yet (follow-up).
+
+**Note added 2026-12-23 (#377).** PDNSim joins all rectangles of a gf180 cell supply pin through 1 mOhm links, which can bypass the rail inside the cell (section 29). A match with native PDNSim in this section does not test that, because both use the same code.
 
 ## 8.z Timing repair after the clock tree (2026-10-25, #70)
 
@@ -920,7 +982,7 @@ The one difference in the abc rows: PDR may pick another valid counterexample (h
 - **Post-route STA** (stage after Routing): the netlist after the clock tree (OpenROAD TritonCTS), `set_propagated_clock`, and the SPEF written by OpenRCX during Routing.
 Each run prints setup and hold (`report_checks -path_delay max` and `min`), `check_setup -verbose`, and `report_check_types -max_slew -max_capacitance -max_fanout -violators`. The Timing tab shows both and a table that compares them. The "difference" column is post minus pre, computed by the page from OpenSTA's numbers.
 
-**Our flow.** OpenSTA defec0b built to WebAssembly (`web/vendor/opensta/defec0b/SOURCE.md`), the same engine as section 4. Netlists and SPEF come from `node web/studio/engines/pnr-flow.selftest.mjs tiny8` (Yosys 0.68.1207, OpenROAD 6f3f28c place, CTS, route, OpenRCX), with `OUT=<dir>` to keep the files. The script text OpenSTA runs is `script()` in `web/studio/engines/opensta.worker.js`.
+**Our flow.** OpenSTA defec0b built to WebAssembly (`web/vendor/opensta/defec0b-eh/SOURCE.md`), the same engine as section 4. Netlists and SPEF come from `node web/studio/engines/pnr-flow.selftest.mjs tiny8` (Yosys 0.68.1207, OpenROAD 6f3f28c place, CTS, route, OpenRCX), with `OUT=<dir>` to keep the files. The script text OpenSTA runs is `script()` in `web/studio/engines/opensta.worker.js`.
 
 **Traditional flow.** Container `gf180` (image `hpretl/iic-osic-tools:chipathon26`), native `/foss/tools/openroad/bin/sta`, version 3.1.0. The same Tcl script (generated from `script()`), the same three input files (synthesized netlist, post-CTS netlist, OpenRCX SPEF), the same SDC, and the container's `gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00.lib`. Command: `sta -no_splash -exit pre.tcl` and `post.tcl`. Both run only the STA step on the same inputs, so this checks the STA engine and our script, not the place-and-route steps (those are sections 8 to 8.z).
 
@@ -1333,11 +1395,48 @@ The "rule off" rows check that the function matches, with the structural rule sw
 - Native Yosys was not run for this check. The page itself was not clicked through for this rule.
 - Only the four adder problems and the cases above were tested.
 
-## 22. Python tests in Studio: cocotb-compatible subset (early, issue #67) - NOT YET VALIDATED
+## 22. Python tests in Studio: cocotb-compatible subset (early, issues #67, #373)
 
-Studio can run `test_*.py` files with a small cocotb-compatible subset: our own scheduler in Pyodide (`web/vendor/pyodide/314.0.8/`) drives Icarus (`web/vendor/icarus/a275a9a/`) through a generated Verilog harness. It is not cocotb. No claim is made that it behaves like real cocotb. Supported so far: `cocotb.test`, `Timer`, `RisingEdge`, `FallingEdge`, `ClockCycles`, `Clock` (via `start_soon`), `dut.x.value` read and write, `assert`. Writes take effect at once (real cocotb applies them in a later phase). Values with x or z read as `None`.
+**Claimed (narrow):** on the 31 tests below, over 3 small designs, Studio's subset and real cocotb 2.0.1 with Icarus give the same verdict (pass, fail or skip) and the same simulated time for each test, with each test run in its own simulation (2026-12-23). These are the same tests that were used to find and fix the differences: no separate set of tests was held back. It is not cocotb, and nothing is claimed for anything these tests do not use.
 
-Not validated: no side-by-side run against real cocotb with Icarus in the gf180 container has been done yet. That comparison (same tests, same pass/fail and failure messages, screenshots, numbers table) will be added here before any validation claim is made. Only the built-in selftest (`node web/studio/engines/cocotb.selftest.mjs`: one passing, one failing test) has run.
+Studio's subset: our own scheduler in Pyodide (`web/vendor/pyodide/314.0.8/`) drives Icarus (`web/vendor/icarus/a275a9a/`) through a generated Verilog harness. Features: `cocotb.test` (`skip`, `expect_fail`, `expect_error`, `timeout_time`), `Timer`, `RisingEdge`, `FallingEdge`, `Edge`, `ReadOnly`, `ClockCycles`, `First`, `Combine`, `Event`, `with_timeout`, `Clock` (via `start_soon`), `get_sim_time`, `dut.x.value` read and write, `assert`.
+
+**Designs and tests** (`docs/validation/cocotb-subset/`): `counter.v` + `test_counter.py` (14: pass, wrong value, two kinds of timeout, Python exception, a wait that never ends, expected failure and error, skip, missing signal, clock phase, `unit=`, missing reset), `dff.v` + `test_dff.py` (10: order of reads and writes around an edge, `ReadOnly`, `Timer`, `First`, a monitor task, `RisingEdge` on a bus), `xr.v` + `test_xr.py` (7: X values).
+
+**Our flow.** `node docs/validation/cocotb-subset/run-ours.mjs > ours.json` runs the same worker code the browser runs, Icarus 14.0 (devel) WebAssembly. `test_dff.py` was also run in Edge 159 with "Run cocotb tests" (5 pass, 5 fail, as native).
+
+**Traditional flow.** Container `gf180` (image `hpretl/iic-osic-tools:chipathon26`), cocotb 2.0.1 as installed in the image, Icarus Verilog 14.0 (devel, s20251012-145-g9b0d46b4-dirty). `bash run-real.sh <dir>` calls cocotb's `Makefile.sim` with `SIM=icarus`; each test runs in its own simulation (`COCOTB_TEST_FILTER`), then each file in one go. Designs set `` `timescale 1ns/1ps ``. `python compare.py <dir>` makes the table. Result files: `logs/373/cocotb/`, comparisons `logs/373/compare-before.txt` and `compare-after.txt`.
+
+![Studio console and cocotb on the same test_dff.py](img/22-cocotb-side-by-side.png)
+
+The picture is text from the two outputs laid side by side by `cocotb-subset/edge-shot.cjs`, not a screen capture of both tools.
+
+| | Same verdict | Differs | Same simulated time |
+|---|---|---|---|
+| Before the fixes | 19 of 31 | 12 | 4 of 31 |
+| After the fixes | 31 of 31 | 0 | 31 of 31 |
+
+**What was wrong on our side and is fixed (`cocotb-shim.js`, `cocotb.worker.js`).** Several of these let a wrong design or test pass:
+- A test waiting for a signal that never changed, when nothing else was running, was reported **passed**.
+- `timeout_time` on `cocotb.test` was ignored, so a test that should time out **passed**. `expect_error` was ignored too.
+- `ReadOnly` did not wait for the clocked updates, so it read the old value.
+- The clock's first rising edge came half a period late (cocotb: time 0), and a first look at a low signal counted as a falling edge.
+- Writing during `ReadOnly` and `RisingEdge` on a bus were allowed; cocotb refuses both.
+- X values read as `None`; now they print as bits and `int()` raises `ValueError`. Values print as bit strings, as in cocotb.
+- `unit=` (cocotb 2.x spelling) raised `TypeError`.
+
+The practice problems graded with this subset still pass their own test (`node web/cocotb-problems.selftest.mjs`).
+
+**Still different (seen).**
+- Failure messages: the exception type is the same except for the never-ending wait (ours `RuntimeError`, cocotb `SimFailure Simulator shut down prematurely`). Texts differ: cocotb adds pytest's rewritten assertion detail ("assert 1 == 9 + where ..."), its `SimTimeoutError` has no text, and `AttributeError` is worded differently.
+- Studio starts a fresh simulation for every test. cocotb runs a file in one simulation: after the never-ending wait stopped the simulator, every later test of `test_counter.py` that was not skipped failed there.
+- Naming a skipped test to cocotb runs it, so the skip row is compared with the whole-file run.
+
+**NOT validated**
+- Anything not in these tests: more than one clock, buses over 32 bits, signed values, hierarchy access (`dut.u1.x`), arrays, `Combine`, `Event` and an explicit `Join` (not compared at all), `.integer`, `.binstr` and `.signed_integer` on values, signal values carried from one test to the next, `Lock`, `Queue`, coroutine cancellation, log output, random seeds.
+- An input the test never drives: cocotb leaves it `z`; Studio's harness leaves a register that reads `x`. Not compared.
+- `Clock.start(start_high=False)` is ignored by Studio (the clock starts high).
+- Other cocotb versions (1.x), other simulators, large designs, speed. The practice problems were not run on real cocotb.
 
 ## 23. Gate-level simulation in Studio (early, issue #188, rechecked in #243)
 
@@ -1521,7 +1620,7 @@ Reproduce: `docs/validation/lec-compare.mjs` (build, compare), `lec-compare.sh`,
 
 The die is the Synthesis area divided by 0.4, rounded to the grid; density 50%, as in section 8. Input and output delay are 20% of the first clock's period, load 0.05 pF. These designs only test the tools: sha1 misses its 20 ns clock by far (pre-route setup slack -64 ns) and nothing here says a design is good.
 
-**Our flow.** `node docs/validation/pnr-more.mjs run <afifo|sha1> <outdir>`, run from a folder with `@yowasp/yosys@0.68.1207`: the same workers as the page (Yosys 0.68.1207 synthesis, OpenROAD 6f3f28c place, clock tree and TritonRoute from `web/vendor/openroad-pnr/6f3f28c/`, OpenSTA defec0b from `web/vendor/opensta/defec0b/`), no timing repair, one corner (tt, 25 C, 5 V). `NODE_OPTIONS=--max-old-space-size=14000` was needed (the default heap ran out on sha1; no page was tried on these two sizes). STA is run twice: before layout on the Synthesis netlist, and after routing on the clock-tree netlist with the OpenRCX SPEF. The second clock goes through the worker's `extraSdc` option.
+**Our flow.** `node docs/validation/pnr-more.mjs run <afifo|sha1> <outdir>`, run from a folder with `@yowasp/yosys@0.68.1207`: the same workers as the page (Yosys 0.68.1207 synthesis, OpenROAD 6f3f28c place, clock tree and TritonRoute from `web/vendor/openroad-pnr/6f3f28c/`, OpenSTA defec0b from `web/vendor/opensta/defec0b-eh/`), no timing repair, one corner (tt, 25 C, 5 V). `NODE_OPTIONS=--max-old-space-size=14000` was needed (the default heap ran out on sha1; no page was tried on these two sizes). STA is run twice: before layout on the Synthesis netlist, and after routing on the clock-tree netlist with the OpenRCX SPEF. The second clock goes through the worker's `extraSdc` option.
 
 **Traditional flow.** Image `or-native-61:6f3f28c` (OpenROAD 26Q4-1108-g6f3f28cc85, built as in section 8.x), `openroad -threads 1 -exit` on the browser's own `place.tcl`, `cts.tcl`, `route.tcl` and the same Synthesis netlist, each step reading its own native output (`docs/validation/pnr-more.sh`). STA: native `sta` 3.1.0 in container `gf180v` (the `gf180` container would not start, port 8080 in use) on the same Tcl, the Synthesis netlist (before layout), and the browser's clock-tree netlist and SPEF (after routing), so only the timer differs.
 
@@ -1575,7 +1674,7 @@ STA with two clocks: both timers print identical reports, including the paths th
 
 ## 26. LibreLane Classic recipe in the browser (issue #196)
 
-Status: early. Measured on two small designs; the recipe is an opt-in switch (Properties, Flow recipe), not the default. Claim made here: with LibreLane's own OpenROAD scripts, Studio's place and route lands within 0 to 3% of native LibreLane on cell count, cell area, hold and (adder2) setup slack, but its routed wire was 6 to 11% shorter before the legaliser fix described at the end of this section (see the end of this section: after the legaliser fix and the #213 corner-order fix, re-run on 2026-11-24, tiny8 routed wire is -2.1% with the default single corner, +2.7% with the nine-corner option, and -11.3% with the old legaliser; adder2 was -1.0% and was not re-run). Not "matches LibreLane".
+Status: early. Measured on two small designs (a third, cpu4004, on 2026-12-23: from LibreLane's own DEF its routed wire is -5.2% and vias -4.5%, outside the 0 to 3% below); the recipe is an opt-in switch (Properties, Flow recipe), not the default. Claim made here: with LibreLane's own OpenROAD scripts, Studio's place and route lands within 0 to 3% of native LibreLane on cell count, cell area, hold and (adder2) setup slack, but its routed wire was 6 to 11% shorter before the legaliser fix described at the end of this section (see the end of this section: after the legaliser fix and the #213 corner-order fix, re-run on 2026-11-24, tiny8 routed wire is -2.1% with the default single corner, +2.7% with the nine-corner option, and -11.3% with the old legaliser; adder2 was -1.0% and was not re-run). Not "matches LibreLane".
 
 **Setup.** Designs: tiny8 (135.52 x 133.28 um, 24 ns, density 50) and adder2 (77.28 x 74.48 um, no clock). Native: LibreLane 3.0.2 Classic in the container `hpretl/iic-osic-tools:chipathon26` (`web/studio/engines/parity/librelane.mjs <design> <W> <H> 50 <out> ref`, job folders `parity_tiny8ref`, `parity_adder2ref`), one job at a time. Note on the native OpenROAD binary: `/foss/tools/bin/librelane` is a wrapper that prepends `/foss/tools/openroad-librelane/bin` to `PATH`, so native LibreLane runs **OpenROAD `26Q1-1024-gdcf36133a`** (not the newer `/foss/tools/openroad/bin/openroad` = `26Q2-254-g61932e897` on the default shell `PATH`); Yosys is 0.64. Browser: Studio's OpenROAD wasm, `web/vendor/openroad-pnr/6f3f28c-viz/` (commit `26Q4-1108-g6f3f28cc85`; also `61932e8` for comparison), running LibreLane 3.0.2's own Tcl, copied unchanged into `web/vendor/librelane-scripts/3.0.2/` (edits listed in its SOURCE.md), in LibreLane's Classic order, one fresh OpenROAD per step with an ODB checkpoint after each (`engines/librelane-flow.js`). Cell LEF, GDS and SPICE are the container's full 229-cell files. The browser run starts from LibreLane's own pre-global-placement DEF and SDC of the native run so that only the later steps differ (`START_DEF=... SDC=... node web/studio/engines/librelane-flow.selftest.mjs <design>`); starting from our own floorplan, tap cells and power grid on LibreLane's netlist gives the identical global-placement HPWL (6445 um), so those three match. Per-step numbers come from ONE script, `engines/librelane-metrics.tcl`, run inside the browser OpenROAD and (through LibreLane's own `io.tcl`) in the container on each step's saved ODB. Wire and vias are the detailed router's own log lines.
 
@@ -1599,9 +1698,9 @@ Status: early. Measured on two small designs; the recipe is an opt-in switch (Pr
 - wasm = native on both commits, single corner, bare `buffer_ports` on LibreLane's post-GPL DEF: native 6f3f28c picks buf_1 like the 6f3f28c wasm; native 61932e8 picks dlyd_1 like the 61932e8 wasm. Match.
 - Native 61932e8, real LibreLane step 32 Tcl and env on its ODB: dlyb_1. It stays dlyb_1 with an empty dont_use list or the original SDC. It flips to dlyd_1 with one corner of tt or ss, and stays dlyb_1 with one corner of ff. With all nine corners it picks dlyb_1 only when `max_ff_n40C_5v50` (the first corner native Tcl's `array names` yields; the wasm's Tcl yielded a different order, see the #213 note below) is defined first; defined `nom_tt` first it picks dlyd_1.
 - Native 6f3f28c picks buf_1 with ff, tt and ss corners alike. So on our shipped build the corner list cannot reproduce LibreLane's pick. The 61932e8 wasm with the nine corners picked dlyd_1 and overflowed (DPL-0038); why it differs from native 61932e8 there is not found.
-- `pinBuffer` (default on in the recipe): the resizer's do-not-use list gets buf_1 and the other delay cells, so it picks dlyb_1. This is an emulation of a difference we could not remove, not LibreLane's configuration. Switch off with `pinBuffer: false`. `pnrCorners: true` loads LibreLane's nine corners (slow, about 60 s per step).
+- `pinBuffer` (default on when this was measured; still on since issue #379, see section 38): the resizer's do-not-use list gets buf_1 and the other delay cells, so it picks dlyb_1. This is an emulation of a difference we could not remove, not LibreLane's configuration. Switch off with `pinBuffer: false`. `pnrCorners: true` loads LibreLane's nine corners (slow, about 60 s per step).
 
-**Not validated.** More than two designs; designs with macros, several clocks or above about 500 cells; the 61932e8 wasm as a default; multi-corner repair (LibreLane repairs against nine corners, we against tt; native finds more slew violations, which is a likely part of the wire gap); OpenROAD thread count (one thread here); that the 9 clock buffers and hold are equal for the right reason; Magic DRC and Netgen LVS on the recipe are checked only on tiny8 and counter10 (DRC 0, LVS match, not compared with LibreLane's own signoff); LibreLane's KLayout DRC; the post-global-route repair steps (off in LibreLane's defaults, available here with `postGrt: true`, not run); the Studio default recipe is unchanged and unchanged by this section.
+**Not validated.** More than three designs; designs with macros, several clocks or above about 1,200 cells; the 61932e8 wasm as a default; multi-corner repair (LibreLane repairs against nine corners, we against tt; native finds more slew violations, which is a likely part of the wire gap); OpenROAD thread count (one thread here); that the 9 clock buffers and hold are equal for the right reason; Magic DRC and Netgen LVS on the recipe are checked only on tiny8 and counter10 (DRC 0, LVS match, not compared with LibreLane's own signoff); LibreLane's KLayout DRC; the post-global-route repair steps (off in LibreLane's defaults, available here with `postGrt: true`, not run); the Studio default recipe is unchanged and unchanged by this section.
 
 **With all nine corners (`pnrCorners: true`, pinBuffer on), same start and SDC.** tiny8: `repair_design` now finds 8 slew violations (native 8, before 1) in 13 nets (native 13) and inserts 27 buffers (native 23). 356 cells (native 352, +1.1%), area 10,706 (+0.9%), HPWL after legalisation 11,119 (native 11,889, -6.5%), HPWL after CTS 13,361 (-4.0%), global-route wire 23,511 (-3.5%), detailed-route wire 14,745 vs 15,669 (-5.9%, was -11.3%), vias 2,529 vs 2,546 (-0.7%), DRC 0. adder2: unchanged (78 cells, wire 1,794, vias 382; the small design finds no extra violation). The slacks printed by the corner run (tiny8 setup 3.0, hold 0.30 ns) are the worst over all nine corners, so they are not comparable with native's nom_tt numbers above and are not used. Time: about 60 s per step instead of 7 to 20 s (the three libertys are parsed nine times in every step), 776 s for tiny8 in total against 205 s. Mark: the wire gap narrows from -11% to -6% but does not reach 2%, so `pnrCorners` stays off by default and the recipe keeps `pinBuffer`.
 
@@ -1663,6 +1762,39 @@ What changed against the text above. (1) The default single-corner run had never
 
 **What is NOT validated in this re-run.** Final post-route slack of the default and the old-legaliser settings (no OpenRCX and `sta` pass was run on them); per-step native numbers (taken from the earlier run, which the new native run repeats at the end); designs other than tiny8 (adder2 was not re-run); more than one run of the default setting (the other two settings repeat the numbers of earlier runs, the default has no earlier run to compare to); why the one buffer is extra (the trace above).
 
+**Re-run 2026-12-23 after the gf180 setup fix (issue #374, section 8).** Two starts, same settings as above (default single corner, `pinBuffer` on).
+
+From LibreLane's own pre-global-placement DEF (skips our synthesis and power grid, so the fix should not move it): tiny8 wire 15,333 um, 2,539 vias, DRC 0, the same as the 2026-11-24 table; adder2 1,884 um, 386 vias, as before. cpu4004 (new): 1,220 cells against 1,240 (-1.6%), wire 54,342 against 57,337 um (-5.2%), vias 8,884 against 9,301 (-4.5%), DRC 0.
+
+From RTL, through Studio's own synthesis, floorplan and power grid (not measured in this section before):
+
+| From RTL | Before (15256f8) | After | LibreLane |
+|---|---|---|---|
+| tiny8 cells after CTS / area (um2) | 278 / 9,456.9 | 293 / 9,557.9 | 352 / 10,613.8 |
+| tiny8 routed wire (um) / vias | 10,542 / 1,901 | 11,064 / 1,972 | 15,669 / 2,546 |
+| adder2 cells / area (um2) | 68 / 1,859.3 | 68 / 1,859.3 | 78 / 1,984.5 |
+| adder2 routed wire (um) / vias | 1,524 / 296 | 1,524 / 296 | 1,903 / 395 |
+| cpu4004 cells after CTS / area (um2) | 1,056 / 27,444 | 1,067 / 27,396 | 1,240 / - |
+| cpu4004 routed wire (um) / vias | 42,327 / 7,513 | 42,237 / 7,464 | 57,337 / 9,301 |
+| DRC (TritonRoute) | 0 | 0 | 0 |
+
+So the recipe's closeness to LibreLane in this section holds only from LibreLane's floorplan and netlist. From RTL the gap is 29% in wire on tiny8 (was 33%) and 26% on cpu4004; LibreLane also synthesises more cells (different Yosys version and script), which is a likely part of it, not measured. Magic DRC and LVS were not run on the recipe layouts.
+
+**The 27 against 23 buffers of tiny8.** 27 was the nine-corner run before the corner-order fix (#213). Now: default single corner 24 buffers in 10 nets (8 slew violations natively, 1 here); nine corners 24 buffers in 13 nets after 8 slew violations and 1 resize (re-run 2026-12-23, 353 cells); LibreLane 23 buffers in 13 nets. Inputs compared, step by step:
+
+| Input to `repair_design` | Browser against LibreLane |
+|---|---|
+| Netlist, die, placement | the same DEF (LibreLane's own) |
+| SDC | the same file |
+| Liberty (tt), tech LEF, cell LEF | identical (md5) to the container's |
+| Wire RC | both from the tech LEF (`LAYERS_RC` unset on both) |
+| Slew / cap margin, max transition / cap / fanout | 20% / 20%, 3 ns / 0.2 pF / 10 on both |
+| Do-not-use list | LibreLane: `drc_exclude.cells`; browser: the same plus the `pinBuffer` list (on purpose, see above) |
+| Corners loaded | LibreLane: 9; browser default: 1 (`pnrCorners` gives 9) |
+| OpenROAD | `26Q1-1024-gdcf36133a` against `26Q4-1108-g6f3f28cc85` |
+
+The one buffer that remains with nine corners is the OpenROAD version, not our inputs: native `6f3f28cc85` gives 24 on the same DEF (trace above). The slew limit there is 2.400 ns = 3 ns max transition less the 20% margin; the newer build reports 2.419 ns on the reset-tree driver and splits the net, LibreLane's build reports no violation. Which upstream commit changed this was not established. Nothing on our side to fix; stopping here.
+
 ## 27. Scan + ATPG in Studio (early, issue #10)
 
 Re-run 2026-11-29 (issue #242), after a review that tried to prove the first draft wrong. Scripts, designs and raw outputs: `docs/validation/dft/`. Raw logs of this pass: `docs/validation/logs/dft-242/`.
@@ -1687,7 +1819,26 @@ Six open designs in `docs/validation/dft/designs/` (licences in `LICENSES.md`): 
 - `@yowasp/yosys@0.68.1207`; Quaigh 0.0.6 (`web/vendor/quaigh/0.0.6/SOURCE.md`, upstream commit `5b47ca63608d516efc3f225758635df689be70c5`, `quaigh.wasm` sha256 `ae9be04aad0bf8c2e75ecf75a44d6474e6c7b606252281ac0f9bae1c8494f601`). **The wasm build patches the vendored Kissat crate and sets `congruence=0`** (congruence closure crashed on wasm32, #194), plus two other patches listed in SOURCE.md (`tools/quaigh-wasm/build.sh`). Native Quaigh uses the stock SAT settings, so the SAT search and the patterns can differ.
 - Set-up: `npm i @yowasp/yosys@0.68.1207 pyodide` in the directory you run from (the scripts resolve packages from the current directory), then `node <repo>/web/studio/engines/atpg.selftest.mjs`, `node <repo>/docs/validation/dft/run-browser.mjs` (log `run-browser.txt`; one warm-up run first so the one-time Yosys start is not in the times), `node <repo>/docs/validation/dft/run-browser-on-difetto-bench.mjs` (log `run-browser-on-difetto-bench.txt`). Node v26.7.0.
 - **Edge (Microsoft Edge 158.0.4370.45, headless, Playwright, 1440x900, 2026-11-29):** `logs/dft-242/edge-run.mjs` opens `studio.html?mock` with a seeded project, clicks Run All with Scan + ATPG ticked. `counter` and `c17` reach "Scan + ATPG (early) passed"; `counter` logs "Chain check: 6 patterns applied through scan.v, 0 mismatches" and shows 32 of 32 faults; `c17` has no flops and no chain check. Results: `logs/dft-242/edge-run-counter.json`, `edge-run-counter-c17.json`. Console: only the expected localhost CORS and RUM rejections.
-- **Finding (not fixed):** the "Run chain test (early)" button on `counter` did not return a result within 5 minutes in Edge (three tries). No "could not run" message and no Pyodide or Icarus log line reached the page console. Not yet told apart: a slow first Pyodide download from the CDN, or a real hang in `engines/cocotb.js`. The Node selftest (`atpg.selftest.mjs`) runs the same chain test and passes.
+- **Finding of 2026-11-29, explained on 2026-12-23 (issue #373):** "Run chain test (early)" on `counter` seemed to return nothing within 5 minutes. **The test was not hanging.** Run All was still going when the button was clicked; Run All then moved to other tabs, the probe read only the visible page (`innerText`), and the result sat in the hidden DFT tab. Reproduced on a fresh server with the same method (no visible result after 200 s; the worker had not been stopped by its 120 s limit, so it had already answered), then the same click read from the DFT tab: passed in 5.6 s.
+
+**Chain test in Edge after the fix (2026-12-23, Edge 159.0.4402.72 headless).** Script `dft/chain-edge.cjs`, log `logs/373/chain-edge.txt`. The four chain cases were run again after the simulator harness changes of section 22; the stuck-worker case was run before them (the time limit code did not change).
+
+| Case | Result | Time |
+|---|---|---|
+| `counter` (4 flops), clicked while Run All was still going | passed, and the line also appears in the Console | 7.0 s |
+| `acc` (3 flops), same | passed | 7.5 s |
+| `counter`, `scan.v` changed on its way to the worker so one flop is skipped in the chain | failed: `pattern 1: output q is wrong` | 0.3 s |
+| `acc`, same change | failed (message in the log) | 0.3 s |
+| a test with `while True: pass` (a stuck worker) | stopped with a plain message after the 120 s limit | 120.6 s |
+
+![counter chain test passed](img/27-chain-counter-pass.png)
+![counter chain test with a broken chain](img/27-chain-counter-broken.png)
+![stuck Python test stopped](img/27-chain-stuck.png)
+![acc chain test passed](img/27-chain-acc-pass.png)
+![acc chain test with a broken chain](img/27-chain-acc-broken.png)
+![scan shift waveform of the counter chain test](img/27-chain-counter-wave.png)
+
+Fixed along the way: the result is now also written to the Console; a chain test ending during Run All no longer clears Run All's busy mark; the time-limit message now talks about Python tests (the old one pointed at a time limit in Properties that does not apply to them); Stop on a run still waiting its turn answers at once (1.0 s in Edge) without stopping the other run. A second, real bug was found while looking: **two Python test runs at the same time (chain test and "Run cocotb tests") shared one "current test" in the worker and reported wrong results** (in Node, a set of three tests that passes alone reported three failures). `engines/cocotb.js`, which every caller goes through, now runs them one after the other (same two runs in Edge: pass x3, then fail x3, as expected). The chain test runs on Studio's cocotb-compatible subset (section 22), not on real cocotb.
 
 ### How the traditional flow was installed and run
 
@@ -1745,11 +1896,10 @@ Why Difetto's own coverage is below 100%: nl2bench 0.13.0 adds two constant gate
 
 - **Chain length and order against Difetto:** its chain was not stitched (needs OpenROAD and placement). Only flop counts are compared.
 - **`scan.v` against the RTL, formally:** the `scan_en=0` proof covers the in-memory scanned netlist. The shipped `scan.v` is checked by applying Quaigh's patterns through it (a simulation, not a proof).
-- **The chain test on a real simulator for most designs:** cocotb on Icarus runs only for `counter` (selftest); the other five designs are checked by `scanApply` in JavaScript.
+- **The chain test on a real simulator for most designs:** Studio's cocotb-compatible subset on Icarus (WASM) runs only for `counter` (selftest and Edge) and `acc` (Edge); the other four designs are checked by `scanApply` in JavaScript. Real cocotb was not used.
 - **Fault coverage on gf180 cells or post-PnR netlists** in Studio; Studio uses simple gates.
 - **LibreLane Difetto flows (`DifettoPNR`, `DifettoATPG`, `DifettoTest`), `BoundaryScan`, placement-ordered chains.**
 - **Larger designs** (largest 15 flops), multi-clock, negative-edge (refused), latches, memories; async resets are turned into logic by `async2sync`.
-- **Chain test in the browser:** the Edge run of the Studio chain test (cocotb subset) did not finish within 5 minutes on `counter` (see Browser section); cause open.
 - **Browsers:** Node and Edge (one version, headless) only in this pass. The one-fault difference on `acc` is not explained. The fault-simulation numbers come from our own small simulator, not a signed-off tool.
 
 ## 28. SkyWater sky130A digital flow in Studio (issue #208)
@@ -1819,7 +1969,7 @@ This picture is the 4-bit `counter` run (13 stage chips). The later `counter10` 
 | Post-route hold WNS (`nom_tt_025C_1v80`) | 0.394 ns | 0.395 ns (was 0.394) | 0.357 ns | **close** (+0.037 / +0.038 ns) |
 | Setup at `nom_ss_100C_1v60` | 7.791 ns | not run (`MC=0`) | 8.847 ns | **differs** (-1.06 ns; different synthesized netlist and single-corner repair) |
 | Setup at `nom_ff_n40C_1v95` | 13.627 ns | not run (`MC=0`) | 13.604 ns | **close** (+0.02 ns) |
-| PDNSim worst IR drop (`VPWR`, 1.8 V) | 0.299 mV (0.017%) | 0.385 mV (0.021%; was 0.520) | not extracted | sanity checked |
+| PDNSim worst IR drop (`VPWR`, 1.8 V; re-run for section 36) | 0.429 mV | 0.353 mV | 0.483 mV (its own layout, default SDC) | **differs** (other layout; same layout matches, section 36) |
 | Total power (`nom_tt_025C_1v80`) | 388 µW | 379 µW (was 383) | 622 µW | **differs** (default activity + different buffer count) |
 
 **Table 28B. Additional `sky130A` designs (Browser Studio recipe vs Native LibreLane where run).**
@@ -1830,14 +1980,46 @@ This picture is the 4-bit `counter` run (13 stage chips). The later `counter10` 
 | `shreg4` (`60×60`, 20 ns) | 4 / 105.1 µm² | 0 mismatch / proven | 187 µm / 62 | 0 / 0 | Match (`140/140`, `75/75`) | 15.057 / 0.257 ns (9 corners run; per-corner numbers not listed) | not run |
 | `adder2` (`65×65`, comb) | 38 / 347.8 µm² | n/a / proven | 810 µm / 359 | 0 / 0 | Match (`388/388`, `212/212`) | pre-STA 10.195 / 7.959 ns (no clock) | not run |
 
-**In-browser run (Microsoft Edge 1440×900 & 1280×800, Playwright on `studio.html?mock`):** `#top` stays single-line with 0 horizontal overflow (`#pdk` width 132 px); switching to `sky130A` disables `graywolf + qrouter` and updates Reports/Timing copy; `counter` (`80×80`, 20 ns) passed all 13 stages (`DRC 0`, `LVS MATCH 212/212`, `VPWR` worst IR drop 0.020 mV), KLayout 3D loaded 11 layers, Cell delay lookup loaded `tt_025C_1v80`/`ss_100C_1v60`/`ff_n40C_1v95`, with 0 Studio console or page errors.
+**In-browser run (Microsoft Edge 1440×900 & 1280×800, Playwright on `studio.html?mock`):** `#top` stays single-line with 0 horizontal overflow (`#pdk` width 132 px); switching to `sky130A` disables `graywolf + qrouter` and updates Reports/Timing copy; `counter` (`80×80`, 20 ns) passed all 13 stages (`DRC 0`, `LVS MATCH 212/212`, `VPWR` worst IR drop 0.020 mV, out of date, see the 2026-12-23 re-run below), KLayout 3D loaded 11 layers, Cell delay lookup loaded `tt_025C_1v80`/`ss_100C_1v60`/`ff_n40C_1v95`, with 0 Studio console or page errors.
 
 **Re-run, 2026-11-24 (#217, items 4 and 5; logs in `logs/pdk-flow-2026-11-24/` and `logs/pdk-native-2026-11-24/sky130A/`).** Browser side: `node web/studio/engines/pdk-flow.selftest.mjs sky130A tiny8` (Studio recipe) and `RECIPE=librelane MC=0 node web/studio/engines/pdk-flow.selftest.mjs sky130A tiny8` (Classic), Node, engines as listed above, output saved in `sky130A-tiny8-studio.txt` and `sky130A-tiny8-librelane.txt` (both end in `pdk-flow selftest PASS`). Native side: `node docs/validation/pdk-native.mjs sky130A <outdir>` in container `gf180` (LibreLane 3.0.2, image `hpretl/iic-osic-tools:chipathon26`), 154 s; the saved `config.json`, `flow.log`, final `metrics.json` (all nine corners: `nom`, `min`, `max` times `tt`, `ss`, `ff`) and the pre- and post-route STA summaries (`12-openroad-staprepnr.summary.rpt`, `55-openroad-stapostpnr.summary.rpt`) are in `logs/pdk-native-2026-11-24/sky130A/`. The native run reproduced every number in Table 28A (471 cells, 4,460.5 um2, wire 8,581 um, 2,421 vias, setup 12.265 ns, hold 0.357 ns at `nom_tt_025C_1v80`, worst setup 8.765 ns at `max_ss_100C_1v60`, power 622 uW, DRC 0, LVS 0). The native per-corner table (setup ws, hold ws, ns): `nom_tt` 12.265 / 0.357, `nom_ss` 8.847 / 0.975, `nom_ff` 13.604 / 0.115, `min_tt` 12.311 / 0.355, `min_ss` 8.935 / 0.973, `min_ff` 13.636 / 0.114, `max_tt` 12.222 / 0.359, `max_ss` 8.765 / 0.979, `max_ff` 13.573 / 0.117. The browser Studio recipe's nine corners printed `ss = 7.7909 < tt = 12.0999 < ff = 13.6268` (setup at the `nom` RC corner of each process, `nom_ss` / `nom_tt` / `nom_ff`: `pdk-flow.selftest.mjs` prints those three; until 2026-11-24 the table above called two of them `max_ss` and `min_ff` and compared them with those native corners, which was wrong); no per-corner hold table is stored for the browser, and the browser's corner numbers are not compared with native per corner here (different synthesized netlists, see the table). Changes against the text before this re-run: Classic wire 6,922 to 6,915 um, vias 1,972 to 1,959, setup 11.843 to 11.847 ns, power 383 to 379 uW, IR drop 0.520 to 0.385 mV; the Studio recipe's Netgen device and net count is 3,242 and 1,696 (the text said 3,274 and 1,712; not explained, LVS still matches). The Classic recipe's step metrics at the clock-tree step show 264 instances and 3,405.8 um2; the 3,415.8 um2 quoted in Table 28A was not seen again (the number may be from a later step, not checked).
+
+### Re-run 2026-12-23: power and ground on late cells (issue #377)
+
+**IR drop figures here were computed without the timing constraints and the SPEF; Studio now reads both and takes cell power from another engine, so its figures today are different (section 36).**
+
+The gap #374 fixed for gf180 was also here: buffers, clock buffers and fill cells created after `global_connect` (the tap and endcap cells are placed before it and were connected) were on no power net in the DEF, so PDNSim gave them no current. LVS takes power from the geometry and did not see it. The flag that limited the fix to gf180 (`reconnectPg`) is gone: all three PDKs now run `global_connect` again before each DEF write.
+
+**Pins and cell lists against LibreLane.** `libs.tech/librelane/config.tcl`: `STD_CELL_POWER_PINS "VPWR VPB"`, `STD_CELL_GROUND_PINS "VGND VNB"`, the same as Studio's. The vendored `no_synth.cells` and `drc_exclude.cells` are byte-identical (md5) to the container's; no difference.
+
+**How.** Browser flow: `OUT=<dir> node web/studio/engines/pdk-flow.selftest.mjs <pdk> <design>` (Node, engines as listed above, default dies, 20 ns, density 50%), run on commit d0c8b48 ("before") and on the fix ("after"); Classic: `RECIPE=librelane MC=0`. Instances are counted on the routed DEF by `logs/pg-377/def-pg-count.py` (output `def-pg-count.txt`). The fixed DEFs list the pins as wildcards (`( * VDD )`, every instance), which the script and the selftest count as all instances; the rise in PDNSim power is the supporting evidence that the cells now draw current. Run outputs are `logs/pg-377/before_*.log` and `after_*.log`. The selftest now fails if a routed-DEF instance is missing from the primary power or ground net. Traditional flow: LibreLane 3.0.2's own files in container `gf180` (image `hpretl/iic-osic-tools:chipathon26`), read only; LibreLane itself was not re-run.
+
+| sky130A | `counter10` before | `counter10` after | `tiny8` before | `tiny8` after |
+|---|---|---|---|---|
+| Instances on `VPWR` and `VGND` | 88 / 1,429 | 1,429 / 1,429 | 341 / 2,485 | 2,485 / 2,485 |
+| Instances on `VPB` and `VNB` (of those with the pin) | 31 / 1,372 | 1,372 / 1,372 | 222 / 2,366 | 2,366 / 2,366 |
+| Routed wire (um) / vias | 884 / 296 | 884 / 296 | 7,027 / 1,980 | 7,027 / 1,980 |
+| Setup / hold slack, `nom_tt` (ns) | 14.902 / 0.385 | 14.902 / 0.385 | 12.100 / 0.394 | 12.100 / 0.394 |
+| TritonRoute / Magic DRC / LVS | 0 / 0 / match | 0 / 0 / match | 0 / 0 / match | 0 / 0 / match |
+| PDNSim total power (mW) | 0.047 | 0.092 | 0.357 | 0.530 |
+| IR drop `VPWR` average / worst (mV) | 0.012 / 0.081 | 0.023 / 0.169 | 0.104 / 0.299 | 0.144 / 0.525 |
+| IR drop `VGND` average / worst (mV) | 0.011 / 0.080 | 0.020 / 0.136 | 0.097 / 0.318 | 0.125 / 0.411 |
+
+- Only the `SPECIALNETS` section of the routed DEF differs; the final netlist, extracted SPICE and LVS report are byte-identical, the GDS differs only in its BGNLIB and BGNSTR dates (compared record by record), and all nine STA corners are the same.
+- Every IR-drop and PDNSim power figure went up: the earlier ones were too low. The Studio-recipe IR figures of this section dated before 2026-12-23 are out of date. The "Total power" row of Table 28A is OpenSTA's and did not change.
+- The pin-stub effect found on `ihp-sg13g2` (section 29) does not touch `sky130A`: its supply pins are a single rail rectangle in all but one cell, and a check with rail-only pins gives identical `counter10` and `tiny8` figures (`logs/pg-377/psm-check.txt`).
+- The Classic recipe was already complete before the change (1,835 / 1,835 on `tiny8`; LibreLane's own scripts connect): its DEF is byte-identical and its IR drop is unchanged.
+- LVS device and net counts today are smaller than in Tables 28A/28B (`tiny8` 265 / 285) because Studio's LVS now compares at cell level by default; before and after are equal.
+- Edge run on the fix (`studio.html?mock`, 1440 x 900, `counter` example, 80 x 80 um, script `logs/pg-377/studio-runall.js`): 13 of 13 stages Pass, DRC 0, LVS match, `VPWR` worst IR drop 0.095 mV. The console showed only the known blocked calls from `127.0.0.1` to the site's backend and analytics, and a browser notice about the waveform viewer's preload; no script errors.
+
+![Studio sky130A counter reports after the power-pin fix](img/studio-pg377-sky130A-reports.png)
+
+**Not validated here.** PDNSim power and IR drop against a native run (LibreLane was not re-run); `shreg4` and `adder2` after the change; a native pin count (the count is from the DEF). Both were done later for `counter10` and `tiny8`: section 36.
 
 ### What is NOT validated (`sky130A`)
 
 - Designs larger than `tiny8` (~220–470 cells), macros, SRAMs, multi-clock designs, and negative-edge flops.
-- Evidence scope: GLS is shown for `counter10` and `shreg4` only (not `tiny8`); pre-PnR STA is shown for `adder2` only; the Classic recipe ran with `MC=0`, so it has no 9-corner numbers; PDNSim IR drop and power have no native number to compare with.
+- Evidence scope: GLS is shown for `counter10` and `shreg4` only (not `tiny8`); pre-PnR STA is shown for `adder2` only; the Classic recipe ran with `MC=0`, so it has no 9-corner numbers; PDNSim IR drop and power have no native number to compare with. (Section 36 has since compared IR drop and PDNSim power with LibreLane's step.)
 - Native OpenSTA on the browser's exact routed netlist + SPEF (only end-to-end flow comparison was done here).
 - KLayout GDS streamout in the browser (Studio streams GDS through Magic; `sky130A_mr.drc` flagged 3 `nsdm.1`/`psdm.1` implant-edge items on an earlier browser `tiny8.gds`, 0 on the current one: Magic's GDS can still carry such flags). `sky130A_mr.drc` was not run on `shreg4`, `adder2` or the Classic recipe GDS, and no native-vs-browser side-by-side picture exists for `counter10`, `shreg4`, `adder2` or the Classic recipe.
 - Analog SPICE simulation for `sky130A` in Analog Lab (Analog Lab remains `gf180mcuD` for now).
@@ -1916,7 +2098,7 @@ This picture is the 4-bit `counter` run (13 stage chips). The later `counter10` 
 | Post-route hold WNS (`nom_typ_1p20V_25C`) | 0.187 ns | 0.186 ns (was 0.188) | 0.302 ns | **differs** (-0.11 ns; LibreLane adds hold-margin buffering across 3 corners) |
 | Slow corner setup (`nom_slow_1p08V_125C`) | 13.408 ns | not run (`MC=0`) | 12.073 ns | **differs** (different netlist + single-corner repair) |
 | Fast corner setup (`nom_fast_1p32V_m40C`) | 14.874 ns | not run (`MC=0`) | 14.222 ns | **close** (+0.65 ns) |
-| PDNSim worst IR drop (`VDD`, 1.2 V) | 0.632 mV (0.053%) | 1.680 mV (0.14%; was 0.582) | not extracted | sanity checked |
+| PDNSim worst IR drop (`VDD`, 1.2 V; re-run for section 36) | 2.190 mV | 1.330 mV | 0.624 mV (its own layout, default SDC) | **differs** (other layout; same layout matches, section 36) |
 | Total power (`nom_typ_1p20V_25C`) | 586 µW | 335 µW | 403 µW | **differs** (buffer count and default activity) |
 
 **Table 29B. Additional `ihp-sg13g2` designs (Browser Studio recipe vs Native LibreLane where run).**
@@ -1927,21 +2109,72 @@ This picture is the 4-bit `counter` run (13 stage chips). The later `counter10` 
 | `shreg4` (`80×80`, 20 ns) | 4 / 196.0 µm² | 0 mismatch / proven | 217 µm / 55 | 0 / 0 / **0** | Match (`156/156`, `83/83`) | 15.419 / 0.087 ns (3 corners run; per-corner numbers not listed) | not run |
 | `adder2` (`80×80`, comb) | 35 / 375.6 µm² | n/a / proven | 1,075 µm / 313 | 0 / 0 / not run | Match (`376/376`, `206/206`) | pre-STA 10.959 / 7.936 ns (no clock) | not run |
 
-**In-browser run (Microsoft Edge 1440×900, Playwright on `studio.html?mock`):** switching from `sky130A` to `ihp-sg13g2` cleared prior results cleanly, kept `graywolf + qrouter` disabled, and ran `counter` (`100×100`, 20 ns) through all 13 stages to green `passed` (`DRC 0`, `LVS MATCH 252/252`, `VDD` 1.2 V worst IR drop 0.176 mV), KLayout 3D loaded 13 layers (`Metal1`–`Metal5` + `TopMetal1`–`2`), Cell delay lookup loaded `typ_1p20V_25C`/`slow_1p08V_125C`/`fast_1p32V_m40C`, with 0 Studio console or page errors.
+**In-browser run (Microsoft Edge 1440×900, Playwright on `studio.html?mock`):** switching from `sky130A` to `ihp-sg13g2` cleared prior results cleanly, kept `graywolf + qrouter` disabled, and ran `counter` (`100×100`, 20 ns) through all 13 stages to green `passed` (`DRC 0`, `LVS MATCH 252/252`, `VDD` 1.2 V worst IR drop 0.176 mV, out of date, see the 2026-12-23 re-run below), KLayout 3D loaded 13 layers (`Metal1`–`Metal5` + `TopMetal1`–`2`), Cell delay lookup loaded `typ_1p20V_25C`/`slow_1p08V_125C`/`fast_1p32V_m40C`, with 0 Studio console or page errors.
 
 **Re-run, 2026-11-24 (#217, items 4 and 5; logs in `logs/pdk-flow-2026-11-24/` and `logs/pdk-native-2026-11-24/ihp-sg13g2/`).** Browser side: `node web/studio/engines/pdk-flow.selftest.mjs ihp-sg13g2 tiny8` (Studio recipe) and `RECIPE=librelane MC=0 ...` (Classic), Node; output in `ihp-sg13g2-tiny8-studio.txt` and `ihp-sg13g2-tiny8-librelane.txt` (both end in `pdk-flow selftest PASS`). Native side: `node docs/validation/pdk-native.mjs ihp-sg13g2 <outdir>` in container `gf180` (LibreLane 3.0.2), 217 s, with `config.json`, `flow.log`, `metrics.json` and the STA summaries saved in `logs/pdk-native-2026-11-24/ihp-sg13g2/`. It reproduced every number of Table 29A (375 cells, 6,519.1 um2, wire 9,414 um, 2,263 vias, DRC 0, LVS 0, power 403 uW). Native per-corner table (setup ws / hold ws, ns): `nom_typ_1p20V_25C` 13.415 / 0.302, `nom_slow_1p08V_125C` 12.073 / 0.641, `nom_fast_1p32V_m40C` 14.222 / 0.117. Browser Studio recipe, same three corners (setup only): slow 13.408, typ 14.321, fast 14.874 ns, unchanged. Changes against the text before this re-run: the Classic recipe now gives wire 10,194 um (was 10,102), vias 2,245 (was 2,284), setup 13.699 ns (was 13.734), hold 0.186 ns (was 0.188) and IR drop 1.680 mV (was 0.582; this number was already known to move between runs); the 9 `sg13g2_buf_16` clock buffers are the same (TritonCTS's own log says it created 9; until 2026-11-24 the Studio summary printed 0 on this PDK because it looked for `clkbuf` names, fixed to read TritonCTS's count; the cell histogram also gains 9 `buf_16` at that step). Why the Classic wire changed by 1% was not traced.
+
+### Re-run 2026-12-23: power and ground on late cells (issue #377)
+
+**IR drop figures here were computed without the timing constraints and the SPEF; Studio now reads both and takes cell power from another engine, so its figures today are different (section 36).**
+
+The gap #374 fixed for gf180 was also here: buffers, clock buffers and decap/fill filler cells created after `global_connect` (this PDK has no tap cells) were on no power net in the DEF, so PDNSim gave them no current. LVS takes power from the geometry and did not see it. The flag that limited the fix to gf180 (`reconnectPg`) is gone: all three PDKs now run `global_connect` again before each DEF write.
+
+**Pins and cell lists against LibreLane.** `libs.tech/librelane/config.tcl`: `SCL_POWER_PINS "VDD"`, `SCL_GROUND_PINS "VSS"` (no separate well pins), the same as Studio's. (`VDD_PIN "VPWR"` there is LibreLane's net name, not a cell pin.) The vendored `synth_exclude.cells` and `pnr_exclude.cells` are byte-identical (md5) to the container's; no difference.
+
+**How.** Browser flow: `OUT=<dir> node web/studio/engines/pdk-flow.selftest.mjs <pdk> <design>` (Node, engines as listed above, default dies, 20 ns, density 50%), run on commit d0c8b48 ("before") and on the fix ("after"); Classic: `RECIPE=librelane MC=0`. Instances are counted on the routed DEF by `logs/pg-377/def-pg-count.py` (output `def-pg-count.txt`). The fixed DEFs list the pins as wildcards (`( * VDD )`, every instance), which the script and the selftest count as all instances; the rise in PDNSim power is the supporting evidence that the cells now draw current. Run outputs are `logs/pg-377/before_*.log` and `after_*.log`. The selftest now fails if a routed-DEF instance is missing from the primary power or ground net. Traditional flow: LibreLane 3.0.2's own files in container `gf180` (image `hpretl/iic-osic-tools:chipathon26`), read only; LibreLane itself was not re-run.
+
+| ihp-sg13g2 | `counter10` before | `counter10` after | `tiny8` before | `tiny8` after |
+|---|---|---|---|---|
+| Instances on `VDD` and `VSS` | 30 / 466 | 466 / 466 | 282 / 974 | 974 / 974 |
+| Routed wire (um) / vias | 1,290 / 294 | 1,290 / 294 | 11,274 / 2,477 | 11,274 / 2,477 |
+| Setup / hold slack, `nom_typ` (ns) | 15.031 / 0.172 | 15.031 / 0.172 | 14.321 / 0.187 | 14.321 / 0.187 |
+| TritonRoute / Magic DRC / LVS | 0 / 0 / match | 0 / 0 / match | 0 / 0 / match | 0 / 0 / match |
+| PDNSim total power (mW) | 0.050 | 0.147 | 0.367 | 0.773 |
+| IR drop `VDD` average / worst (mV) | 0.435 / 1.12 | 0.235 / 1.23 | 0.150 / 0.632 | 0.357 / 2.24 |
+| IR drop `VSS` average / worst (mV) | 0.341 / 1.48 | 0.131 / 0.639 | 0.168 / 1.07 | 0.282 / 1.22 |
+
+- Only the `SPECIALNETS` section of the routed DEF differs; the final netlist, extracted SPICE and LVS report are byte-identical, the GDS differs only in its BGNLIB and BGNSTR dates (compared record by record), and all three STA corners are the same. Native KLayout DRC was not re-run.
+- PDNSim total power went up (2 to 3 times). On `tiny8` the IR drop went up too (worst `VDD` 0.63 to 2.24 mV, 0.19% of 1.2 V). On `counter10` the averages and the `VSS` worst went down although the power went up: the network PDNSim solves had changed too (see below). Read the `ihp-sg13g2` IR figures as a sanity check only; the worst drop can be several times too low. `tiny8` was run twice before and twice after, with identical figures. The Studio-recipe IR figures of this section dated before 2026-12-23 are out of date. The "Total power" row of Table 29A is OpenSTA's and did not change.
+- The Classic recipe was already complete before the change (1,014 / 1,014 on `tiny8`; LibreLane's own scripts connect): its DEF is byte-identical and its IR drop is unchanged.
+- LVS device and net counts today are smaller than in Tables 29A/29B (`tiny8` 390 / 410) because Studio's LVS now compares at cell level by default; before and after are equal.
+- Edge run on the fix (`studio.html?mock`, 1440 x 900, `counter` example, 100 x 100 um): 13 of 13 stages Pass, DRC 0, LVS match, `VDD` worst IR drop 0.464 mV (`VSS` 1.50 mV). Console as in section 28.
+
+**Why `counter10` `VSS` fell from 1.48 to 0.639 mV while the load rose (checked 2026-12-23).** The power grid and the 19 sources are the same; the network PDNSim builds from it is not. A connected cell pin adds its metal to the network, and `src/psm` at OpenROAD 6f3f28c (`IRNetwork::generatePolygonsFromITerms`, `TermConnection`) joins every rectangle of one pin to one node through 1 mOhm each. A `sg13g2` supply pin is a rail piece plus short stubs into the cell, so those 1 mOhm links bypass the rail across the cell. `VSS` went from 235 to 2,618 nodes and from 102 to 2,123 such links.
+
+Script `logs/pg-377/psm-check.mjs` (the browser's OpenROAD in Node, on the routed DEFs of the runs above; numbers in `psm-check.txt`):
+
+| `ihp-sg13g2` `counter10`, worst IR drop (mV) | `VDD` | `VSS` |
+|---|---|---|
+| Before the fix (30 cells connected, their current only) | 1.12 | 1.48 |
+| Fixed DEF, but only those 30 cells draw current | 0.755 | 0.493 |
+| After the fix (all connected, all current) | 1.23 | 0.639 |
+| Before, supply pins cut to the rail rectangle | 1.91 | 2.01 |
+| After, supply pins cut to the rail rectangle | 5.11 | 4.13 |
+| After DEF, rail rectangle only, only those 30 cells draw current | 1.90 | 1.99 |
+
+- **Proven:** with the same current as before (second row against first), the extra pin connections alone lower the worst `VSS` drop from 1.48 to 0.493 mV.
+- The 30 cells' currents in the second row are the same, one by one, as before the fix. On the `VSS` network 411 of 464 multi-link cell pins reach rail points at different positions (median 2.66 um apart, at most 11.35 um), so the links are real shortcuts along the rail. With rail-only pins, connecting the other cells without their current leaves the drop as it was (1.99 against 2.01 mV).
+- **Proven:** without the stubs in the cell LEF (given to PDNSim only; the rail piece is the followpin rail itself) the drop rises with load, as a resistor network must.
+- **Likely:** 4.13 mV is nearer the real `VSS` worst drop than either 0.639 or 1.48. 1.48 is closer to it than 0.639, but only because two errors cancel there (most of the current missing, fewer links). This is a diagnostic, not a validated IR-drop method: there is no reference outside PDNSim, and native OpenROAD has the same `src/psm` code (not run).
+- The average is taken over the network's nodes, so averages from different networks are not comparable.
+- **Which published figures are touched** (rail-only check on the fixed DEFs): `ihp-sg13g2`, all of them (`tiny8` worst `VDD` 2.24 full pins, 1.67 rail only; `VSS` 1.22 against 1.54, so the error goes both ways). gf180 too: its pins have stubs (`counter10` worst `VDD` 0.662 against 1.19, `VSS` 0.668 against 1.07). `sky130A` is not: its supply pins are a single rail rectangle in all but one cell, and `counter10` and `tiny8` give identical results. PDNSim total power is not affected. Studio still gives PDNSim the full pins.
+- The note under the IR drop rows is now the one of section 36, on all three processes. The IR figures of this subsection were computed without the SDC and SPEF (section 36) and are out of date.
+
+![Studio ihp-sg13g2 counter reports after the power-pin fix](img/studio-pg377-ihp-sg13g2-reports.png)
+
+**Not validated here.** PDNSim power and IR drop against a native run (LibreLane was not re-run); `shreg4` and `adder2` after the change; native KLayout DRC on the new GDS; a native pin count (the count is from the DEF). Both were done later for `counter10` and `tiny8`: section 36.
 
 ### What is NOT validated (`ihp-sg13g2`)
 
 - **Analog SPICE simulation (explicitly unsupported):** IHP SG13G2's transistor, resistor, and varactor models (`psp103va`, `r3_cmc`, `mosvar`) require OpenVAF/OSDI compiled shared libraries (`*.osdi`), which fail in `ngspice-46.wasm` (`dynamic linking not enabled`). `ihp-sg13g2` in Nishkam is digital-only until OSDI can be statically linked or dynamically loaded in WebAssembly.
 - **Density & antenna KLayout decks (`density.drc`, `antenna.drc`):** only `ihp-sg13g2.drc` (`main`, `no_recommended=true`) was run on the browser GDS; metal fill generation (`filler.py`) and seal-ring rules were not run.
 - Designs larger than `tiny8`, macros, SRAMs, multi-clock designs, native OpenSTA on identical SPEF/netlist, and browsers other than Microsoft Edge.
-- Evidence scope: GLS is shown for `counter10` and `shreg4` only; the Classic recipe ran with `MC=0` (no 3-corner numbers); PDNSim IR drop and power have no native number to compare with (and the IR drop changed between Node runs of the same design, 0.45 / 0.98 / 0.63 mV on `tiny8`, so treat it as a sanity check only); the 4-bit `counter` Edge run has no native reference. Native KLayout DRC was run on `tiny8`, `counter10`, `shreg4` browser GDS (not `adder2`, not the Classic recipe GDS); no native-vs-browser side-by-side picture exists for `counter10`, `shreg4`, `adder2` or the Classic recipe.
+- Evidence scope: GLS is shown for `counter10` and `shreg4` only; the Classic recipe ran with `MC=0` (no 3-corner numbers); PDNSim IR drop and power have no native number to compare with (and the IR drop changed between Node runs of the same design, 0.45 / 0.98 / 0.63 mV on `tiny8`, so treat it as a sanity check only; the two runs per side on 2026-12-23 gave identical figures); the 4-bit `counter` Edge run has no native reference. Native KLayout DRC was run on `tiny8`, `counter10`, `shreg4` browser GDS (not `adder2`, not the Classic recipe GDS); no native-vs-browser side-by-side picture exists for `counter10`, `shreg4`, `adder2` or the Classic recipe. (Section 36 has since compared IR drop and PDNSim power with LibreLane's step.)
 ## 30. Threaded OpenROAD in the browser (issue #196)
 
 Status: early. Claim made here, and no other: the threaded OpenROAD build `web/vendor/openroad-pnr/6f3f28c-mt/` gives the same results as the single-thread build `6f3f28c-viz/` (`6f3f28c-viz` itself was not compared with native OpenROAD; section 8.x compared the shipped `6f3f28c` build, and the viz SOURCE.md records byte-identical DEFs against it with frames off), and routes faster on bigger designs. Not a claim that the result is good, or that it matches LibreLane.
 
-**Setup.** Designs: tiny8 (135.52 x 133.28 um, 24 ns, density 50, 407 cells after placement) and rmult16 (16 x 16 registered multiplier, synthesized netlist from the spike, 320 x 320 um, 24 ns). Machine: Windows 11, 16 hardware threads, Node 26 (OpenROAD runs inside Studio's own worker modules, `tools/openroad-pnr/threads/bench.mjs`). Flow per run: place (live frames every 10 iterations), CTS (frames every iteration), global + detailed route (frames every iteration), as Studio runs it. `bench.mjs` has two local paths written into it (a worktree folder as the default of `WT`, which the `WT` environment variable replaces, and `rmult16_synth.v` under `C:/Users/Asus/eda/pdwork/`, which is not in the repo), so the rmult16 rows cannot be re-run from the repo alone; no run logs are stored.
+**Setup.** Designs: tiny8 (135.52 x 133.28 um, 24 ns, density 50, 407 cells after placement) and rmult16 (16 x 16 registered multiplier, synthesized netlist from the spike, 320 x 320 um, 24 ns). Machine: Windows 11, 16 hardware threads, Node 26 (OpenROAD runs inside Studio's own worker modules, `tools/openroad-pnr/threads/bench.mjs`). Flow per run: place (live frames every 10 iterations), CTS (frames every iteration), global + detailed route (frames every iteration), as Studio runs it. `bench.mjs` has two local paths written into it (a worktree folder as the default of `WT`, which the `WT` environment variable replaces, and `rmult16_synth.v` under `<home>/eda/pdwork/`, which is not in the repo), so the rmult16 rows cannot be re-run from the repo alone; no run logs are stored.
 
 **How our flow was built.** Engine: OpenROAD master 6f3f28c, OpenSTA 84c4d7e, emscripten/emsdk 3.1.74. The threaded build adds Emscripten pthreads, an OpenMP runtime for WebAssembly (the compiler turns the `#pragma omp` loops into `__kmpc_*` calls; emsdk has no library for them), `-sMALLOC=mimalloc`, and OpenSTA held to one thread. Thread count is set with `set_thread_count N` (Studio uses min(4, cores - 1)). Exact steps and both patches: `web/vendor/openroad-pnr/6f3f28c-mt/SOURCE.md`. Studio loads it only when the page is cross-origin isolated (`web/_headers`, Studio pages only); otherwise the single-thread build.
 
@@ -2003,23 +2236,23 @@ Differences, both checked in the logs:
 
 ## 32. PicoRV32 full flow in the browser (issue #273)
 
-Status: **comparison pending.** Date: 2026-11-30. **Claimed, and no other:** Studio ran the whole RTL-to-GDS flow on PicoRV32 (8,083 cells, 1.6k flip-flops) in WebAssembly, ended with 0 TritonRoute DRC, 0 Magic DRC and a Netgen LVS match (`9292/9292` devices, `9330/9330` nets), and took 50:07. Not claimed: that the result matches LibreLane. The native LibreLane run on the same design **failed in detailed routing** (below), so there is no native DRC, LVS, wire length or post-route timing to put next to ours. Only the steps up to global routing could be compared. Nothing in this section says the clock tree or the hold timing of the browser run is good: they differ a lot from native (see the table) and the browser's hold timing fails.
+Status: **comparison pending** for the setup in this section (Flow recipe `studio`); section 37 has a comparison for the LibreLane Classic recipe. Date: 2026-11-30. **Claimed, and no other:** Studio ran the whole RTL-to-GDS flow on PicoRV32 (8,083 cells, 1.6k flip-flops) in WebAssembly, ended with 0 TritonRoute DRC, 0 Magic DRC and a Netgen LVS match (`9292/9292` devices, `9330/9330` nets), and took 50:07. Not claimed: that the result matches LibreLane. The native LibreLane run on the same design **failed in detailed routing** (below), so there is no native DRC, LVS, wire length or post-route timing to put next to ours. Only the steps up to global routing could be compared. Nothing in this section says the clock tree or the hold timing of the browser run is good: they differ a lot from native (see the table) and the browser's hold timing fails.
 
 ### Design and setup
 
-- Design: PicoRV32 (`picorv32.v`, YosysHQ/picorv32, ISC licence, copyright Clifford Wolf; the licence text is in the file header), top `picorv32`, clock port `clk`. Same file in both runs (`C:\Users\Asus\Nishkam\research\picorv32-15mhz\src\picorv32.v`).
+- Design: PicoRV32 (`picorv32.v`, YosysHQ/picorv32, ISC licence, copyright Clifford Wolf; the licence text is in the file header), top `picorv32`, clock port `clk`. Same file in both runs (`<home>\Nishkam\research\picorv32-15mhz\src\picorv32.v`).
 - Settings, both flows: `gf180mcuD`, 7-track cells (`gf180mcu_fd_sc_mcu7t5v0`), clock period 66.667 ns (15 MHz), die `600 x 600 um` (absolute), placement target density 50%, CTS buffers limited to `clkbuf_8`, `clkbuf_4`, `clkbuf_2` (root buffer `clkbuf_8`, as in `BASE_CONFIG` of `runner/nishkam_runner.py`).
 
 ### How OUR browser flow was run
 
 - Date 2026-11-30, local build at commit `e7357d4` (the same Studio code as the live site at that time), `127.0.0.1`, headless Microsoft Edge. Settings in Properties: Flow recipe `studio`, parasitic extractor OpenRCX, Multi-corner on, 8 OpenROAD threads asked for. The console printed `OpenROAD threads: 1` for each OpenROAD step, so the run used one thread (the threaded build needs a cross-origin isolated page; why the page was not isolated was not checked).
 - Engines (`web/vendor/*/SOURCE.md`): Yosys `@yowasp/yosys@0.68.1207`; OpenROAD master `6f3f28c` (placement, CTS and routing; single-thread build in use, see the thread line above); OpenSTA `defec0b` (3.1.0) with gf180 liberty tables for three corners (`tt_025C_5v00`, `ss_125C_4v50`, `ff_n40C_5v50`) and OpenRCX rules `nom`/`min`/`max` (9 post-route corners); Magic `bed8d4f`; Netgen `3cb047b`.
-- Result: `Run passed in 50:07`. Evidence: `docs/validation/logs/picorv32-2026-11-30/browser-console.txt`, `browser-ppa.txt`, `browser-reports.txt` (the repeated liberty-reader lines and the "still running" lines are cut out; the originals are in `C:\Users\Asus\Nishkam\research\picorv32-15mhz-fixed\`).
+- Result: `Run passed in 50:07`. Evidence: `docs/validation/logs/picorv32-2026-11-30/browser-console.txt`, `browser-ppa.txt`, `browser-reports.txt` (the repeated liberty-reader lines and the "still running" lines are cut out; the originals are in `<home>\Nishkam\research\picorv32-15mhz-fixed\`).
 - Stage times from the console: placement 24.7 s, clock tree 91.1 s, routing 2,444 s (TritonRoute violations per iteration: 8,543, 3,163, 2,932, 296, 52, 2, 2, 0), Magic GDS write 45.8 s, Magic DRC 113.3 s, extraction 15.6 s.
 
 ### How the TRADITIONAL flow was run
 
-- Container `gf180`, image `hpretl/iic-osic-tools:chipathon26` (`sha256:b3a754709b6d`, same as sections 26 and 28), LibreLane `v3.0.2` Classic, OpenROAD `26Q2-254-g61932e897`, Yosys `0.64 (6d2c445ae)`. WSL2 gives the container 16 threads and about 9 GB of RAM. Job folder `C:\Users\Asus\eda\designs\val32_picorv32` (= `/foss/designs/val32_picorv32`).
+- Container `gf180`, image `hpretl/iic-osic-tools:chipathon26` (`sha256:b3a754709b6d`, same as sections 26 and 28), LibreLane `v3.0.2` Classic, OpenROAD `26Q1-1024-gdcf36133a` (the run was started with the container's `librelane` command, a wrapper that puts this build first on `PATH`, and the header of its `.odb` files carries the same database revision as this build's, 126, not the 129 of the plain `openroad`, `26Q2-254-g61932e897`), Yosys `0.64 (6d2c445ae)`. WSL2 gives the container 16 threads and about 9 GB of RAM. Job folder `<home>\eda\designs\val32_picorv32` (= `/foss/designs/val32_picorv32`).
 - Config (`logs/picorv32-2026-11-30/native-config.json`): `FP_SIZING: absolute`, `DIE_AREA: [0, 0, 600, 600]`, `CLOCK_PERIOD: 66.667`, `PL_TARGET_DENSITY_PCT: 50`, `PDK: gf180mcuD`, `STD_CELL_LIBRARY: gf180mcu_fd_sc_mcu7t5v0`, the three CTS buffers and root buffer above, `DESIGN_NAME: picorv32`, `CLOCK_PORT: clk`, `VERILOG_FILES: dir::picorv32.v`. Everything else is the gf180mcuD default (for example `IO_DELAY_CONSTRAINT` 20%, `CLOCK_UNCERTAINTY_CONSTRAINT` 0.25 ns, `MAX_FANOUT_CONSTRAINT` 10).
 - Command, run once (`MSYS_NO_PATHCONV=1` in Git Bash):
 ```sh
@@ -2030,7 +2263,7 @@ docker exec -w /foss/designs/val32_picorv32 gf180 bash -lc \
 
 ### Re-run after the #275 fix (2026-12-05, uncommitted local build at `bbe4389`)
 
-`placeScript` now reads the SDC before `buffer_ports`, so the clock port is no longer buffered. Same design, same settings (top `picorv32`, 66.667 ns, die 600 x 600 um, density 50%, recipe `studio`, OpenRCX, multi-corner on), headless Chrome for Testing 144 on a cross-origin isolated page (`tools/serve-coi.mjs`), OpenROAD threads 4 (was 1). Result: `Run passed in 25:06` (was 50:07). Driver and console: `C:/Users/Asus/Nishkam/research/rerun-275/` (`run.mjs`, `body.txt`). One run, one machine.
+`placeScript` now reads the SDC before `buffer_ports`, so the clock port is no longer buffered. Same design, same settings (top `picorv32`, 66.667 ns, die 600 x 600 um, density 50%, recipe `studio`, OpenRCX, multi-corner on), headless Chrome for Testing 144 on a cross-origin isolated page (`tools/serve-coi.mjs`), OpenROAD threads 4 (was 1). Result: `Run passed in 25:06` (was 50:07). Driver and console: `<home>/Nishkam/research/rerun-275/` (`run.mjs`, `body.txt`). One run, one machine.
 
 | Metric | 30 Nov (before) | 5 Dec (after #275) | Native LibreLane (CTS step) |
 |---|---|---|---|
@@ -2086,6 +2319,8 @@ Browser values are from the Studio run above. Native values are from the LibreLa
 | Setup WNS, worst of 9 corners | +5.489 ns (`max_ss`), Fmax 16.35 MHz at 66.667 ns | n/a | **pending** |
 | Power, `nom_tt` | 43.8 mW | 41.9 mW (after global route) | **close** (+4.4%; default activity on both sides) |
 | IR drop (PDNSim, 5 V) | worst 0.872 mV | n/a | **pending** |
+
+(The PicoRV32 IR figures were computed before section 36, without the SDC and SPEF and with another power estimate, and have not been re-run.)
 | Run time | 50:07 (about 41 min of it routing) | about 16 min to the failure | not a comparison (different machines, one thread in the browser) |
 
 ### What is NOT validated
@@ -2116,7 +2351,7 @@ No screenshots: Node and command-line runs; the stored logs are the evidence (sa
 
 Input and output delay are 20% of the period, load 0.05 pF on every output, one clock on port `clk`, ideal (not propagated), liberty `gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00`.
 
-**Our flow.** `docs/validation/sta-more.mjs`: Yosys synthesis, then OpenSTA defec0b (3.1.0) built to WebAssembly (`web/vendor/opensta/defec0b/SOURCE.md`), through `opensta.worker.js` `handle()` with its `script()` Tcl. The complete text the tool prints is saved.
+**Our flow.** `docs/validation/sta-more.mjs`: Yosys synthesis, then OpenSTA defec0b (3.1.0) built to WebAssembly (`web/vendor/opensta/defec0b-eh/SOURCE.md`), through `opensta.worker.js` `handle()` with its `script()` Tcl. The complete text the tool prints is saved.
 
 **Traditional flow.** Container `gf180`, image `hpretl/iic-osic-tools:chipathon26`, `/foss/tools/openroad/bin/sta` `3.1.0`, `cd <job> && sta -no_init -exit run.tcl` on the same `run.tcl`, netlist and liberty. The liberty is byte-identical: md5 `5ffc99a079cfa4999eaa1c8f19859f62` in the browser and in the container. Run on 2026-12-10, one design at a time: `bash docs/validation/sta-more.sh` (needs `@yowasp/yosys` and the container). Logs: `logs/sta-more/` (`native-*.txt`, `browser-*.txt`, `run-*.tcl`, the four netlists).
 
@@ -2137,6 +2372,583 @@ Hold TNS is 0 on all four. "Arrival" is the data arrival time of the worst setup
 - Only the simple Tcl of `script()`: one clock, no false paths, multicycle paths or `set_max_delay`; no second clock.
 - Synthesis netlists only (no placement, clock tree or routing); run in Node, not in a page.
 - Both sides are the same OpenSTA commit, so this shows the WebAssembly build behaves like native; it does not check OpenSTA itself against a signoff tool.
+
+## 34. SystemVerilog and UVM simulation in Studio: xezim (early, issue #373)
+
+**Claimed (narrow):** on small benches, Studio's xezim gives the same checked values as a second simulator for: classes with virtual methods, queues and mailboxes; `randomize()` with class and inline constraints; one concurrent assertion (all against Verilator); and immediate assertions, `$fatal` and X values (against Icarus). The pass or fail verdicts are the same too, except one: the correct `randwith` bench passes in Verilator and is shown as failed in Studio. **Covergroups and UVM are not confirmed by any second simulator.**
+
+**Benches** (`docs/validation/xezim/benches/`, each run twice: as is, and with `` `define BAD `` which plants one fault that must be reported): `class`, `rand`, `randwith` (includes a constraint that cannot be solved), `cover`, `sva`, `imm` (X values), `uvm` (UVM 1.2: sequence, sequencer, driver, virtual interface, adder, analysis port, scoreboard). Random values are not compared, only whether the constraints hold.
+
+**Our flow.** xezim `20cdd4d` (WebAssembly, `web/vendor/xezim/20cdd4d/`) with the UVM 1.2 sources of `web/vendor/uvm/1.2/`, `UVM_NO_DPI`. `node docs/validation/xezim/run-ours.mjs <out>` calls `xezim.worker.js`, the code that decides Studio's verdict (Node). `class` and `uvm`, both variants, were also run in Studio in Edge 159: same verdicts.
+
+**Traditional flow.** Container `gf180` (`hpretl/iic-osic-tools:chipathon26`): Verilator 5.046 (`--binary --timing --assert --coverage`) and Icarus Verilog 14.0 (devel) (`-g2012`), same bench files, same UVM sources unpacked, `UVM_NO_DPI`. The image has no SMT solver for Verilator's `randomize()`, so `z3-solver` 5.5.0 was installed in a venv in the work folder. Command: `bash run-native.sh <dir>` with `benches/` and `uvm/src/` in it (2026-12-23). Logs: `logs/373/xezim/`.
+
+![xezim in Studio and Verilator on the same benches](img/34-xezim-side-by-side.png)
+
+The first picture is text from the two outputs laid side by side by `xezim/edge-shot.cjs`; the second is a screen capture of Studio.
+![a failing UVM test in Studio](img/34-xezim-studio-uvm-bad.png)
+
+| Bench (good / BAD) | xezim in Studio | Verilator 5.046 | Icarus 14.0 | Result |
+|---|---|---|---|---|
+| `class` | pass / fail, `area=49 sum=15 first=1 size=4 keys=2 got=42` | pass / fail, same values | does not compile | **match** |
+| `rand` | pass / fail | pass / fail, same results | constraints not supported | **match** |
+| `randwith` | **fail** / fail; `with` gives 12, the impossible one returns 0 | pass / fail; same values | constraints not supported | values **match**; verdict of the good bench **differs** (below) |
+| `sva` | pass / fail | pass / fail | does not compile | **match** |
+| `imm` (X values) | pass / fail; `a=xxxx`, `red=x` | 2-state: `a=0000`, so X is not checked | pass / fail; both value lines identical | **match** with Icarus |
+| `cover` | pass / fail; coverage 100 and 75, as counted by hand | ignores the bins (`COVERIGN`), reports 0 in both: not a check | does not compile | **no second simulator** |
+| `uvm` | pass / fail; `checked=8 wrong=0` and `wrong=1` | both variants: 7 errors, the adder output reads 0 | cannot run UVM | **differs; not confirmed** |
+
+**The differences.**
+- `uvm`: under Verilator the scoreboard reads `s=0` for every input, also with the correct adder, so its result cannot be used to confirm ours. xezim's values are the arithmetically expected ones. The cause under Verilator was not established (the bench drives the adder through a virtual interface).
+- `randwith`: when `randomize()` cannot solve its constraints, xezim prints a warning containing "failed", and Studio's testbench verdict treats that line as a failure. So a testbench that expects `randomize()` to return 0 **is shown as failed in Studio although it is correct**. Not changed: the same rule reports a failed `randomize()` in a testbench that never checks the return value.
+
+**Found and fixed on our side.** Studio simulated the *first* module of the testbench file as the top. With a design module written above the testbench module, nothing ran and the result read **passed**, also with the planted fault. The top is now the first module of that file that no module instantiates (`xezim.worker.js`; check added to `xezim.worker.selftest.mjs`).
+
+**NOT validated**
+- UVM results and coverage numbers (see above): no second simulator confirmed them.
+- UVM beyond one small test: register layer, TLM FIFOs, virtual sequences, factory overrides, phasing corner cases, `UVM_FATAL`, anything needing DPI.
+- SystemVerilog beyond these benches: cross coverage, sequences and properties with repetition, interfaces with modports or clocking blocks, fork/join corner cases, random distribution (`dist`, `randc`), seeds.
+- Waveforms, speed, large designs, other browsers. Only `class` and `uvm` were run in the browser; the table comes from the Node run of the same worker.
+- The verdict itself: Studio reads the exit code, the UVM error counts and failure words in the output. A testbench that runs and reports nothing passes.
+
+## 35. Ibex: RTL conversion and native check (issue #375)
+
+Status: **conversion checked (2026-12-23); the Studio page in Edge ran it from synthesis to signoff (2026-12-24), with timing NOT met.** Claimed, and no other: the Verilog that sv2v makes from a small Ibex behaves like the original SystemVerilog in a native random-instruction simulation; and run 2 below, stage by stage, with its failures. Ibex is not a Studio example.
+
+**Design.** lowRISC Ibex (Apache-2.0), commit `85b41d552f14f17c3ef7e45d49f92fa216289785`. Top `ibex_top` with the upstream `small` configuration of `ibex_configs.yaml` (RV32IMC, two stages, flip-flop register file, fast multiplier, no ICache, PMP or security features). Every `small` parameter is already the `ibex_top` default except `RV32ZC`, which is changed in a copy of `ibex_top.sv` from `RV32ZcaZcbZcmp` to `RV32Zca`. Clock gate: upstream `syn/rtl/prim_clock_gating.v` (a latch and an AND).
+
+**Conversion.** sv2v v0.0.13 Windows release binary (zip sha256 `5fd5ae5177d88999e333db21cdfa1796e60e557586df10bc0bdd378b94e9eb71`), `--define=SYNTHESIS --define=YOSYS --top=ibex_top`, one output file, `logs/ibex-375/sv2v-convert.sh`. The clock gate file is appended. YoWASP Yosys 0.68 (the browser's version, run in Node) reads it: `hierarchy -check`, `check -assert` with 0 problems, 16,499 generic cells, 1,948 flip-flops and 1 latch.
+
+**Check 1, simulation (passes).** Verilator 5.046 in `gf180`. The same testbench (`logs/ibex-375/mktb.py` writes it) runs once on the original SystemVerilog and once on the converted file: 200,000 cycles of random RV32IM instructions and random compressed words (some of them illegal), random load data, instruction and data errors and timer and fast interrupts, with a running hash of the core outputs. The hashes are equal at all ten checkpoints (`cosim.log`). In the first 200,000 cycles 56,940 instructions retired, 3,114 of them multiplies and 3,163 divides, 6,531 store requests and 9,593 exceptions, the same counts on both. Three controls: flipping one bit of the ALU adder result, of the multiplier result or of the divider result in the converted file changes the hashes. A first version of the testbench repeated one instruction (a static variable in a SystemVerilog function) and still passed; the multiplier control caught it, and the numbers here are from the fixed testbench.
+
+**Check 2, formal equivalence (incomplete).** Original read by yosys-slang, converted file by `read_verilog`, Yosys 0.64, `equiv_make`, `equiv_struct`, `equiv_simple`, `equiv_induct -seq 3` (`eq.ys`, `slang.f`): 4,494 points proven, **163 not proven**, all in the multiplier/divider and its operands into the ALU (`equiv-unproven.txt`). Not proven does not mean different, and it does not mean equal: those signals rest on check 1 only.
+
+**Not validated.** Timing closure (no clock period that meets the slow corner was run); Magic DRC and Netgen on Ibex against native tools, or KLayout DRC; a gate-level simulation or an equivalence check of the synthesized or routed netlist (LVS only compares the layout with the routed netlist); that the Node-made routed files are byte-identical to the Edge run's (same wire length, vias and worst slacks); clock skew between the gated and ungated trees; antenna rules (Reports shows n/a); any native or LibreLane run of it; compressed, CSR and debug behaviour beyond what random words reach; debug requests, NMI, software and external interrupts, `wfi`/sleep (never driven or generated, so the clock gate is not seen switching off); other configurations.
+
+**Synthesis: why the first probe ran out of memory, and what it costs (2026-12-24).** Studio's own synthesis script (`yosys-flow.js`, strategy `AREA 0`) on the converted file, run in Node by `logs/ibex-375/synth/ys.mjs`, which prints time and memory at every Yosys pass.
+
+- **The 4 GB was not Yosys, not the design and not a WebAssembly address limit.** The probe loaded the stock `@yowasp/yosys` bundle, as the Node self-tests do. That bundle leaks one entry per host call (already known, `patchBundle` in `yosys.worker.js`), and ABC makes millions of them. With the heap capped at 1 GB it dies inside the first ABC pass after 49 s (`node-stock-1gb-*.txt`). The browser loads the patched bundle. With the patch the whole synthesis finishes and the Node process peaks at 1.7 GB private memory (working set 1.1 GB). No code was changed.
+- **Part of Node's time is something a browser does not have.** The glue code reads `process.env` on every host call. With `process.env` replaced by a plain object, the script up to the first ABC pass goes from 61 s to 39 s (`prof1.txt`, `prof2.txt`: 58% of the time in the glue before, 36% after). Even so, synthesis was slower in the Edge runs below (1,274 and 1,473 s) than in Node (815 s); the reason was not looked for. Memory stayed flat in Edge, so the patched bundle was the one loaded.
+- **The time is one ABC call.**
+
+| Studio script on Ibex | Browser engine (Yosys 0.68 WebAssembly, Node) | Native Yosys 0.64 (`gf180`) |
+|---|---|---|
+| Whole synthesis | 815 s | 115 s |
+| Second ABC call (technology mapping) | 764 s | 90 s |
+| of which the `fraig_store` choice step of `AREA 0` | not timed (ABC prints at the end) | 71 s |
+| Peak memory | 1.7 GB private | 0.79 GB (`yosys-abc`) |
+| Cells / cell area (um2) | 14,353 / 364,704 | 14,436 / 364,963 |
+| Flip-flops / latches | 1,948 / 1 (`latq_1`) | not counted |
+| `check` problems | 0 | not counted |
+
+The native and browser Yosys versions differ, so the cell counts are not expected to be equal. The 764 s against 90 s gap was not broken down further. Timings are one run each on a laptop.
+
+**The Studio page in Edge (2026-12-24, run 1: stops at post-route STA).** Headless Edge 159, `tools/serve-coi.mjs` (4 OpenROAD threads), driver `logs/ibex-375/edge/edge.cjs`: the converted file, top `ibex_top`, clock `clk_i` 50 ns, die 1000 x 1000 um, density 50, `AREA 0`, OpenROAD engine, multi-corner on, then Run All. No testbench, so no simulation. Memory is the private memory of the whole browser process tree with its driver, sampled every few seconds.
+
+| Stage | Time | Peak memory | Result |
+|---|---|---|---|
+| Lint | 6 s | 0.7 GB | warnings |
+| Synthesis (with schematic) | 1473 s | 1.9 GB | passes, 14,353 cells |
+| Pre-PnR STA (tt, ss, ff) | 42 s | 1.2 GB | **fails**: setup slack +5.14 / -33.93 / +12.75 ns |
+| Floorplan and placement | 54 s | 2.2 GB | passes, 21,878 instances with tap cells |
+| Clock tree | 90 s | 2.9 GB | passes, 170 buffers, 1,947 sinks, skew 0.41 ns |
+| Routing (with OpenRCX and PDNSim) | 750 s | 4.5 GB | passes, router DRC 0 after 6 iterations, wire 1,228,818 um, 125,011 vias |
+| Post-route STA (9 corners) | 166 s | 5.2 GB | **fails: OpenSTA crashes** in `nom_ff`, `max_tt` and `max_ff` (C++ exception in the timing update; cause below); the other 6 report |
+| Signoff (Magic DRC, Netgen LVS) | | | **not run**: Studio skips it after a failed post-route STA |
+
+The clock of 50 ns does not meet the slow corner (worst post-route setup slack -60.9 ns, `max_ss`); no timing work was done. 43 minutes in all. Raw logs: `logs/ibex-375/edge/`.
+
+![Routed Ibex in Studio](img/ibex-375-edge-layout.png)
+
+**The post-route STA crash: cause and fix (2026-12-24).** The same routed netlist and SPEF files were made again in Node with Studio's engines (`logs/ibex-375/sta/repro.mjs`; same vias 125,011 and same slacks as the Edge run). Native `sta` in `gf180` passes all 9 corners on them. The browser build crashed even on `report_worst_slack` alone. It was built **without C++ exception catching**, so any `throw` inside OpenSTA ended the run. `dcalc/DmpCeff.cc` throws `DmpError` when its delay solver does not converge and catches it to fall back, which is the normal path natively; we infer this is the throw Ibex hits (the exception itself was not decoded). This is not special to Ibex: any design that reaches such a net would have crashed Post-route STA.
+
+The fix is a rebuild of the same OpenSTA commit with `-fwasm-exceptions` (`web/vendor/opensta/defec0b-eh/SOURCE.md`, new folder because `/vendor/*` is cached for a year).
+
+| 9 corners, Ibex routed netlist + SPEF, clock 50 ns | Native `sta` | Old browser build | Rebuilt browser build |
+|---|---|---|---|
+| Corners that finish | 9 | 6 | 9 |
+| Full report text against native | | not compared (slacks match on the 6) | same lines at all 9; a few equal violations are listed in a different order |
+| Setup slack `nom_ff` / `max_tt` / `max_ff` (ns) | 12.22 / -10.34 / 10.28 | crash | 12.22 / -10.34 / 10.28 |
+
+Also re-run on the new build: `opensta.selftest.mjs`, `sdc.test.mjs`, `sta.test.mjs` pass; `sta-compare.sh` (shreg4, cnt8) is identical to native.
+
+**Run 2, with the rebuilt OpenSTA (2026-12-24): synthesis to signoff.** Same driver, settings and files as run 1. 45 min 41 s on Studio's own run timer. Logs: `logs/ibex-375/edge2/`.
+
+| Stage | Time | Peak memory | Result |
+|---|---|---|---|
+| Lint | 6 s | 0.8 GB | warnings |
+| Synthesis (with schematic step) | 1274 s | 1.8 GB | passes |
+| Pre-PnR STA (tt, ss, ff) | 57 s | 1.1 GB | **timing fails** (slow corner -33.93 ns) |
+| Floorplan and placement | 54 s | 2.2 GB | passes |
+| Clock tree | 91 s | 2.9 GB | passes |
+| Routing | 742 s | 4.6 GB | passes, router DRC 0, same wire length and vias as run 1 |
+| Post-route STA (9 corners) | 299 s | 5.2 GB | all 9 report; **timing fails**, worst setup -60.91 ns (`max_ss`), worst hold +0.32 ns; **max slew violated on 4,588 to 5,905 pins and max capacitance on 182 to 289**, by corner |
+| Signoff | 217 s | 6.0 GB | **Magic DRC 0, Netgen LVS match** (15,469 devices, 15,625 nets) |
+
+The clock tree report's 1,947 sinks is the gated core clock alone: the netlist has 1,948 flip-flops, the other one sits on the ungated `clk_i` tree (`cts.log`: nets `clk` 1,947 sinks, `clk_i_regs` 2, `clk_i` 1), and all 1,948 clock pins are driven by tree buffers. Slew and capacitance counts are from the native logs below.
+
+**Cost of the fix.** The first rebuild used `-fexceptions` (7.6 MB, 27 to 29 s per Ibex corner); it is the build the Edge run 2 above used. The build now in the folder uses the browser's own exception handling (`-fwasm-exceptions`): `sta.wasm` is 6.9 MB (5.8 before), all nine Ibex corner reports are byte-identical to the first rebuild, and a corner takes 18 to 23 s in Node against 19 to 21 s on the original build, so no measurable slowdown. Checked in Edge with a full Run All on the 4-bit counter; the whole Ibex run was not repeated with it. The binary in the folder is a later rebuild of the same sources and flags, made so that it reports its commit (`sta.wasm` 6,939,948 bytes); the nine Ibex corner reports are byte-identical, and the Edge check was made before this last rebuild. It needs Chrome or Edge 95, Firefox 100 or Safari 15.2 or newer.
+
+Peak memory is for the whole browser process tree with its driver; the least free memory on the laptop during the run was 1.06 GB, so a smaller or busier machine may not finish it.
+
+**Cross-check of the timing.** Native `sta` in `gf180`, on the routed netlist and SPEF made again in Node, with Studio's 0.05 pF output load, gives the same worst setup and hold slack as run 2 at all 9 corners (`logs/ibex-375/sta/native-load005.txt`). (The 9-corner table above was made with output load 0, which changes only `nom_ff` and `max_ff` setup.)
+
+Signoff here means DRC and LVS only: with the timing and the slew and capacitance violations above, this layout is not a usable chip. Synthesis times in the two tables include the schematic step, the Node time does not. The device count of LVS was not reconciled with the cell counts.
+
+![Ibex GDS in Studio](img/ibex-375-edge-gds.png)
+
+## 36. IR drop: Studio against LibreLane on the same layout (issue #378)
+
+Date: 2026-12-23. **Claimed:** for the same routed DEF and SDC, Studio prints the IR drop that LibreLane 3.0.2's own `OpenROAD.IRDropReport` step prints when that step is run with the container's plain OpenROAD `26Q2-254-g61932e897` (both power nets, worst and average), on `gf180mcuD`, `sky130A` and `ihp-sg13g2`, on the layouts below. **Not claimed:** that two different runs of a design give the same number (different layouts), that the number is right against silicon, or that a newer OpenROAD gives it.
+
+### Cause of the earlier difference
+
+Two things differed. Studio did not read the SDC or the extracted wires (SPEF) before PDNSim. And the two OpenROAD builds estimate cell power differently: the OpenROAD that ran the LibreLane steps here, the container's plain `26Q2-254-g61932e897`, contains OpenSTA `defec0b` (a full LibreLane run in this container uses `26Q1-1024-gdcf36133a` instead, which contains OpenSTA `857316ff`); Studio's OpenROAD `6f3f28c` contains OpenSTA `84c4d7e`, whose power code was rewritten (`Power.cc` 1,932 to 2,204 lines). With the same DEF, SDC and SPEF, `gf180` `tiny8` came to 4.465 mW natively and 2.754 mW in the browser; leakage agreed to 0.1 % (`logs/ir-378/power-split.txt`). With the native per-cell power put into the browser's PDNSim, it gave the native drops digit for digit, so grid, resistances and solver already agreed. OpenROAD's history between the commits has "regolden after proper power computation for vectorless activity propagation" (4292c5381), the likely change; not tested.
+
+### What Studio does now
+
+Studio already loads a second engine for the timing stages: OpenSTA built from `defec0b`, the commit inside the container's OpenROAD `26Q2` (not the one in the `26Q1` build that LibreLane's wrapper uses) (`web/vendor/opensta/defec0b-eh/`). No new download.
+
+1. OpenROAD `6f3f28c` routes, writes the DEF and SPEF as before, and also writes a netlist with every cell.
+2. OpenSTA `defec0b` reads the liberty, that netlist, the SDC (clocks propagated unless the SDC text mentions propagation anywhere, comments included, which is LibreLane's own rule in `scripts/openroad/common/io.tcl`) and the nominal SPEF, and prints the power of every cell (`ir_cell_power.rpt`).
+3. A second PDNSim run reads the LEF and the routed DEF and gets each cell's power with `set_pdnsim_inst_power`. It reads **no liberty**: that command adds to PDNSim's own estimate, and PDNSim only estimates cells it has a liberty for (`ir_solver.cpp`, `getInstancePower`), so there is nothing to add to. Without a liberty the units would be ohm and metre, so Studio first sets the units the liberty set in step 2 (without this, `sg13g2`, the only PDK here with its own wire resistances, read about 17,000 times too low).
+
+No correction factor or estimate of our own is involved. If a cell of the DEF that has a liberty model has no power, OpenSTA warns about the SPEF, two cells share a name, or a step fails, the report says "IR drop: not available" with the reason and shows no number. With the Magic extractor there is no SPEF at that point, and the note says the figure cannot be compared. The DEF and SPEF are unchanged by all this (byte-identical on the `counter10` and `tiny8` layouts before and after, the SPEF date line aside).
+
+### Setup and versions
+
+- Browser engines: OpenROAD `6f3f28c-viz` and OpenSTA `defec0b` as WebAssembly (versions in their `SOURCE.md`). The tables of numbers are from those files run in Node; the Edge table is from the page.
+- Traditional: container `gf180` (image `hpretl/iic-osic-tools:chipathon26`), LibreLane 3.0.2, `--pdk <pdk> --scl <library>`; the `OpenROAD.RCX` and `OpenROAD.IRDropReport` steps on Studio's DEFs were started with `python3 -m librelane.steps run`, which skips the `librelane` wrapper, so they ran with OpenROAD `26Q2-254-g61932e897` (their SPEF files say so), as did the direct `openroad` replays for per-cell power (their SPEF files say so; the direct `sta` was the container's `/foss/tools/openroad/bin/sta`), while the full `shreg4` runs that supplied the step settings ran with `26Q1-1024-gdcf36133a` (their SPEF files say so).
+- LEF and liberty files are byte-identical (md5) between `web/vendor/` and the container's PDKs.
+- Layouts, all routed by Studio: `counter10` (Studio recipe; DEF and SDC in `logs/ir-378/def/`), `tiny8` with both recipes, and `shreg4` (Studio recipe), which was not used while building this. Dies as in `pdk-flow.selftest.mjs`; period 24 ns (gf180), 20 ns (the others). The SDC is what Studio's "Export config" writes.
+
+### Exact steps
+
+```sh
+node web/studio/engines/pdk-flow.selftest.mjs <pdk> <design>            # Studio's layout (OUT=<dir> keeps the DEF; RECIPE=librelane MC=0 for Classic)
+node studio-ir.mjs <worktree> <pdk> <top> <routed.def> <sdc> <out>       # Studio's IR drop and per-cell power for that DEF
+python mkll.py; bash ll.sh; bash ll2.sh                                  # full LibreLane runs (shreg4), for the step configs
+python3 run-librelane-ir.py <cases> <those runs>                         # LibreLane's own OpenROAD.RCX + OpenROAD.IRDropReport on the DEF
+node mkcase.mjs ...; bash native-power.sh; bash why.sh; python table12.py; python why.py    # native per-cell power and the tables
+```
+
+Scripts and outputs are in `logs/ir-378/` (`ll.sh`, `ll2.sh`, `all.sh`, `native-power.sh`, `why.sh` run in the container).
+
+### Result on the same layout
+
+Worst / average drop in mV (PDNSim prints three significant figures), `VDD`/`VPWR` then `VSS`/`VGND`.
+
+| Layout | LibreLane 3.0.2 step | Studio | Verdict |
+|---|---|---|---|
+| gf180 `counter10` | 0.478 / 0.213, 0.587 / 0.194 | 0.478 / 0.213, 0.587 / 0.194 | match |
+| gf180 `shreg4` | 0.191 / 0.088, 0.208 / 0.079 | 0.191 / 0.088, 0.208 / 0.079 | match |
+| gf180 `tiny8`, Classic recipe | 1.050 / 0.405, 0.657 / 0.344 | 1.050 / 0.405, 0.657 / 0.344 | match |
+| gf180 `tiny8`, Studio recipe | 0.896 / 0.399, 0.775 / 0.377 | 0.896 / 0.399, 0.775 / 0.377 | match |
+| sky130A `counter10` | 0.195 / 0.028, 0.152 / 0.024 | 0.195 / 0.028, 0.152 / 0.024 | match |
+| sky130A `shreg4` | 0.075 / 0.011, 0.087 / 0.009 | 0.075 / 0.011, 0.087 / 0.009 | match |
+| sky130A `tiny8`, Classic recipe | 0.353 / 0.123, 0.471 / 0.109 | 0.353 / 0.123, 0.471 / 0.109 | match |
+| sky130A `tiny8`, Studio recipe | 0.429 / 0.123, 0.473 / 0.107 | 0.429 / 0.123, 0.473 / 0.107 | match |
+| sg13g2 `counter10` | 1.260 / 0.238, 0.654 / 0.138 | 1.260 / 0.238, 0.654 / 0.138 | match |
+| sg13g2 `shreg4` | 0.088 / 0.025, 0.340 / 0.051 | 0.088 / 0.025, 0.340 / 0.051 | match |
+| sg13g2 `tiny8`, Classic recipe | 1.330 / 0.135, 0.967 / 0.137 | 1.330 / 0.135, 0.967 / 0.137 | match |
+| sg13g2 `tiny8`, Studio recipe | 2.190 / 0.258, 1.110 / 0.201 | 2.190 / 0.258, 1.110 / 0.201 | match |
+| gf180 `adder2`, no clock | 0.110 / 0.054, 0.087 / 0.046 | 0.110 / 0.054, 0.087 / 0.046 | match |
+| sky130A `adder2`, no clock | 0.026 / 0.008, 0.027 / 0.007 | 0.026 / 0.008, 0.027 / 0.007 | match |
+| sg13g2 `adder2`, no clock | 0.137 / 0.023, 0.171 / 0.026 | 0.137 / 0.023, 0.171 / 0.026 | match |
+
+`adder2` is combinational and was not used while building this. Both sides get the same SDC with a virtual clock (what Studio exports for such a design), and the note in Studio says so. The `tiny8` Classic rows were also confirmed in whole runs of Studio's LibreLane Classic recipe on the final code, where the Routing stage passes its checkpoint SDC, not the exported one: same DEF, same four numbers on all three processes.
+
+![The same sky130A tiny8 DEF: LibreLane's IRDropReport beside Studio](img/ir-378-librelane.png)
+
+(Studio's IR run has no liberty, so PDNSim names its corner `default`.)
+
+### Per-cell power
+
+The 12 layouts with a clock, every cell of the DEF (177 to 2,485, including fill, tap, clock-buffer and tie cells and names with escaped brackets): no cell is missing on either side (`logs/ir-378/match-12.txt`).
+
+- Against the native `sta` binary (OpenSTA `defec0b`) reading the same netlist and SPEF: **0 cells differ** in any printed digit (9 significant).
+- Against native `openroad` with the same SPEF: up to 15 cells per layout differ by at most 1.9e-7 relative, one unit in the last digit of a single-precision number. OpenROAD reads its database, `sta` reads the netlist; the likely reason is the order of summing, not tested further.
+- Against native `openroad` with its own extracted SPEF: up to 1.8e-5 relative (`sg13g2` `tiny8`), from the two OpenRCX builds writing slightly different wire values.
+
+None of these changed a printed IR digit.
+
+### In the browser page (Edge, Run All)
+
+The DEF and SDC of each run were saved from the page and given to LibreLane's step (`studio-runall.js`, `edgecmp.py`).
+
+| Run | LibreLane | Studio page | Verdict |
+|---|---|---|---|
+| gf180 `counter` example, 120 um | 0.108 / 0.029, 0.082 / 0.024 | the same | match |
+| sky130A `counter` example, 80 um | 0.044 / 0.004, 0.026 / 0.003 | the same | match |
+| sg13g2 `counter` example, 100 um | 0.175 / 0.030, 0.777 / 0.079 | the same | match |
+| gf180 `squeeze-tiny8` demo, 150 um | 1.020 / 0.391, 0.826 / 0.372 | the same | match |
+
+All stages Pass (functional verification is not offered for the `squeeze-tiny8` demo), the note is shown, and the console has only the known blocked calls from `127.0.0.1` and the waveform viewer's preload notice.
+
+![Studio's IR drop rows and note, sky130A](img/ir-378-studio.png)
+
+### Cost
+
+The routing stage loads OpenSTA and a second PDNSim after routing. Extraction plus IR drop on `tiny8` in Node, before to after: gf180 8.5 to 11.0 s, sky130A 6.5 to 7.6 s, sg13g2 4.6 to 3.8 s (routing itself takes 36 to 143 s on these). Not timed separately in the browser.
+
+### Whole runs on `tiny8`
+
+Full LibreLane 3.0.2 Classic runs (synthesis to the IR-drop step, same Verilog, die, period and density) against Studio's two recipes. **The layouts are different** (different synthesis version, placement and clock tree), so no row is a comparison of the IR drop calculation and none is expected to match. These LibreLane runs were started with the `librelane` command, the wrapper, so they ran with OpenROAD `26Q1-1024-gdcf36133a` (known from the launch script; the run folders were not kept, so no file of theirs prints the version). Studio's numbers are the ones in the table above (its layouts with the exported SDC).
+
+| `tiny8` | gf180 | sky130A | sg13g2 |
+|---|---|---|---|
+| LibreLane, with Studio's exported SDC | 1.080 / 0.479, 0.734 / 0.436 | 0.579 / 0.124, 0.414 / 0.108 | 0.551 / 0.099, 0.835 / 0.115 |
+| LibreLane, its default SDC (none given) | 0.818 / 0.516, 0.902 / 0.509 | 0.483 / 0.130, 0.415 / 0.114 | 0.624 / 0.099, 0.735 / 0.144 |
+| Studio default recipe | 0.896 / 0.399, 0.775 / 0.377 | 0.429 / 0.123, 0.473 / 0.107 | 2.190 / 0.258, 1.110 / 0.201 |
+| Studio, LibreLane Classic recipe | 1.050 / 0.405, 0.657 / 0.344 | 0.353 / 0.123, 0.471 / 0.109 | 1.330 / 0.135, 0.967 / 0.137 |
+
+With no SDC given, LibreLane uses its own `base.sdc` and reads differently on the same DEF (`ir_base`, `logs/ir-378/B-librelane-step.txt`). Studio always passes the SDC it exports.
+
+### Checks
+
+`ir.selftest.mjs` fails if the power engine reports a commit other than `defec0b`, if a DEF cell has no power, if the corner, supply or resistances differ from the step's `config.json`, if a failed power step still shows a number, or if the `counter10` layouts do not give LibreLane's numbers on any PDK. `pnr`, `cts`, `opensta` and `pdk-flow` selftests and the fast test set were run; results in `logs/ir-378/match-12.txt`. An adversary review by another model and the answers: `logs/ir-378/adversary-review-2.txt`.
+
+### What is NOT validated
+
+- Designs larger than `tiny8` (2,485 cells); multi-clock designs, macros, voltage source files (`VSRC_LOC_FILES`), an SDC other than the one Studio exports.
+- A multi-corner IR drop: like LibreLane's step, only the nominal typical corner.
+- Cells outside the one standard-cell library (macros, a second library): Studio cannot place them today. PDNSim gives a cell with no liberty no power, here as in LibreLane.
+- IR drop against silicon or any second IR tool. PDNSim's shortcut through a supply pin's own shapes (section 29) applies to LibreLane's number as much as to Studio's. The power is from default switching activity, not from simulation.
+- A newer OpenROAD or LibreLane: its OpenSTA estimates power differently, so it will print other numbers than these.
+- The `IRDropReport` step with OpenROAD `26Q1-1024-gdcf36133a`, the build a full LibreLane run in this container uses: it was not run on these layouts.
+- Native OpenROAD `6f3f28c`: a build of it was not available; its own power estimate is no longer what Studio uses.
+
+## 37. PicoRV32: Studio against LibreLane from the same netlist (issue #383)
+
+Date: 2026-12-29. **Claimed:** on PicoRV32 with the settings below, Studio's LibreLane Classic recipe ends with 0 router DRC errors, 0 Magic DRC errors, 0 antenna violating nets and a Netgen LVS match; LibreLane, started from Studio's synthesis netlist, ends with the same four results, and its wire length and via count are close to Studio's. **Not claimed:** that the two layouts or their setup slacks are the same (they are not, see below), or that LibreLane from the same RTL agrees (it failed in detailed routing). This replaces the "comparison pending" status of section 32 for this setup only.
+
+### Design and setup
+
+- `picorv32.v` (YosysHQ/picorv32, ISC licence), sha256 `a85bb379...99ee`, top `picorv32`, clock `clk`, period 66.667 ns, die `600 x 600 um`, placement density 50 %, `gf180mcuD` 7-track cells, IO delays 20 % of the period, load 0.05 pF, clock uncertainty 0.1 ns, nine timing corners.
+- CTS buffer list and root buffer are set natively to Studio's values. Same PDK LEF, tech LEF and typical liberty on both sides (compared byte for byte).
+- Settings file: `logs/cv32e40p/designs/picorv32.json`. Script: `logs/cv32e40p/run.mjs`.
+
+### How OUR browser flow was run
+
+- Local build of commit `4064634`, headless Microsoft Edge 159, cross-origin isolated page, Flow recipe "LibreLane Classic", Timing repair on. The script sets the page's own controls and presses Run.
+- Engines: `@yowasp/yosys@0.68.1207`; OpenROAD `6f3f28c`; OpenSTA `defec0b`; Magic `bed8d4f`; Netgen `3cb047b`. Studio runs detailed routing on 1 thread.
+- All stages ran; 46 minutes of stage time in the browser, of which routing 34 minutes. Highest stage peak memory 2.2 GB.
+- Pre-PnR STA shows **Fail**: worst setup -29.94 ns at `ss_125C_4v50` on the netlist before any repair. After routing the worst setup of the nine corners is +19.60 ns.
+
+### How the TRADITIONAL flow was run
+
+- Container image `hpretl/iic-osic-tools:chipathon26`, LibreLane `v3.0.2`, OpenROAD `26Q1-1024-gdcf36133a` (the build LibreLane's wrapper puts first on `PATH`; the container's plain `openroad` is `26Q2-254-g61932e897` and was not used by these runs), Yosys `0.64`, OpenSTA `3.1.0`, Magic `8.3.636`, Netgen `1.5.318`, open_pdks `7b70722e`.
+- Config and SDCs: `logs/picorv32-383/native-config.json`, `pnr.sdc`, `signoff.sdc`. Both runs were started in the job folder inside the container:
+```sh
+librelane --manual-pdk --pdk-root /foss/pdks -p gf180mcuD -j 4 --run-tag A config.json
+librelane --manual-pdk --pdk-root /foss/pdks -p gf180mcuD -j 4 --run-tag B --from OpenROAD.CheckSDCFiles --with-initial-state studio_state.json config.json
+```
+- **Run A**, LibreLane from the same RTL, with the settings above: **failed** in step 44, detailed routing. The first routing pass ended with 0 violations; the post-route antenna repair found 2 nets, added 2 diodes, and the second pass stopped with `DRT-0073` (no access point on the input pin of three `clkbuf_8` cells). Log: `logs/picorv32-383/native-a-drt-0073.txt`. It was not retried with other settings, so there is no native signoff from RTL.
+- **Run B**, LibreLane from Studio's synthesis netlist (`--from OpenROAD.CheckSDCFiles --with-initial-state`): reached signoff. 14 minutes. A first attempt at run B was stopped by the script because the laptop ran out of free memory; it was started again, unchanged.
+
+### Side by side
+
+The pictures come from different viewers: Studio draws the routed wires, LibreLane's render (KLayout) draws every layer.
+
+| Studio, after detailed routing | LibreLane run B, final GDS |
+|---|---|
+| ![](img/picorv32-383-studio-route.png) | ![](img/picorv32-383-librelane.png) |
+
+### Numbers
+
+The script's verdicts, Studio against run B (synthesis against run A): **61 identical, 99 close, 98 differ, 0 missing.** "close" means inside the limits at the top of `logs/cv32e40p/compare.mjs`; it is not a match. Full table: `logs/picorv32-383/report.md`.
+
+| Metric | Studio | LibreLane B (synthesis rows: run A) | Verdict |
+|---|---|---|---|
+| Synthesis: cells (run A) | 9,147 | 8,321 | differs, +9.9 % |
+| Synthesis: cell area, um2 (run A) | 229,365 | 239,351 | differs, -4.2 % |
+| Instances after routing | 9,900 | 9,894 | close |
+| Buffers after design repair | 464 | 554 | differs, -90 |
+| Clock buffers and inverters after CTS | 654 | 560 | differs, +94 |
+| Routed wire length, um | 581,740 | 584,855 | close |
+| Vias | 76,132 | 76,182 | close |
+| Router DRC errors | 0 | 0 | identical |
+| Magic DRC errors | 0 | 0 | identical |
+| Antenna violating nets | 0 | 0 | identical |
+| LVS | match (9,900 devices, 9,937 nets) | match | identical |
+| Setup slack, typical corner, ns | 29.07 | 35.08 | differs, -17 % |
+| Setup slack, worst of nine corners, ns | 19.60 | 22.87 | differs, -14 % |
+| Hold slack, worst of nine corners, ns | 0.430 | 0.431 | close |
+| Setup and hold TNS, all corners | 0 | 0 | identical |
+| Power, typical corner, W | 0.0489 | 0.048 | close |
+
+- The setup slack difference does not come from the timing engine: one native OpenSTA, reading each flow's own netlist and extracted wires, gives these numbers, and on run B's own files it gives LibreLane's slacks in all 36 values. Total wire capacitance and resistance of the two extractions are within 1 % of each other. The 66.667 ns period leaves a large margin; at a tighter period this difference could decide pass or fail.
+- The first layout difference is in design repair. The 464 and 554 count one group of buffer cells only; counting every buffer and delay cell the totals are 563 and 562, and the cell types differ.
+- **Cause, found later (2026-12-31).** Two parts. This build of Studio repaired timing with the typical corner only, while LibreLane loads all nine; section 38 has the same design with one corner loaded per timing library (slow, typical, fast), which gave the same files as loading all nine wherever both were run (worst corner +23.40 ns, typical corner +31.03 ns). What remains is **not explained**. The OpenROAD version is the likely part, because it changes how many buffers are inserted (section 38), but no post-route slack was measured with only the version changed. The extra cells Studio excludes from repair did not change the buffer count when tried on LibreLane's own OpenROAD build (562 with and without).
+
+### What is NOT validated
+
+- Any signoff from the same RTL in LibreLane (run A failed). Why run B routes where run A does not is not known. Run A was not repeated with LibreLane's default CTS buffer list, so whether the list set from Studio contributed is not known.
+- A like-for-like tool comparison: the two sides use different tool builds (versions above) and thread counts (1 and 4).
+- The `ss` and `ff` liberty files, the extraction rules and the DRC and LVS decks were not compared byte for byte.
+- Logic equivalence of either result to the RTL; no simulation of the final netlist.
+- KLayout DRC and the GDS XOR in the browser (Studio does not run them). The two GDS files were not XORed against each other; only shape counts per layer were compared, and several metal and via layers differ.
+- The cause of the differences in synthesis and in clock buffer count, and of the setup slack difference that remains after the repair change of section 38.
+- Repeatability of the browser run: one run on this commit. (An earlier run of the same script, with an older Studio build but a byte-identical synthesis netlist, also saw run A fail in detailed routing and run B finish with the same wire length and worst setup slack.) Other designs, other settings, `sky130A` and `ihp-sg13g2`. The live site (this was a local build).
+
+## 38. Timing repair: Studio against LibreLane, all timing corners (issue #379)
+
+Measured 2026-12-28 and 29. **Claimed:**
+
+1. On 8 flows where it drops corners, loading one timing corner per library gives the same DEF, netlist and SDC files as loading every corner name.
+2. On three small designs (seven design and PDK pairs), the browser's OpenROAD build and native OpenROAD at the same commit, given the same input files, write byte-identical files in buffer repair, detailed placement, clock tree and the repair after it. On Ibex three of the four steps are identical and buffer repair differs slightly.
+3. On `counter10` (`gf180mcuD`), with the settings that ship, the repair buffer cells are the ones LibreLane uses, and router and Magic DRC end at 0.
+
+**Read with this:** on `gf180mcuD`, every run except the "list on" ones had the extra do-not-use list (`pinBuffer`, below) **off**; it is now on by default. The other two PDKs have no such list, so their one-per-library runs used the settings that ship. The step replay loaded all corner names. On `gf180mcuD` the full shipped combination was run on `counter10` and on PicoRV32 only. **Not claimed:** that Studio and LibreLane give the same layout or slack. **The speed bar (each repair step within twice LibreLane's time) is NOT met.**
+
+### Design and setup
+
+- What changed: with "Timing repair" on (the default), both Studio recipes repair as LibreLane 3.0.2 Classic does. `repair_design`, the clock tree and `repair_timing` run LibreLane's own Tcl with the PDK's timing corners and its margins (slew and cap 20 %, setup 0.05 ns, hold 0.1 ns, at most 50 % buffers). Other steps load the typical corner only, as LibreLane does.
+- **Corners.** `gf180mcuD` and `sky130A` have nine corner names and three libraries; each pair of names with one library also has the same wire RC in LibreLane's `resolved.json`. By default Studio loads each library once and copies its slack to the other names, so nine reported slacks are three computed values. `ihp-sg13g2` has three corners and three libraries, so nothing is dropped. LibreLane itself loads all of them by default (`DEDUPLICATE_CORNERS` false). This copying applies to the repair steps' estimated-wire slacks, not to the post-route timing report.
+- Corners are loaded in the order LibreLane's step logs show, which differs per PDK.
+- **Do-not-use list.** LibreLane's `drc_exclude.cells`, plus, on `gf180mcuD` only, `buf_1` and the other delay cells (`pinBuffer`, on by default). Without the extra entries the browser build picks `buf_1` where LibreLane picks `dlyb_1` (section 26). `sky130A` and `ihp-sg13g2` have no extra list.
+- A design with no clock gets no clock tree and still gets the repair after it (`adder2`).
+- Practice physical problems keep the earlier repair (typical corner, no margins), because their limits were measured with it. On `tiny8`, Practice's placement and clock tree calls wrote the same DEF and netlist as the code before this change (`logs/resize-379/practice.mjs`).
+- Designs: `counter10`, `tiny8`, `adder2` (small test designs, in `web/studio/engines/pd.flow.mjs`) and Ibex (`ibex_top`, 50 ns, 1000 x 1000 um, section 35).
+
+### How OUR browser flow was run
+
+- Code of commit `1652a80` (except the one shipped-settings run, below), run in **Node**, not in a browser page: OpenROAD `6f3f28c` threaded build (4 threads) with the engines in `web/vendor/`; `web/studio/engines/pdk-flow.selftest.mjs` for the small designs and `logs/resize-379/swapB.mjs` (placement and clock tree) for Ibex. Script of the whole comparison: `logs/resize-379/queue3.sh`.
+- Switches, for comparisons only: `LL_DEDUP=0` loads all corner names, `LL_PIN=0` turns the extra list off.
+- Commit `2a3766f` then made one corner per library and the list the defaults. Later commits on this branch changed routing, antenna and extraction code, not the repair steps. Apart from that run, nothing below was run again on them.
+- The shipped-settings run (`gf180mcuD` `counter10`) was made with `2a3766f`, as the issue #379 comment records.
+
+### How the TRADITIONAL flow was run
+
+- Container image `hpretl/iic-osic-tools:chipathon26`, LibreLane `v3.0.2`, Classic flow, started with the `librelane` command, which uses OpenROAD `26Q1-1024-gdcf36133a` (the SPEF files of the full `counter10`, `tiny8` and Ibex runs say so; the shorter timing runs used the same command).
+```sh
+librelane --manual-pdk --pdk-root /foss/pdks -p <pdk> -s <library> -j 3 --overwrite --run-tag ref --to OpenROAD.ResizerTimingPostCTS config.json   # step times
+librelane --manual-pdk --pdk-root /foss/pdks -p gf180mcuD -s gf180mcu_fd_sc_mcu7t5v0 -j 3 --overwrite --run-tag full --to Magic.DRC config.json   # buffer cells, DRC, slack
+```
+- Small-design configs are written by `logs/resize-379/ref.mjs` (Studio's SDC, the same die and density, root clock buffer set to Studio's). Ibex: `logs/resize-379/config.json` and `native.sh`; it differs from stock LibreLane (Studio's SDC, fixed die, CTS root buffer `clkbuf_8`, no NDR, latch map, linter errors not fatal).
+- **Step replay** (claim 2) is a different comparison: each browser step's own input files and Tcl, run again in native OpenROAD `6f3f28cc85`, built from source for this (`logs/resize-379/replay.sh`). The container's `26Q2-254-g61932e897` cannot open databases written by `6f3f28c`.
+
+### Screenshots
+
+None. The comparison was on files and numbers.
+
+### Numbers
+
+Tables from the comparison queue: `logs/resize-379/results.txt`. The browser-page numbers and the same-input Ibex times come from issue #379 comments; the Ibex table further down from `logs/resize-379/STATUS.md`.
+
+| Comparison | Result | Verdict / reason |
+|---|---|---|
+| One corner per library against all names: `counter10`, `tiny8` (`gf180mcuD`, `sky130A`), `adder2` (`gf180mcuD`), "LibreLane Classic" recipe `counter10` (`gf180mcuD`, `sky130A`), Ibex placement and clock tree | DEF, netlist and SDC identical | match (8 flows) |
+| The same on `ihp-sg13g2` (`counter10`, `tiny8`, Classic `counter10`) | identical | match, but no corner is dropped there, so this only shows the run repeats (3 flows) |
+| Same, with the extra list on (`counter10`, `gf180mcuD`) | routed DEF, netlist, SPICE and LVS report identical | match |
+| Step replay, three small designs (seven design and PDK pairs), four steps | 81 of 81 DEF, netlist and SDC files identical | match |
+| Step replay, Ibex, four steps | 10 of 12 files identical; the two that differ are the DEF and netlist of `repair_design` | differs |
+| Ibex `repair_design`: buffers inserted | browser 898, native 899 (292 nets both) | differs; same on repeat (native with 1 and 4 threads), so a build difference; cause not found |
+| Ibex `repair_design`: setup, slow corner; cell area | -15.373 / -15.369 ns; 400,824 / 400,850 um2 | close |
+
+Each replayed step starts from the browser's input, so the identical later Ibex steps do not mean the two flows would end the same.
+
+**Buffer cells and signoff, `gf180mcuD`** (each flow from its own synthesis; post-route, typical corner):
+
+| | Studio, list on (shipped) | LibreLane | Studio, list off |
+|---|---|---|---|
+| `counter10` buffers | 12 `dlyb_1`, 3 `clkbuf_8` | 12 `dlyb_1`, 3 `clkbuf_8` | 12 `buf_1`, 3 `clkbuf_8` |
+| `counter10` setup / hold, ns | 16.09 / 0.854 | 15.88 / 0.813 | 16.80 / 0.846 |
+| `tiny8` buffers | 32 `dlyb_1`, 4 `buf_4`, 5 `clkbuf_8`, 1 `clkbuf_1`, 1 `clkbuf_2` | 32 `dlyb_1`, 4 `buf_4`, 5 `clkbuf_8`, 1 `buf_1` | 33 `buf_1`, 4 `buf_4`, 5 `clkbuf_8`, 1 `clkbuf_2` |
+| `tiny8` setup / hold, ns | 9.79 / 0.781 | 10.77 / 0.814 | 10.70 / 0.744 |
+| Router and Magic DRC, both designs | 0 | 0 | 0 |
+
+`counter10` cells match; `tiny8` differs (two buffers against one). On `tiny8` the list brings the cells close to LibreLane's but moves setup slack further from it. The `tiny8` runs with the list on used all corner names.
+
+**Time per repair step**, seconds, browser engine in Node with one corner per library / LibreLane's own step time:
+
+| Design | `repair_design` | Clock tree | Repair after clock tree | Within twice? |
+|---|---|---|---|---|
+| `counter10` gf180mcuD | 18.9 / 10.3 | 23.6 / 16.8 | 18.6 / 10.3 | yes |
+| `tiny8` gf180mcuD | 22.0 / 11.3 | 27.3 / 17.9 | 21.4 / 11.1 | yes |
+| `adder2` gf180mcuD | 17.9 / 10.7 | no clock | 17.8 / 10.7 | yes |
+| `counter10` sky130A | 11.9 / 7.0 | 16.1 / 14.1 | 11.2 / 6.9 | yes |
+| `tiny8` sky130A | 14.4 / 7.8 | 20.2 / 14.7 | 11.5 / 7.7 | yes |
+| `counter10` ihp-sg13g2 | 5.5 / 1.2 | 10.6 / 7.4 | 5.0 / 1.2 | **no** (4.8 and 4.3 times) |
+| `tiny8` ihp-sg13g2 | 6.1 / 1.6 | 11.7 / 7.5 | 5.7 / 1.6 | **no** (3.9 and 3.7 times) |
+| Ibex gf180mcuD | 78.6 / 105.7 | 72.7 / 84.8 | 435.6 / 108.0 | **no** (4.0 times, last step) |
+
+- The two sides work on different netlists and placements, and LibreLane loads every corner name. The extra list was off.
+- With all corner names the small `gf180mcuD` and `sky130A` designs were 2.9 to 5.3 times LibreLane's time, and Ibex took 237.7, 224.7 and 1295.2 s.
+- Same inputs on both sides (Ibex, all nine names): browser engine 238, 225 and 1295 s against native `6f3f28c` 70, 52 and 317 s, 3.4 to 4.3 times (issue #379 comment; the replay logs hold no times).
+- Ibex, placement to repaired clock tree, whole Node run: 1873 s with all names, 698 s with one per library; peak process memory 3302 and 2475 MB. Whole Node runs of the small designs with one per library: 96 to 272 s, peak 1.9 to 4.0 GB (these runs also do gate-level simulation, equivalence check and nine-corner STA).
+
+The comparison queue ended with exit code 1: the first tries of the "LibreLane Classic" runs failed and passed when run again, and the buffer-pick script stopped on an `Infinity` in LibreLane's metrics, so LibreLane's values above were read from its netlists and state files by hand.
+
+**In a browser page** (Edge, 2026-12-28, `counter10` `gf180mcuD`, Run All, 4 OpenROAD threads, one run each, **before the defaults changed**). Memory is the sum of private memory over the browser's processes.
+
+| | Before this change | All nine corners, one worker per step | One per library, one worker for several steps |
+|---|---|---|---|
+| Repair steps: `repair_design`, clock tree, after clock tree, s | - | 52.8 / 67.8 / 55.2 | 19.6 / 22.7 / 20.3 |
+| LibreLane's time for the same, from a separate LibreLane run, s | | 9.5 / 15.8 / 9.4 | 9.5 / 15.8 / 9.4 |
+| Placement / Clock Tree stage, s | 11 / 11 | 71 / 134 | 37 / 54 |
+| Whole flow, s | 117 | 303 | 199 |
+| Peak memory, MB | 2,173 | 2,171 | not measured with a worker per step |
+
+With one corner per library two of the three steps were just over twice (2.1 and 2.2 times). The combination that ships (one corner per library, one worker per step, list on) was **not timed on `counter10`** in a browser; the PicoRV32 run below used it.
+
+**PicoRV32, all in the browser page** (2026-12-31, commit `9beb5b7`, headless Edge 159, "LibreLane Classic" recipe, the settings that ship). Same RTL and settings as section 37, and a byte-identical synthesis netlist, so section 37's one-corner run and its LibreLane run B (OpenROAD `26Q1-1024-gdcf36133a`) are the references; LibreLane was not run again. Slack is each flow's own post-route timing with extracted wires.
+
+| Metric | Studio, one corner (section 37) | Studio, this change | LibreLane B | This change against LibreLane |
+|---|---|---|---|---|
+| Setup slack, worst of nine corners, ns | 19.60 | 23.40 | 22.87 | +2.3 % |
+| Setup slack, typical corner, ns | 29.07 | 31.03 | 35.08 | differs, -11.5 % |
+| Hold slack, worst of nine corners, ns | 0.430 | 0.432 | 0.431 | close |
+| Buffers `repair_design` inserted, without the 235 port buffers each side also has | 320 | 575 | 319 | differs |
+| Routed wire length, um | 581,740 | 592,929 | 584,855 | +1.4 % |
+| Vias | 76,132 | 78,127 | 76,182 | +2.6 % |
+| Router DRC / Magic DRC / antenna nets | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | identical |
+| LVS | match | match (10,146 devices) | match | identical |
+
+In the section 37 run the worst path at the typical corner was one input to output path (`resetn` to `mem_la_read`), not a path between registers, where Studio had 44.8 ns against LibreLane's 44.2. The worst path of the new run was not looked at. The larger buffer count follows the OpenROAD version: on LibreLane's own placed database, `repair_design` inserted 319 buffers with `26Q1-1024-gdcf36133a` and 604 with `6f3f28c`, whose log reports 60 fanout violations that the older build does not. Which source change causes this is not known. Logs: `logs/picorv32-383/studio-corners-reports.txt`, `repair-counts.txt`, `swap-all.sh`, `swap-one.sh`. Stage times in the page: placement 111 s, clock tree 78 s, routing 37 min; highest stage peak memory 2.2 GB.
+
+### Why the change was made (Ibex)
+
+The default recipe ended far behind at the slow corner (section 35). One change at a time on LibreLane's own placement, slow-corner setup slack after the clock tree repair, estimated wires, all judged by one script (`logs/resize-379/judge.tcl`, run in the container's plain `openroad`, `26Q2-254-g61932e897`; the version is not printed in its logs):
+
+| Setting | Setup slack, ns |
+|---|---|
+| LibreLane's | +0.29 |
+| Typical corner only | -5.03 |
+| No margins | +0.08 (more slew violations) |
+| Studio's synthesis netlist through LibreLane's layout steps | -0.07 |
+
+So synthesis is not the cause. The single-setting runs call LibreLane steps one at a time (`chain.py`); that way of starting them skips the `librelane` command's OpenROAD and uses the container's `26Q2` build (as found in section 36; not checked on these files). Routed and extracted, LibreLane's own Ibex also misses 50 ns at the slow corner (-23.8 ns at `nom_ss`, -29.5 ns worst), so this change does not make Ibex meet timing.
+
+### Differences from LibreLane that remain
+
+- Studio's SDC has the clock, input and output delays, output load and clock uncertainty. LibreLane's default `base.sdc` also sets maximum fanout (10), a 5 % timing derate, a clock transition and driving cells. Studio does not set them. Its `repair_design` can still report fanout violations: on PicoRV32 it found 60 with no fanout limit in the SDC, where LibreLane's older OpenROAD found none on the same netlist.
+- Studio's global and pin placement differ from LibreLane's; on Ibex they cost about 9.7 ns at the slow corner (before routing). Cause not known.
+
+### What is NOT validated
+
+- With the shipped settings: `gf180mcuD` `tiny8`, `adder2`, Ibex and the step replay. In a browser page it was run on PicoRV32 only. `sky130A` and `ihp-sg13g2` were not run again after `2a3766f`.
+- The step replay of the "LibreLane Classic" recipe, and of global and pin placement.
+- Routed results against LibreLane for `sky130A` and `ihp-sg13g2` (LibreLane ran there for step times only) and for Ibex.
+- Routed timing against LibreLane beyond the `counter10` and `tiny8` table above.
+- The threaded engine against a native threaded run of a whole flow.
+- Designs, clock periods and settings other than these. Repeatability of the timings: one run each.
+
+**Check.** `node web/studio/engines/repair.selftest.mjs` fails if a repair step reads the wrong corners, order or library, reports a missing or non-numeric slack, or runs without LibreLane's margins. It passed at `1652a80`; not run again after the default change.
+
+## 39. Processor table on the landing page (issue #392)
+
+Date: 2026-12-31. **Claimed:** the numbers in the table below are what the tools printed, or plain arithmetic on what they printed, for one Studio run of each core. All six layouts have 0 router DRC errors, 0 Magic DRC errors and a Netgen LVS match. **Ibex misses its 50 ns clock**, and **all six have max slew and max capacitance violations**. **Not claimed:** that LibreLane gets the same numbers (PicoRV32 has a partial comparison in sections 37 and 38; for the other five there are no LibreLane layout, timing, power or signoff numbers), that any core runs at the max clock shown, or that the layouts are ready to be made.
+
+**In short:**
+
+- **Max clock** is from OpenSTA, register to register, on the routed layout. **Power** is from OpenSTA at the clock of the run, with default switching activity.
+- **Gate equivalents** are cell area divided by the area of one NAND2. Every core includes its registers, built from flip-flops, with no memory blocks.
+- After routing, all six still have some signals over the library's slew and load limits. Ibex misses its clock at the slow corner.
+- The flow ran on the CPU, in the browser. Each core was run once, and these layouts were not manufactured.
+- **Die pictures:** drawn from the real layouts and coloured to look like die photos; they are not photographs. Coral is registers, gold is multiplexers, pink is XOR and adder cells, blue and teal are other logic, pale is buffers and navy is empty.
+
+### Designs and settings
+
+| Core | Source | Commit | Top, clock port | sha256 of the file given to Studio |
+|---|---|---|---|---|
+| PicoRV32 | [YosysHQ/picorv32](https://github.com/YosysHQ/picorv32), ISC; `picorv32.v` as it is at this commit | `f99cd747` | `picorv32`, `clk` | `a85bb379...` |
+| FemtoRV32 Quark | [BrunoLevy/learn-fpga](https://github.com/BrunoLevy/learn-fpga), BSD-3-Clause; declarations moved above first use (Studio's lint rejects the original), equivalence proven with Yosys, 1806 of 1806 points | `f5ada24a` | `FemtoRV32`, `clk` | `afa186a8...` |
+| SERV | [olofk/serv](https://github.com/olofk/serv), ISC; `rtl/*.v` joined with `cat` in this order: `serv_rf_top serv_rf_ram_if serv_rf_ram serv_top serv_state serv_decode serv_immdec serv_bufreg serv_bufreg2 serv_ctrl serv_alu serv_rf_if serv_mem_if serv_csr serv_aligner serv_compdec serv_debug`; `serv_synth_wrapper.v` left out; default parameters | `f200eb2e` | `serv_rf_top`, `clk` | `72ffa990...` |
+| Ibex | [lowRISC/ibex](https://github.com/lowRISC/ibex), Apache-2.0; `small` configuration converted to Verilog with sv2v, clock gate appended (section 35) | `85b41d55` | `ibex_top`, `clk_i` | `a52679c8...` |
+
+Designers, from the source file headers and the project pages: PicoRV32 [file header](https://github.com/YosysHQ/picorv32/blob/main/picorv32.v); FemtoRV32 Quark [file header](https://github.com/BrunoLevy/learn-fpga/blob/f5ada24ae6cca67d99889daec2c4ee44a6e59417/FemtoRV/RTL/PROCESSOR/femtorv32_quark.v) (Bruno Levy, Matthias Koch) and [Bruno Levy's profile](https://github.com/BrunoLevy) (Inria); SERV [file header](https://github.com/olofk/serv/blob/f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8/rtl/serv_top.v); Ibex [README](https://github.com/lowRISC/ibex#readme) (Zero-riscy, PULP, lowRISC) and [file header](https://github.com/lowRISC/ibex/blob/85b41d552f14f17c3ef7e45d49f92fa216289785/rtl/ibex_alu.sv) (ETH Zurich, University of Bologna).
+
+| CV32E40P | [openhwgroup/cv32e40p](https://github.com/openhwgroup/cv32e40p), Solderpad 0.51; v1.8.3 converted to Verilog with sv2v v0.0.13, clock gate added (`logs/cv32e40p/convert.sh`) | `360d2728` | `cv32e40p_top`, `clk_i` | `ad7bd8ca...` |
+| TinyQV | [MichaelBell/tinyQV](https://github.com/MichaelBell/tinyQV), Apache-2.0; the CPU only, `cpu/*.v` joined with `cat` in this order: `cpu core decode register alu counter time buffer`; default parameters (16 registers); the flash and RAM controller, peripherals and scratch RAM are outside | `9a83e584` | `tinyqv_cpu`, `clk` | `5ca3f66b...` |
+
+All runs: `gf180mcuD`, 7-track cells, placement density 50 %, synthesis `AREA 0`, IO delays 20 % of the period, load 0.05 pF, clock uncertainty 0.1 ns, nine timing corners, parasitics from OpenRCX.
+
+### How Studio was run
+
+- Local build of the page, headless Microsoft Edge 159. PicoRV32 on commit `9beb5b7`; the other five on `3399f17`. Between the two, the page's JavaScript changed: a missing import that stopped Placement and Clock Tree when timing was still missed after repair, handling of designs without a clock, options for the non-LibreLane recipe, the thread setting when the threaded build does not start, the timing warning and some text. None of these is expected to change a LibreLane Classic run of a clocked design, but PicoRV32 was not run again on `3399f17` to prove it.
+- Flow recipe "LibreLane Classic", OpenROAD place and route, Timing repair on, Multi-corner on. The script `logs/cv32e40p/run.mjs` sets the page's own controls and presses Run All; the values it set are in `logs/processors-392/<core>/opts.json`. Stages, in order: lint, synthesis, pre-layout STA, floorplan and placement, clock tree, routing, post-route STA, signoff (GDS, Magic DRC, extraction, Netgen LVS).
+- Engines (`web/vendor/*/SOURCE.md`): Yosys `@yowasp/yosys@0.68.1207`; OpenROAD `6f3f28c` (some steps printed 4 threads, others 1); OpenSTA `defec0b`; Magic `bed8d4f`; Netgen `3cb047b` with one fix; PDK files from open_pdks `7b70722`.
+- Laptop: AMD Ryzen 9 6900HS, 16 GB RAM, NVIDIA RTX 3050 Laptop GPU, Windows 11. The flow computes on the CPU.
+
+### How the TRADITIONAL flow was run
+
+PicoRV32: section 37 (LibreLane 3.0.2 from Studio's synthesis netlist; its run from RTL failed in detailed routing) and section 38 (the comparison for the repair code used here). LibreLane was also started again beside each of the six runs behind this table, with the same settings, and was stopped because the laptop ran out of free memory; the PicoRV32 comparison therefore rests on the earlier LibreLane run. For FemtoRV32 Quark, SERV, Ibex, CV32E40P and TinyQV there are no LibreLane layout, timing, power or signoff numbers, and no pictures. SERV's LibreLane synthesis from RTL did finish: Studio had 174 cells fewer (-2.9 %).
+
+### Screenshots
+
+Studio's Layout view after detailed routing.
+
+| PicoRV32 | FemtoRV32 Quark |
+|---|---|
+| ![](img/proc-392-picorv32.png) | ![](img/proc-392-femtorv32-quark.png) |
+| **SERV** | **Ibex** |
+| ![](img/proc-392-serv.png) | ![](img/proc-392-ibex.png) |
+| **CV32E40P** | **TinyQV** |
+| ![](img/proc-392-cv32e40p.png) | ![](img/proc-392-tinyqv.png) |
+
+PicoRV32 LibreLane picture: section 37.
+
+The die pictures on the landing page are drawn from the GDS files with KLayout and coloured to look like die photos. The colour is the kind of standard cell that stands out in each area (registers, multiplexers, XOR and adders, other logic, buffers, empty); wires and power straps are the metal layers. The cut corners are only the shape of the picture. They show placement, not a measurement.
+
+### How each column is obtained
+
+- **Max clock:** the fmax printed by OpenSTA's `report_clock_min_period` (it uses the unrounded period) on the routed netlist with the run's constraints, one extracted-wire file and one timing library per corner (`logs/processors-392/fmax.mjs`, the same OpenSTA build as the page). It is run without port paths, so it is meant to be register to register: on PicoRV32, FemtoRV32 Quark and SERV the longest path in all nine corners goes through a port, where the constraints assume an input and output delay of 20 % of the period, and that is an assumption about the outside, not the core. ss, tt and ff are each the slowest of the three wire corners of that library. The command looks only at paths that start and end on the same clock edge, so latch and clock-gate checks are left out.
+- **Power:** OpenSTA `report_power` total, per corner; ss, tt and ff at the `max` wire corner. It is at the clock of the run (not at the max clock), with OpenSTA's default switching activity, so cores run at different clocks cannot be compared directly.
+- **Slack and slew / capacitance violations:** from the run's own nine post-route timing and check reports. The slack and power recomputed for the max clock table agree with those reports in all nine corners of all six cores.
+- **Cells, cell area, flip-flops:** Yosys `stat` after synthesis, before buffers, clock tree, taps and fill are added.
+- **Gate equivalents:** cell area / 10.976 um2, the area of `gf180mcu_fd_sc_mcu7t5v0__nand2_1` in the synthesis liberty, rounded.
+- **Die:** the size set for the run (not found by the tool). **Run time:** the page's own "Run ... in" line. **DRC, LVS:** the page's Reports tab.
+
+### Bits and instruction set
+
+All six are 32-bit RISC-V cores. The instruction set is that of the configuration built here, which can be smaller than what the project offers.
+
+| Core | Instruction set as built | Where it comes from |
+|---|---|---|
+| TinyQV | RV32EC, plus Zcb, Zicond and a 32x16 multiplier; works on 4 bits at a time | the project's README; the 4-bit register file ports in `cpu/core.v` |
+| SERV | RV32I; works on 1 bit at a time | top-level defaults: `W=1`, `MDU=0`, `COMPRESSED=0` |
+| FemtoRV32 Quark | RV32I | header of the source file |
+| PicoRV32 | RV32I | defaults: `ENABLE_MUL=0`, `ENABLE_FAST_MUL=0`, `ENABLE_DIV=0`, `COMPRESSED_ISA=0` |
+| Ibex | RV32IMC | `ibex_top` defaults: `RV32E=0`, `RV32M=RV32MFast`, `RV32ZC=RV32Zca`, `RV32B=0`, CHERIoT off |
+| CV32E40P | RV32IMC | the `misa` value in the source; `FPU=0`, `COREV_PULP=0` |
+
+### Numbers
+
+| | PicoRV32 | FemtoRV32 Quark | SERV | Ibex | CV32E40P | TinyQV |
+|---|---|---|---|---| --- | --- |
+| Clock of the run, ns | 66.667 | 66.667 | 66.667 | 50 | 130 | 66.667 |
+| Max clock, MHz: slowest of nine / ss / tt / ff | **23.46** / 23.46 / 44.14 / 71.42 | **21.4** / 21.4 / 39.33 / 62.58 | **32.87** / 32.87 / 59.2 / 92.6 | **14.15** / 14.15 / 25.8 / 40.91 | **12.68** / 12.68 / 23.26 / 36.91 | **20.16** / 20.16 / 35.76 / 54.92 |
+| Power, mW: highest of nine / ss / tt / ff | **63.6** / 40 / 50.3 / 63.6 | **66.7** / 42.3 / 53 / 66.7 | **29.5** / 19 / 23.6 / 29.5 | **177** / 112 / 141 / 177 | **85.7** / 53.7 / 67.8 / 85.7 | **17.6** / 11.2 / 14 / 17.6 |
+| Die, um | 600 x 600 | 530 x 530 | 510 x 510 | 1000 x 1000 | 1166 x 1166 | 430 x 430 |
+| Die, mm2 | 0.3600 | 0.2809 | 0.2601 | 1.0000 | 1.3596 | 0.1849 |
+| Cell area after synthesis, um2 | 229,365 | 169,709 | 159,942 | 364,704 | 495,876 | 109,332 |
+| Cells after synthesis | 9,147 | 6,663 | 5,865 | 14,353 | 20,760 | 3,798 |
+| Flip-flops / latches | 1,564 / 0 | 1,182 / 0 | 1,336 / 0 | 1,948 / 1 | 2,151 / 1 | 891 / 0 |
+| Gate equivalents (NAND2) | 20,897 | 15,462 | 14,572 | 33,227 | 45,178 | 9,961 |
+| Studio run time | 48:40 | 30:47 | 32:20 | 1:30:47 | 1:35:01 | 16:34 |
+| Router DRC / Magic DRC errors | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| LVS | match | match | match | match | match | match |
+| Worst setup slack of nine, ns | 23.3945 | 18.5270 | 32.3234 | -20.6497 | 17.1390 | 6.2090 |
+| Worst hold slack of nine, ns | 0.4318 | 0.4227 | 0.2386 | 0.3119 | 0.2901 | 0.1932 |
+| Setup and hold met | yes | yes | yes | **no** | yes | yes |
+| Max slew / max capacitance violations, worst corner | 480 / 30 | 309 / 26 | 191 / 20 | 1,570 / 160 | 2,438 / 244 | 145 / 16 |
+| Original design by | Claire Xenia Wolf (YosysHQ) | Bruno Levy (Inria) and Matthias Koch | Olof Kindgren | lowRISC; started as Zero-riscy (PULP), ETH Zurich and University of Bologna | ETH Zurich and University of Bologna (as RI5CY), now OpenHW Group | Michael Bell |
+
+Full values: `logs/processors-392/table.json` (made by `mktable.py` there), with each core's `stat.txt`, nine `power.*.rpt`, slack lines and `fmax.json`.
+
+- **Ibex at 50 ns:** setup fails in the three slow corners, worst -20.65 ns at `max_ss_125C_4v50`; the typical and fast corners have no timing violations. The worst path is **register to register** (from the flip-flop driving register-file read address bit 0 to the flip-flop holding instruction bit 12, by the net names in the routed netlist), not a path from a port. Its register-to-register minimum period there is 70.65 ns. The reset recovery check from the `rst_ni` port listed first in that corner's report is met. The same corner's clock-gate checks (5.65 and 18.68 ns) and latch check (6.46 ns) are met (`logs/processors-392/ibex/sta-paths-max_ss.txt`, script `ibexchk.mjs`).
+- **The other five** meet setup and hold in all nine corners after routing. Before layout (no buffering yet) PicoRV32, SERV and CV32E40P show Fail in pre-layout STA, so the page ends with "finished with 1 problem"; FemtoRV32 Quark and TinyQV pass. Ibex ends with 2 problems (pre-layout and post-route STA).
+- **Antenna:** all six report 0 nets with antenna violations.
+- **Slew and capacitance:** every core has pins over the library's limits after routing (table). They were not fixed.
+
+### What is NOT validated
+
+- LibreLane for FemtoRV32 Quark, SERV, Ibex, CV32E40P and TinyQV (not finished, laptop memory). For PicoRV32, what sections 37 and 38 leave open.
+- Max clock comes from timing analysis of a layout built for a slower clock (or, for Ibex, one that missed its clock). No run was made at that clock, and a new layout would differ. It does not include paths through ports.
+- Power uses default switching activity, not a real workload.
+- No simulation or equivalence check of the synthesized or routed netlists; LVS compares the layout with the routed netlist only.
+- KLayout DRC (Studio does not run it). One run per core. The live site (these were local builds). Nothing is silicon.
 
 ## Claims under review
 

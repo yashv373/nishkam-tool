@@ -37,7 +37,7 @@ report_power
 `;
 fs.writeFileSync(`${out}/run.tcl`, tcl("lib.lib"));
 // browser OpenSTA: same wasm build as opensta.worker.js
-const STA = new URL("../../web/vendor/opensta/defec0b/", import.meta.url);
+const STA = new URL("../../web/vendor/opensta/defec0b-eh/", import.meta.url);
 let buf = "";
 const say = (s) => (buf += s + "\n");
 const mod = await (await import(new URL("sta.js", STA).href)).default({ print: say, printErr: say, locateFile: (f) => new URL(f, STA).href });

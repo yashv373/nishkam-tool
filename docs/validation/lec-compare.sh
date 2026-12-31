@@ -2,7 +2,7 @@
 # Native side of section 23. Usage: bash docs/validation/lec-compare.sh <outdir from the build phase>
 # Native Yosys 0.64 runs the scripts the page runs (our Yosys-friendly models), the same scripts with the PDK liberty instead of the models, and EQY on RTL vs netlist + liberty.
 set -e; export MSYS_NO_PATHCONV=1
-LOCK=/c/Users/Asus/Nishkam/locks/docker   # one container job on the machine at a time
+LOCK=/c/Users/me/Nishkam/locks/docker   # one container job on the machine at a time
 mkdir -p "$(dirname $LOCK)"
 getlock() { until mkdir $LOCK 2>/dev/null; do sleep 20; done; trap "rmdir $LOCK 2>/dev/null" EXIT; }
 rellock() { rmdir $LOCK 2>/dev/null; trap - EXIT; }

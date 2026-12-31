@@ -1,0 +1,111 @@
+Reading timing models for corner max_ff_n40C_5v50…
+Reading timing library for the 'max_ff_n40C_5v50' corner at '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ff_n40C_5v50.lib'…
+Reading timing models for corner max_tt_025C_5v00…
+Reading timing library for the 'max_tt_025C_5v00' corner at '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00.lib'…
+Reading timing models for corner nom_ff_n40C_5v50…
+Reading timing library for the 'nom_ff_n40C_5v50' corner at '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ff_n40C_5v50.lib'…
+[WARNING STA-1140] /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ff_n40C_5v50.lib line 17, library gf180mcu_fd_sc_mcu7t5v0__ff_n40C_5v50 already exists.
+Reading timing models for corner nom_tt_025C_5v00…
+Reading timing library for the 'nom_tt_025C_5v00' corner at '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00.lib'…
+[WARNING STA-1140] /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00.lib line 17, library gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00 already exists.
+Reading timing models for corner min_ss_125C_4v50…
+Reading timing library for the 'min_ss_125C_4v50' corner at '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_4v50.lib'…
+Reading timing models for corner min_ff_n40C_5v50…
+Reading timing library for the 'min_ff_n40C_5v50' corner at '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ff_n40C_5v50.lib'…
+[WARNING STA-1140] /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ff_n40C_5v50.lib line 17, library gf180mcu_fd_sc_mcu7t5v0__ff_n40C_5v50 already exists.
+Reading timing models for corner min_tt_025C_5v00…
+Reading timing library for the 'min_tt_025C_5v00' corner at '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00.lib'…
+[WARNING STA-1140] /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00.lib line 17, library gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00 already exists.
+Reading timing models for corner max_ss_125C_4v50…
+Reading timing library for the 'max_ss_125C_4v50' corner at '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_4v50.lib'…
+[WARNING STA-1140] /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_4v50.lib line 17, library gf180mcu_fd_sc_mcu7t5v0__ss_125C_4v50 already exists.
+Reading timing models for corner nom_ss_125C_4v50…
+Reading timing library for the 'nom_ss_125C_4v50' corner at '/foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_4v50.lib'…
+[WARNING STA-1140] /foss/pdks/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_4v50.lib line 17, library gf180mcu_fd_sc_mcu7t5v0__ss_125C_4v50 already exists.
+Reading OpenROAD database at '/foss/designs/nishkam_374/parity_tiny8ref/runs/run/28-openroad-globalplacement/tiny8.odb'…
+Reading design constraints file at '/usr/local/lib/python3.12/dist-packages/librelane/scripts/base.sdc'…
+[INFO] Using clock clk…
+[INFO] Setting output delay to: 4
+[INFO] Setting input delay to: 4
+[INFO] Setting load to: 0.07291
+[INFO] Setting clock uncertainty to: 0.25
+[INFO] Setting clock transition to: 0.1499999999999999944488848768742172978818416595458984375
+[INFO] Setting timing derate to: 5%
+[INFO RSZ-0027] Inserted 17 gf180mcu_fd_sc_mcu7t5v0__dlyb_1 input buffers.
+[INFO RSZ-0028] Inserted 16 gf180mcu_fd_sc_mcu7t5v0__dlyb_1 output buffers.
++ repair_design -verbose -max_wire_length 0 -slew_margin 20 -cap_margin 20
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |       338
+       10 |     +0.0% |       0 |       0 |             0 |       328
+       20 |     +0.0% |       0 |       0 |             0 |       318
+       30 |     +0.0% |       0 |       0 |             0 |       308
+       40 |     +0.0% |       0 |       0 |             0 |       298
+       50 |     +0.0% |       0 |       0 |             0 |       288
+       60 |     +0.0% |       0 |       0 |             0 |       278
+       70 |     +0.0% |       0 |       0 |             0 |       268
+       80 |     +0.0% |       0 |       0 |             0 |       258
+       90 |     +0.8% |       0 |       2 |             1 |       248
+      100 |     +0.8% |       0 |       2 |             1 |       238
+      110 |     +0.8% |       0 |       2 |             1 |       228
+      120 |     +0.8% |       0 |       2 |             1 |       218
+      130 |     +1.9% |       0 |       5 |             3 |       208
+      140 |     +3.4% |       0 |       9 |             5 |       198
+      150 |     +4.1% |       0 |      11 |             6 |       188
+      160 |     +4.1% |       0 |      11 |             6 |       178
+      170 |     +4.3% |       0 |      12 |             7 |       168
+      180 |     +4.3% |       0 |      12 |             7 |       158
+      190 |     +4.3% |       0 |      12 |             7 |       148
+      200 |     +4.7% |       0 |      13 |             8 |       138
+      210 |     +4.7% |       0 |      13 |             8 |       128
+      220 |     +4.7% |       0 |      13 |             8 |       118
+      230 |     +4.7% |       0 |      13 |             8 |       108
+      240 |     +4.7% |       0 |      13 |             8 |        98
+      250 |     +4.7% |       0 |      13 |             8 |        88
+      260 |     +4.7% |       0 |      13 |             8 |        78
+      270 |     +4.7% |       0 |      13 |             8 |        68
+      280 |     +4.7% |       0 |      13 |             8 |        58
+      290 |     +4.7% |       0 |      13 |             8 |        48
+      300 |     +5.0% |       0 |      14 |             9 |        38
+      310 |     +5.0% |       0 |      14 |             9 |        28
+      320 |     +8.4% |       0 |      23 |            13 |        18
+      330 |     +8.4% |       0 |      23 |            13 |         8
+    final |     +8.4% |       0 |      23 |            13 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 8 slew violations.
+[INFO RSZ-0035] Found 10 fanout violations.
+[INFO RSZ-0038] Inserted 23 buffers in 13 nets.
+[WARNING RSZ-0020] found 2 floating nets.
+ VDD
+ VSS
++ detailed_placement -max_displacement  500 100 
+Placement Analysis
+---------------------------------
+total displacement       3568.7 u
+average displacement        7.5 u
+max displacement           68.9 u
+original HPWL            9022.2 u
+legalized HPWL          12284.9 u
+delta HPWL                   36 %
+
+[INFO DPL-0020] Mirrored 150 instances
+[INFO DPL-0021] HPWL before           12284.9 u
+[INFO DPL-0022] HPWL after            11889.2 u
+[INFO DPL-0023] HPWL delta               -3.2 %
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 224 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Endcap cell                              52     228.30
+  Tap cell                                 84     368.79
+  Timing Repair Buffer                     56    1944.95
+  Inverter                                 17     149.27
+  Sequential cell                          48    3582.57
+  Multi-Input combinational cell          222    4423.33
+  Total                                   479   10697.21
+Writing OpenROAD database to '/foss/designs/nishkam_374/parity_tiny8ref/runs/run/32-openroad-repairdesignpostgpl/tiny8.odb'…
+Writing netlist to '/foss/designs/nishkam_374/parity_tiny8ref/runs/run/32-openroad-repairdesignpostgpl/tiny8.nl.v'…
+Writing powered netlist to '/foss/designs/nishkam_374/parity_tiny8ref/runs/run/32-openroad-repairdesignpostgpl/tiny8.pnl.v'…
+Writing layout to '/foss/designs/nishkam_374/parity_tiny8ref/runs/run/32-openroad-repairdesignpostgpl/tiny8.def'…
+Writing timing constraints to '/foss/designs/nishkam_374/parity_tiny8ref/runs/run/32-openroad-repairdesignpostgpl/tiny8.sdc'…

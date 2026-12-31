@@ -1,0 +1,5 @@
+R area=49 sum=15 first=1 size=4 keys=2 got=42
+[0] %Error: class.sv:14: Assertion failed in tb.unnamedblk1: area mismatch
+%Error: benches/class.sv:14: Verilog $stop
+Aborting...
+vlt class-bad exit 1

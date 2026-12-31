@@ -1,0 +1,291 @@
+[INFO ORD-0030] Using 1 thread(s).
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via1 :"
+  	EOLENCLOSURE 0.34 0.06 ;"
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via2 :" EOLENCLOSURE 0.34 0.06 ; "
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via3 :" EOLENCLOSURE 0.34 0.06 ; "
+[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via4 :" EOLENCLOSURE 0.34 0.06 ; "
+[INFO ODB-0227] LEF file: /w/tech.lef, created 15 layers, 56 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /w/cells.lef at line 2.
+
+[INFO ODB-0227] LEF file: /w/cells.lef, created 229 library cells
+[INFO ODB-0127] Reading DEF file: /w/placed.def
+[INFO ODB-0128] Design: ibex_top
+[INFO ODB-0130]     Created 981 pins.
+[INFO ODB-0131]     Created 21878 components and 129492 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 74070 connections.
+[INFO ODB-0133]     Created 15672 nets and 55422 connections.
+[INFO ODB-0134] Finished DEF file: /w/placed.def
+[INFO CTS-0050] Root buffer is gf180mcu_fd_sc_mcu7t5v0__clkbuf_8.
+[INFO CTS-0051] Sink buffer is gf180mcu_fd_sc_mcu7t5v0__clkbuf_8.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    gf180mcu_fd_sc_mcu7t5v0__clkbuf_2
+                    gf180mcu_fd_sc_mcu7t5v0__clkbuf_4
+                    gf180mcu_fd_sc_mcu7t5v0__clkbuf_8
+[INFO CTS-0049] Characterization buffer is gf180mcu_fd_sc_mcu7t5v0__clkbuf_8.
+[INFO CTS-0007] Net "clk_i" found for clock "clk_i".
+[INFO CTS-0011]  Clock net "clk_i" for macros has 1 sinks.
+[INFO CTS-0011]  Clock net "clk_i_regs" for registers has 2 sinks.
+[INFO CTS-0010]  Clock net "clk" has 1947 sinks.
+[INFO CTS-0008] TritonCTS found 3 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk_i.
+[INFO CTS-0028]  Total number of sinks: 1.
+[INFO CTS-0060]  Macro  sinks will be clustered in groups of up to 4 and based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 39200  dbu (19 um).
+[INFO CTS-0023]  Original sink region: [(1001280, 999170), (1001280, 999170)].
+[INFO CTS-0024]  Normalized sink region: [(25.5429, 25.489), (25.5429, 25.489)].
+[INFO CTS-0025]     Width:  0.0000.
+[INFO CTS-0026]     Height: 0.0000.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 1
+    Sub-region size: 0.0000 X 0.0000
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (7644.595 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 1.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk_i_regs.
+[INFO CTS-0028]  Total number of sinks: 2.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 39200  dbu (19 um).
+[INFO CTS-0023]  Original sink region: [(735450, 62245), (769022, 231280)].
+[INFO CTS-0024]  Normalized sink region: [(18.7615, 1.58788), (19.6179, 5.9)].
+[INFO CTS-0025]     Width:  0.8564.
+[INFO CTS-0026]     Height: 4.3121.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 1
+    Sub-region size: 0.8564 X 2.1561
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (7644.595 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 2.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 1947.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 39200  dbu (19 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 17 and max clustering diameter of 258.
+[INFO CTS-0019]  Total number of sinks after clustering: 144.
+[INFO CTS-0024]  Normalized sink region: [(1.37372, 1.76667), (49.1598, 48.3667)].
+[INFO CTS-0025]     Width:  47.7861.
+[INFO CTS-0026]     Height: 46.6000.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 72
+    Sub-region size: 23.8930 X 46.6000
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 36
+    Sub-region size: 23.8930 X 23.3000
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 18
+    Sub-region size: 11.9465 X 23.3000
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 9
+    Sub-region size: 11.9465 X 11.6500
+[INFO CTS-0034]     Segment length (rounded): 6.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (7644.595 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 144.
+[INFO CTS-0018]     Created 2 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 2 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 1:1..
+[INFO CTS-0017]     Max level of the clock tree: 1.
+[INFO CTS-0018]     Created 3 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 3 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 1:2..
+[INFO CTS-0017]     Max level of the clock tree: 1.
+[INFO CTS-0018]     Created 165 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 4.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 4.
+[INFO CTS-0015]     Created 165 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 5:2, 6:1, 7:4, 8:3, 9:1, 10:5, 11:12, 12:18, 13:37, 14:38, 15:26, 16:8, 17:5..
+[INFO CTS-0017]     Max level of the clock tree: 4.
+[INFO CTS-0124] Clock net "clk_i"
+[INFO CTS-0125]  Sinks 1
+[INFO CTS-0098] Clock net "clk_i_regs"
+[INFO CTS-0099]  Sinks 3
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 58.33 um
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0207]  Dummy loads inserted 1
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 2080
+[INFO CTS-0100]  Leaf buffers 144
+[INFO CTS-0101]  Average sink wire length 763.09 um
+[INFO CTS-0102]  Path depth 3 - 4
+[INFO CTS-0207]  Dummy loads inserted 133
+[INFO CTS-0033] Balancing latency for clock clk_i
+[INFO CTS-0036]  inserted 7 delay buffers
+[INFO CTS-0037] Total number of delay buffers: 7
+[INFO CTS-0500] Runtime: 6.65s
+[INFO RSZ-0058] Using max wire length 7645um.
+[INFO DPL-0006] Core area: 954839.56 um^2
+[INFO DPL-0007] Movable instances area: 405664.18 um^2
+[INFO DPL-0008] Fixed instances area within core: 29507.88 um^2
+[INFO DPL-0009] Utilization: 45.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 892 sites horizontally, +/- 25 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-892 sites, +/-25 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 22190 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        901 |       108 |       793
+        1 |        100 |        10 |        90
+        2 |         52 |         6 |        46
+        3 |         54 |         2 |        52
+        4 |         38 |         2 |        36
+        5 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 5.
+[INFO DPL-0500] Runtime: 0.79s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                6177
+total displacement      29361.3 u
+average displacement        1.3 u
+max displacement           24.6 u
+original HPWL          935386.3 u
+legalized HPWL         945970.5 u
+delta HPWL                    1 %
+
+[INFO DPL-0020] Mirrored 5306 instances
+[INFO DPL-0021] HPWL before          945970.5 u
+[INFO DPL-0022] HPWL after           935801.7 u
+[INFO DPL-0023] HPWL delta               -1.1 %
+@@STEP timing repair
+REPAIR_BEFORE setup -1.102368005858425 hold 0.6820741942084326 tns -5.381775177832753
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 7 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 7 out of 7 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -1.102 |       -5.4 |      7 | _25888_/D
+       3* |       0 |       2 |        0 |      0 |     0 |    +0.0% |    0.146 |        0.0 |      7 | _25888_/D
+       4* |       0 |       2 |        0 |      0 |     0 |    +0.0% |    0.146 |        0.0 |      7 | _25888_/D
+       5* |       0 |       2 |        0 |      0 |     0 |    +0.0% |    0.146 |        0.0 |      7 | _25888_/D
+       6* |       0 |       2 |        0 |      0 |     0 |    +0.0% |    0.146 |        0.0 |      7 | _25888_/D
+       7* |       0 |       2 |        0 |      0 |     0 |    +0.0% |    0.146 |        0.0 |      7 | _25888_/D
+       8* |       0 |       2 |        0 |      0 |     0 |    +0.0% |    0.146 |        0.0 |      7 | _25888_/D
+       9* |       0 |       2 |        0 |      0 |     0 |    +0.0% |    0.146 |        0.0 |      7 | _25888_/D
+       9* |       0 |       2 |        0 |      0 |     0 |    +0.0% |    0.146 |        0.0 |      7 | _25888_/D
+    final |       0 |       2 |        0 |      0 |     0 |    +0.0% |    0.146 |        0.0 |      0 | _25888_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 2 instances: 2 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0505] Runtime: 3.40s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.14s
+[INFO DPL-0006] Core area: 954839.56 um^2
+[INFO DPL-0007] Movable instances area: 405664.18 um^2
+[INFO DPL-0008] Fixed instances area within core: 29507.88 um^2
+[INFO DPL-0009] Utilization: 45.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 22190 cells
+[INFO DPL-0500] Runtime: 0.40s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                   0
+total displacement      27292.7 u
+average displacement        1.2 u
+max displacement           21.3 u
+original HPWL          935801.7 u
+legalized HPWL         945970.5 u
+delta HPWL                    1 %
+
+REPAIR_AFTER setup 0.10918199986477484 hold 0.6820764146545446 tns 0.0
+@@REPORT
+Total number of Clock Roots: 3.
+Total number of Buffers Inserted: 170.
+Total number of Clock Subnets: 170.
+Total number of Sinks: 1950.
+Cells used:
+  gf180mcu_fd_sc_mcu7t5v0__clkbuf_2: 2
+  gf180mcu_fd_sc_mcu7t5v0__clkbuf_4: 3
+  gf180mcu_fd_sc_mcu7t5v0__clkbuf_8: 173
+Dummys used:
+  gf180mcu_fd_sc_mcu7t5v0__clkbuf_2: 30
+  gf180mcu_fd_sc_mcu7t5v0__clkbuf_4: 1
+  gf180mcu_fd_sc_mcu7t5v0__clkbuf_8: 4
+  gf180mcu_fd_sc_mcu7t5v0__clkinv_1: 1
+  gf180mcu_fd_sc_mcu7t5v0__clkinv_2: 39
+  gf180mcu_fd_sc_mcu7t5v0__clkinv_3: 1
+  gf180mcu_fd_sc_mcu7t5v0__clkinv_4: 4
+  gf180mcu_fd_sc_mcu7t5v0__clkinv_8: 3
+  gf180mcu_fd_sc_mcu7t5v0__inv_1: 3
+  gf180mcu_fd_sc_mcu7t5v0__inv_2: 17
+  gf180mcu_fd_sc_mcu7t5v0__inv_3: 12
+  gf180mcu_fd_sc_mcu7t5v0__inv_4: 18
+  gf180mcu_fd_sc_mcu7t5v0__inv_12: 1
+Clock clk_i
+   2.62 source latency _25895_/CLK ^
+  -2.30 target latency _25216_/CLK ^
+   0.00 CRPR
+--------------
+   0.32 setup skew
+
+Clock clk_i
+rise -> rise
+    min     max
+   0.00    0.00 source latency
+   2.30         network latency _25216_/CLK
+           2.71 network latency _24482_/CLK
+---------------
+   2.30    2.71 latency
+           0.41 skew
+
+rise -> fall
+    min     max
+   0.00    0.00 source latency
+   2.40         network latency _25199_/E
+           2.40 network latency _25199_/E
+---------------
+   2.40    2.40 latency
+           0.00 skew
+
+fall -> rise
+    min     max
+   0.00    0.00 source latency
+   2.39         network latency _25199_/E
+           6.11 network latency _24482_/CLK
+---------------
+   2.39    6.11 latency
+           3.71 skew
+
+fall -> fall
+    min     max
+   0.00    0.00 source latency
+   2.29         network latency _25216_/CLK
+           6.24 network latency _24482_/CLK
+---------------
+   2.29    6.24 latency
+           3.95 skew
+
+
+CLKBUF_COUNT 370
+@@DONE

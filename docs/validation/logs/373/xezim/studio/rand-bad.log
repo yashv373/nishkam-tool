@@ -1,0 +1,7 @@
+=== xezim 0.11.5 ===
+git 20cdd4d9-dirty (2026-11-08T22:01:18-08:00)
+R violations=1 all_kinds_seen=1
+** Error: constraint violations
+   Time: 0  Scope: tb
+Simulation finished at time 0 ($finish called)
+The testbench reported 1 failing line: "** Error: constraint violations" (output line 4)

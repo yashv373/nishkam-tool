@@ -1,0 +1,9 @@
+     1.3s free=4784 ws=199 private=224 biggest=224
+     7.5s free=4492 ws=334 private=362 biggest=362
+    13.6s free=4414 ws=326 private=345 biggest=345
+    19.6s free=4442 ws=316 private=339 biggest=339
+    25.7s free=4356 ws=433 private=462 biggest=462
+    31.8s free=3988 ws=831 private=872 biggest=872
+    38.0s free=3710 ws=1139 private=1188 biggest=1188
+    44.1s free=3564 ws=1261 private=1311 biggest=1311
+END rc=134 killed=False seconds=49 peak_ws=1261MB peak_private=1311MB peak_biggest_private=1311MB min_free=3564MB

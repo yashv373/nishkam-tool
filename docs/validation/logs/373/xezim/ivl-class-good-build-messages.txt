@@ -1,0 +1,2 @@
+benches/class.sv:6: syntax error
+benches/class.sv:6: error: Invalid module instantiation

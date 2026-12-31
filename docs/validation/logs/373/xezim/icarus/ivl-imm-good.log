@@ -1,0 +1,4 @@
+R a=xxxx eqz=x case_x=1 sum=xxxx
+R and=0x00 or=1111 red=x
+benches/imm.sv:12: $finish called at 2 (1s)
+ivl imm-good exit 0

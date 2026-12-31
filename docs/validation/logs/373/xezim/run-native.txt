@@ -1,0 +1,28 @@
+Verilator 5.046 2026-02-28 rev v5.046
+Icarus Verilog version 14.0 (devel) (s20251012-145-g9b0d46b4-dirty)
+Z3 version 5.5.0 - 64 bit
+vlt class-good exit 0
+ivl class-good build failed
+vlt class-bad exit 1
+ivl class-bad build failed
+vlt cover-good exit 1
+ivl cover-good build failed
+vlt cover-bad exit 1
+ivl cover-bad build failed
+vlt imm-good exit 0
+ivl imm-good exit 0
+vlt imm-bad exit 1
+ivl imm-bad exit 1
+vlt rand-good exit 0
+ivl rand-good build failed
+vlt rand-bad exit 1
+ivl rand-bad build failed
+vlt randwith-good exit 0
+ivl randwith-good build failed
+vlt randwith-bad exit 1
+ivl randwith-bad build failed
+vlt sva-good exit 0
+ivl sva-good build failed
+vlt sva-bad exit 1
+ivl sva-bad build failed
+Note: this console copy stops before the UVM lines (the host side was stopped for low memory). The container run finished: the UVM logs in verilator/ end with their exit codes.

@@ -1,0 +1,6 @@
+benches/cover.sv:4: syntax error
+benches/cover.sv:4: error: Invalid module item.
+benches/cover.sv:4: syntax error
+benches/cover.sv:4: error: Invalid module item.
+benches/cover.sv:4: syntax error
+benches/cover.sv:5: error: Invalid module item.

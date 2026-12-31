@@ -1,0 +1,6 @@
+R violations=0 all_kinds_seen=1
+- benches/rand.sv:22: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 0s; walltime 5.638 s; speed 0.000 s/s
+- Verilator: cpu 0.111 s on 1 threads; allocated 7 MB
+vlt rand-good exit 0

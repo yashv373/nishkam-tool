@@ -1,0 +1,5 @@
+%Warning-COVERIGN: benches/cover.sv:4:46: Ignoring unsupported: cover bin specification
+                   ... For warning description see https://verilator.org/warn/COVERIGN?v=5.046
+                   ... Use "/* verilator lint_off COVERIGN */" and lint_on around source to disable this message.
+%Warning-COVERIGN: benches/cover.sv:4:22: Ignoring unsupported: coverpoint
+%Warning-COVERIGN: benches/cover.sv:4:3: Ignoring unsupported: covergroup

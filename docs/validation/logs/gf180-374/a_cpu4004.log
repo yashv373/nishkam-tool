@@ -1,0 +1,14 @@
+{"design":"cpu4004","die":[215,215],"place":{"violations":null,"drcTrajectory":[],"irDrop":null,"wirelengthUm":null,"vias":null,"instances":1352,"ms":24683,"memMB":173,"top":"cpu4004_top","components":1352,"die":"( 0 0 ) ( 430000 430000 )"},"cts":{"clkbufs":17,"sinks":129,"latency_ns":0.83,"skew_ns":0.02,"setup_skew_ns":-0.02,"hold_skew_ns":null,"repair":{"before":{"setupWns":7.979901409972179,"holdWns":0.9137973969488183,"setupTns":0},"after":{"setupWns":7.984983567033436,"holdWns":0.9137968418372904,"setupTns":0}},"ms":29298},"route":{"violations":0,"drcTrajectory":[315,138,88,0],"irDrop":{"VDD":{"supplyV":5,"worstV":0.00127,"avgV":0.00051,"powerW":0.021},"VSS":{"supplyV":0,"worstV":0.00126,"avgV":0.000479,"powerW":0.021}},"wirelengthUm":41213,"vias":7627,"instances":null,"ms":216366,"memMB":299,"top":"cpu4004_top"},"magicDrc":0,"drcInCells":0,"drcFromLayout":0,"lvs":true,"lvsDevices":[1052,1052],"lvsNets":[1065,1065],"preSetupWs":7.7935,"preHoldWs":0.726,"setupWs":6.8289,"holdWs":0.8294,"equiv":true,"equivRtl":true,"equivNegativeControlFails":true,"buffersBefore":12,"buffersAfter":79,"T":{"synth":53.1,"place":26.5,"cts":29.9,"route":219.2,"magic":270.8,"lvs":0.8,"sta":14.4}}
+ok   Pre-PnR STA: setup + hold + check_setup + limits report, uncertainty in the SDC
+ok   Post-route STA: propagated clock + SPEF
+ok   #275: the clk port drives the flops directly after placement (no port buffer, no repair_design tree)
+ok   #275: placement leaves the clock net alone: CTS sees every flop as a sink (129 sinks, 129 flops)
+ok   TritonRoute final violations 0
+ok   OpenRCX wrote a SPEF with nets
+ok   PDNSim VDD worst IR drop 0.00127 V (supply 5 V, under 1%)
+ok   Magic DRC 0 (got 0, 0 inside library cells)
+ok   Netgen LVS match
+ok   post-PnR netlist (port/repair/CTS buffers) equivalent to the pre-PnR synthesized netlist (Yosys equiv_induct)
+ok   post-PnR netlist equivalent to the RTL (same proof)
+ok   negative control: the same proof fails when one gate is changed
+pnr-flow selftest ok

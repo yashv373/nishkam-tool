@@ -1,0 +1,7 @@
+{
+  "name": "ibex", "top": "ibex_top", "rtl": "~/.claude/jobs/44da04d1/tmp/375/work/ibex_small.v",
+  "sha256": "a52679c8774d9598cef29050efdd52da3ff6b501a7308173e1d88549cdc49d6d",
+  "clockPort": "clk_i", "periodNs": 50, "dieW": 1000, "dieH": 1000, "density": 50,
+  "webRef": "main", "recipe": "librelane", "minFreeGB": 5, "latch": true,
+  "cosimNote": "conversion checked in issue #375 (Verilator, same trace; README section 35) on a file with this sha256; not re-run"
+}

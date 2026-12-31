@@ -1,0 +1,2 @@
+benches/sva.sv:5: syntax error
+benches/sva.sv:5: error: Error in property_spec of concurrent assertion item.

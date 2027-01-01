@@ -131,6 +131,7 @@ const OTHER = [
   other("subservient", "Subservient", "Small system chip around the SERV core. Its RAM is outside the layout", "Olof Kindgren", 1056, "Finished" + small("compared below")),
   other("aes", "AES", "AES-128/256 encryption and decryption block", "Joachim Strömbergson", 19333, STOPPED(201)),
   other("verigpu-core", "VeriGPU core", "One compute core, not a whole GPU. Its instruction and data memory are outside", "Hugh Perkins", 14194, STOPPED(37)),
+  other("picosoc", "PicoSoC", "Small system chip around the PicoRV32 core. Its 1 KB RAM is inside, as flip-flops", "Claire Xenia Wolf (YosysHQ)", 44581, "Stopped" + small("From Verilog, and from Studio's netlist: detailed routing found no way to connect to a clock buffer pin (DRT-0073)")),
 ];
 
 // ---- Studio against LibreLane from Studio's netlist (nativeB), only where nativeB finished

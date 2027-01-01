@@ -1831,5 +1831,191 @@
     "verdict": "missing"
    }
   }
+ },
+ "picosoc": {
+  "periodNs": 130,
+  "die_um": [
+   1878,
+   1878
+  ],
+  "strategy": "AREA 0",
+  "studio": {
+   "ok": true,
+   "why": null,
+   "seconds": 9568,
+   "peakMb": 6083
+  },
+  "librelane": {
+   "nativeA": {
+    "ok": false,
+    "why": "native flow did not reach signoff (exit 2, last step 44-openroad-detailedrouting)",
+    "seconds": 2338,
+    "peakMb": 1854
+   },
+   "nativeB": {
+    "ok": false,
+    "why": "native flow did not reach signoff (exit 2, last step 35-openroad-detailedrouting)",
+    "seconds": 2183,
+    "peakMb": 1857
+   }
+  },
+  "metrics": {
+   "cells": {
+    "studio": 40153,
+    "nativeB": null,
+    "nativeA": 40287,
+    "verdict": "close"
+   },
+   "cell area um2": {
+    "studio": 1320948.4288,
+    "nativeB": null,
+    "nativeA": 1327448.416,
+    "verdict": "close"
+   },
+   "routed wirelength um": {
+    "studio": 3477728,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "vias": {
+    "studio": 333077,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "router DRC errors": {
+    "studio": 0,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "antenna violating nets": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": 0,
+    "verdict": "identical"
+   },
+   "setup_ws nom_tt_025C_5v00": {
+    "studio": "32.8359",
+    "nativeB": 33.5362,
+    "nativeA": 32.9861,
+    "verdict": "close"
+   },
+   "hold_ws nom_tt_025C_5v00": {
+    "studio": "0.4799",
+    "nativeB": 0.507948,
+    "nativeA": 0.508662,
+    "verdict": "close"
+   },
+   "setup_ws nom_ss_125C_4v50": {
+    "studio": "27.9839",
+    "nativeB": -250.72490215881763,
+    "nativeA": -250.95369692620315,
+    "verdict": "differs"
+   },
+   "hold_ws nom_ss_125C_4v50": {
+    "studio": "1.0001",
+    "nativeB": 1.0045189409049362,
+    "nativeA": 1.0109233736259187,
+    "verdict": "close"
+   },
+   "setup_ws nom_ff_n40C_5v50": {
+    "studio": "35.0127",
+    "nativeB": 2.6221301427891177,
+    "nativeA": 2.4958524842184566,
+    "verdict": "differs"
+   },
+   "hold_ws nom_ff_n40C_5v50": {
+    "studio": "0.2518",
+    "nativeB": 0.25551667060980887,
+    "nativeA": 0.2579421749203054,
+    "verdict": "close"
+   },
+   "setup_ws min_tt_025C_5v00": {
+    "studio": "33.0197",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws min_tt_025C_5v00": {
+    "studio": "0.4816",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws min_ss_125C_4v50": {
+    "studio": "28.2990",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws min_ss_125C_4v50": {
+    "studio": "1.0028",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws min_ff_n40C_5v50": {
+    "studio": "35.1384",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws min_ff_n40C_5v50": {
+    "studio": "0.2529",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws max_tt_025C_5v00": {
+    "studio": "32.6148",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws max_tt_025C_5v00": {
+    "studio": "0.4778",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws max_ss_125C_4v50": {
+    "studio": "27.5972",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws max_ss_125C_4v50": {
+    "studio": "0.9965",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws max_ff_n40C_5v50": {
+    "studio": "34.8628",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws max_ff_n40C_5v50": {
+    "studio": "0.2505",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "Magic DRC errors": {
+    "studio": 0,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "LVS match (1 = yes)": {
+    "studio": 1,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   }
+  }
  }
 }

@@ -86,7 +86,7 @@ def box(a,r):
 def blur(a,r): a=np.atleast_3d(a); return np.concatenate([box(box(a[...,k:k+1],r),r) for k in range(a.shape[2])],2)
 im={k:Image.new("L",(N,N)) for k,_ in KIND}; dr={k:ImageDraw.Draw(v) for k,v in im.items()}
 for n,l,t,r,b in csv.reader(open(f"{work}/cells.csv")):
-    k=next((k for k,p in KIND if re.search(p,n)),"nand"); dr[k].rectangle([float(l)*N,float(t)*N,float(r)*N-1,float(b)*N-1],fill=255)
+    k=next((k for k,p in KIND if re.search(p,n)),"nand"); x,y=float(l)*N,float(t)*N; dr[k].rectangle([x,y,max(x,float(r)*N-1),max(y,float(b)*N-1)],fill=255)   # a filler can be under a pixel wide on a large die
 W=np.stack([np.asarray(im[k],np.float32)/255 for k,_ in KIND],2); C=np.array([COL[k] for k,_ in KIND],np.float32)/255
 # which kind stands out in each neighbourhood, against its share of the whole die
 den=blur(W,int(N*.013)); share=W.mean((0,1))+1e-4; e=(den/share)*np.sqrt(share)

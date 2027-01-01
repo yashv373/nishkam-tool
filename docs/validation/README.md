@@ -2918,7 +2918,7 @@ All six are 32-bit RISC-V cores. The instruction set is that of the configuratio
 ### Numbers
 
 | | PicoRV32 | FemtoRV32 Quark | SERV | Ibex | CV32E40P | TinyQV |
-|---|---|---|---|---| --- | --- |
+|---|---|---|---|---|---| --- |
 | Clock of the run, ns | 66.667 | 66.667 | 66.667 | 50 | 130 | 66.667 |
 | Max clock, MHz: slowest of nine / ss / tt / ff | **23.46** / 23.46 / 44.14 / 71.42 | **21.4** / 21.4 / 39.33 / 62.58 | **32.87** / 32.87 / 59.2 / 92.6 | **14.15** / 14.15 / 25.8 / 40.91 | **12.68** / 12.68 / 23.26 / 36.91 | **20.16** / 20.16 / 35.76 / 54.92 |
 | Power, mW: highest of nine / ss / tt / ff | **63.6** / 40 / 50.3 / 63.6 | **66.7** / 42.3 / 53 / 66.7 | **29.5** / 19 / 23.6 / 29.5 | **177** / 112 / 141 / 177 | **85.7** / 53.7 / 67.8 / 85.7 | **17.6** / 11.2 / 14 / 17.6 |
@@ -2954,7 +2954,7 @@ Full values: `logs/processors-392/table.json` (made by `mktable.py` there), with
 
 ## 40. Benchmarks page (issue #391)
 
-Date: 2027-01-01. **Claimed:** the numbers on `benchmarks.html` are what the tools printed, or plain arithmetic on what they printed, for one Studio run of each design; and on TinyQV, SERV, FemtoRV32 Quark, VexRiscv and Piccolo, LibreLane laying out Studio's synthesis netlist ended with the router DRC, Magic DRC and LVS results shown, and with the slack and wire length shown; the same holds for Subservient; and on AES and the VeriGPU core, LibreLane v3.0.2 (April 2026) stopped before finishing, for the reasons shown. **Not claimed:** that the two layouts are the same (on VexRiscv setup slack and wire length differ clearly), that Studio's router is better than LibreLane's, or that any layout is ready to be made.
+Date: 2027-01-01. **Claimed:** the numbers on `benchmarks.html` are what the tools printed, or plain arithmetic on what they printed, for one Studio run of each design; and on TinyQV, SERV, FemtoRV32 Quark, VexRiscv and Piccolo, LibreLane laying out Studio's synthesis netlist ended with the router DRC, Magic DRC and LVS results shown, and with the slack and wire length shown; the same holds for Subservient; and on AES, the VeriGPU core and PicoSoC, LibreLane v3.0.2 (April 2026) stopped before finishing, for the reasons shown. **Not claimed:** that the two layouts are the same (on VexRiscv setup slack and wire length differ clearly), that Studio's router is better than LibreLane's, or that any layout is ready to be made.
 
 ### Design and setup
 
@@ -2966,7 +2966,8 @@ Date: 2027-01-01. **Claimed:** the numbers on `benchmarks.html` are what the too
 - Subservient: a small system chip around the bit-serial SERV core, from [olofk/subservient](https://github.com/olofk/subservient) at `d96fc2a9` (Apache-2.0) with servile/SERV from [olofk/serv](https://github.com/olofk/serv) at `f200eb2e` (ISC), files joined without change. **Its 512-byte RAM is outside the layout** (its connections are pins). Top `subservient`, clock `i_clk`, 66.667 ns, die 300 x 300 um, `AREA 0`.
 - AES: the AES-128/256 block [secworks/aes](https://github.com/secworks/aes) at `953247a7` (BSD 2-clause), files joined without change. Top `aes`, clock `clk`, 100 ns, die 1164 x 1164 um, `AREA 0`.
 - VeriGPU core: **one compute core, not a whole GPU** (no controller, no memory controller; instruction and data memory are outside), from [hughperkins/VeriGPU](https://github.com/hughperkins/VeriGPU) at `301c7cec` (MIT), converted to Verilog with sv2v, with one parameter declaration in each of two tasks moved above the ports so that Studio's lint accepts it. Top `core`, clock `clk`, 130 ns, die 948 x 948 um, `AREA 0`.
-- The joined and converted sources of these three are not in this repository yet, and none of the three was simulated.
+- PicoSoC: a small system chip around PicoRV32 (UART, SPI flash reader, 1 KB RAM), from [YosysHQ/picorv32](https://github.com/YosysHQ/picorv32) at `ef203c2b` (ISC), files joined without change, all parameters default. **Its RAM and CPU registers (9,216 bits) are flip-flops inside the layout**, not a memory macro. Top `picosoc`, clock `clk`, 130 ns, die 1878 x 1878 um, `AREA 0`.
+- The joined and converted sources of these four are not in this repository yet, and none of the four was simulated.
 - All: `gf180mcuD` 7-track cells, placement density 50 %.
 
 ### How OUR browser flow was run
@@ -2983,15 +2984,18 @@ librelane --manual-pdk --pdk-root /foss/pdks -p gf180mcuD -j 4 --run-tag B --fro
 
 Configs: `logs/benchmarks-391/<design>.config.json`. On Ibex and CV32E40P this run stopped in detailed routing, so they have no comparison.
 
-Subservient, AES and the VeriGPU core were also given to LibreLane from the same Verilog as Studio ("run A": the same command without `--from` and `--with-initial-state`). Clock, IO delays (20 % of the period), load, die, density, cells, nine corners and the clock buffers (`clkbuf_8`, `4`, `2`) are the same on both sides. No stopped run was retried with other settings.
+Subservient, AES, the VeriGPU core and PicoSoC were also given to LibreLane from the same Verilog as Studio ("run A": the same command without `--from` and `--with-initial-state`). Clock, IO delays (20 % of the period), load, die, density, cells, nine corners and the clock buffers (`clkbuf_8`, `4`, `2`) are the same on both sides. No stopped run was retried with other settings.
 
 | Design | Run A, from Verilog | Run B, from Studio's netlist |
 |---|---|---|
 | Subservient | finished | finished |
 | AES | stopped at `Checker.YosysSynthChecks`: 201 check errors | stopped in detailed routing, `DRT-0073` on 4 clock buffer pins |
 | VeriGPU core | stopped at `Checker.YosysSynthChecks`: 37 check errors | stopped in detailed routing, `DRT-0073` on 1 clock buffer pin |
+| PicoSoC | stopped in detailed routing, `DRT-0073` on 3 clock buffer pins | stopped in detailed routing, `DRT-0073` on 1 clock buffer pin |
 
 One earlier attempt at the VeriGPU core's run A was cut off in its first steps and started again with the same settings.
+
+PicoSoC was run again from the start after the laptop ran low on memory during the first Studio run's routing; the settings were the same, only the time limits were longer. Its LibreLane runs were made once.
 
 All the check errors are of one kind, "Wire ... is used but has no driver" (Yosys `pre_synth_chk.rpt`), on the temporary address and data wires Yosys makes for a write into a register array (`block_reg`, `key_reg`, `key_mem` in AES; `regs` in the VeriGPU core), for example `Warning: Wire core.$mem2reg_wr$\regs$.../core.v:710$74_DATA [31] is used but has no driver.` The later check of the same LibreLane runs, after synthesis (`chk.rpt`), says `Found and reported 0 problems.` for both. Whether any of the warnings matters for the circuit was not checked. Studio runs its own synthesis; its logs have no such warning and its Yosys checks report 0 problems. Why the two differ was not looked into. `DRT-0073` reads `No access point for clkbuf_.../I (gf180mcu_fd_sc_mcu7t5v0__clkbuf_8)`: the router found no way to connect to that pin. Setting `CTS_APPLY_NDR` to `none` has been used before to get past it (`logs/resize-379/config.json`); here it was left at LibreLane's default, which Studio's recipe also uses, and `none` was not tried. A newer LibreLane (3.1.1) has not been tried.
 
@@ -3009,6 +3013,7 @@ Left: Studio's Layout view after detailed routing. Right: LibreLane run B's fina
 | Subservient | ![](img/bench-391-subservient-studio.png) | ![](img/bench-391-subservient-librelane.png) |
 | AES | ![](img/bench-391-aes-studio.png) | stopped, no finished layout |
 | VeriGPU core | ![](img/bench-391-verigpu-core-studio.png) | stopped, no finished layout |
+| PicoSoC | ![](img/bench-391-picosoc-studio.png) | stopped, no finished layout |
 
 ### Numbers
 
@@ -3024,6 +3029,7 @@ Studio / LibreLane run B. Setup slack at `max_ss_125C_4v50`, hold slack at `min_
 | Subservient | 24.06 / 23.77 | 0.264 / 0.265 | 41,657 / 41,379 | 0 / 0 | 0 / 0 | match / match | close |
 | AES | 41.15 / none | 0.321 / none | 1,525,866 / none | 0 / none | 0 / none | match / none | no comparison |
 | VeriGPU core | 14.46 / none | 0.392 / none | 1,036,365 / none | 0 / none | 0 / none | match / none | no comparison |
+| PicoSoC | 27.60 / none | 0.253 / none | 3,477,728 / none | 0 / none | 0 / none | match / none | no comparison |
 
 Piccolo, setup slack at all nine corners, ns, Studio / LibreLane: max ss -44.17 / -44.09, nom ss -36.25 / -35.59, min ss -29.66 / -28.47, max tt 10.27 / 11.87, nom tt 14.75 / 16.53, min tt 18.47 / 20.44, max ff 34.81 / 36.80, nom ff 36.43 / 37.53, min ff 36.44 / 37.54. Both flows miss the 130 ns clock at the three slow corners. Both LVS reports end with "Device classes ... are equivalent" and "Top level cell failed pin matching": the pins where the caches and the multiply unit were cut out have dots in their names.
 
@@ -3041,17 +3047,19 @@ Same method as section 39, on the saved routed netlist, wires and constraints of
 
 PicoRV32's wire length (592,929 um) and peak memory (2,167 MB, highest stage) are from the reports of the run behind section 39.
 
-### The same for Subservient, AES and the VeriGPU core
+### The same for Subservient, AES, the VeriGPU core and PicoSoC
 
-Same script and files as above. Gate cells and cell area are the final `stat` of the Studio run's synthesis log (`stat.<id>.txt`). Devices are the "devices (layout / netlist)" line of the run's reports. All three meet their clock at all nine corners after routing. Before layout, Studio's timing estimate for AES failed setup at the slow corner (`nom_ss_125C_4v50`, worst slack -13.17 ns), so the AES screenshot above shows "Pre-PnR STA: Fail"; the slack in the tables is after routing.
+Same script and files as above. Gate cells and cell area are the final `stat` of the Studio run's synthesis log (`stat.<id>.txt`). Devices are the "devices (layout / netlist)" line of the run's reports. All four meet their clock at all nine corners after routing. Before layout, Studio's timing estimate for AES failed setup at the slow corner (`nom_ss_125C_4v50`, worst slack -13.17 ns), so the AES screenshot above shows "Pre-PnR STA: Fail"; the slack in the tables is after routing.
 
-| | Subservient | AES | VeriGPU core |
-|---|---|---|---|
-| Max clock, MHz: slowest of nine / ss / tt / ff | 63.1 / 63.1 / 117 / 182 | 21.2 / 21.2 / 38.4 / 59.9 | 22.6 / 22.6 / 41.2 / 64.9 |
-| Power, mW: highest of nine / ss / tt / ff | 5.4 / 3.5 / 4.3 / 5.4 | 38.3 / 24.5 / 30.5 / 38.3 | 19.4 / 12.6 / 15.6 / 19.4 |
-| Gate equivalents (cells) | 2,415 (976) | 45,240 (17,329) | 30,271 (13,007) |
-| Devices (layout = netlist) | 1,056 | 19,333 | 14,194 |
-| Studio run time (test script) / peak memory, MB | 6:33 / 1,818 | 1:16:12 / 3,469 | 1:01:49 / 2,801 |
+| | Subservient | AES | VeriGPU core | PicoSoC |
+|---|---|---|---|---|
+| Max clock, MHz: slowest of nine / ss / tt / ff | 63.1 / 63.1 / 117 / 182 | 21.2 / 21.2 / 38.4 / 59.9 | 22.6 / 22.6 / 41.2 / 64.9 | 19.1 / 19.1 / 35.1 / 56.0 |
+| Power, mW: highest of nine / ss / tt / ff | 5.4 / 3.5 / 4.3 / 5.4 | 38.3 / 24.5 / 30.5 / 38.3 | 19.4 / 12.6 / 15.6 / 19.4 | 139 / 89.0 / 111 / 139 |
+| Gate equivalents (cells) | 2,415 (976) | 45,240 (17,329) | 30,271 (13,007) | 120,349 (40,153) |
+| Devices (layout = netlist) | 1,056 | 19,333 | 14,194 | 44,581 |
+| Studio run time (test script) / peak memory, MB | 6:33 / 1,818 | 1:16:12 / 3,469 | 1:01:49 / 2,801 | 2:39:28 / 6,083 |
+
+PicoSoC: before layout, Studio's timing estimate failed setup at the slow corner (`nom_ss_125C_4v50`, worst slack -250.72 ns), so its screenshot shows "Pre-PnR STA: Fail"; after layout, which adds buffers, that corner has +27.98 ns. **Studio's IR drop step crashed on PicoSoC** (`Aborted()`), so there is no IR drop result for it; the cause was not looked into.
 
 Die pictures: `die.py` as above, from each run's signoff GDS.
 
@@ -3066,9 +3074,9 @@ Die pictures: `die.py` as above, from each run's signoff GDS.
 
 - The two GDS files of each design were not compared shape by shape.
 - LibreLane for PicoRV32 here (see sections 37 and 38), Ibex, CV32E40P and CVA6.
-- LibreLane from the same RTL: no numbers are shown or claimed; the page only says where it stopped on AES and the VeriGPU core.
-- AES and the VeriGPU core have no second tool's result at all: their Studio DRC, LVS and timing stand alone.
-- Max clock of VexRiscv, Piccolo, Subservient, AES and the VeriGPU core: as in section 39, no run was made at that clock and paths through ports are not included.
+- LibreLane from the same RTL: no numbers are shown or claimed; the page only says where it stopped on AES, the VeriGPU core and PicoSoC.
+- AES, the VeriGPU core and PicoSoC have no second tool's result at all: their Studio DRC, LVS and timing stand alone.
+- Max clock of VexRiscv, Piccolo, Subservient, AES, the VeriGPU core and PicoSoC: as in section 39, no run was made at that clock and paths through ports are not included.
 - One run each; no simulation or equivalence check of the netlists; no KLayout DRC; the live site (these were local builds). Nothing is silicon.
 
 ## Claims under review

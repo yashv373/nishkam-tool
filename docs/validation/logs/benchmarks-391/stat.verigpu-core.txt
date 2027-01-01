@@ -1,0 +1,52 @@
+170. Printing statistics.
+
+=== core ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    12923        - wires
+    13078        - wire bits
+     2053        - public wires
+     2208        - public wire bits
+       17        - ports
+      172        - port bits
+    13007 3.32E+05 cells
+      257 4.51E+03   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       59  1.3E+03   gf180mcu_fd_sc_mcu7t5v0__and3_1
+       41  990.035   gf180mcu_fd_sc_mcu7t5v0__and4_1
+      128 2.81E+03   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+      978 1.72E+04   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+      237 5.72E+03   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+      326    1E+04   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+      964  1.9E+04   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+      625     5488   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+     1056 6.72E+04   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+      864 6.45E+04   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+        5  395.136   gf180mcu_fd_sc_mcu7t5v0__dffsnq_1
+      761 2.51E+04   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+       16 1.12E+03   gf180mcu_fd_sc_mcu7t5v0__mux4_1
+     1883 2.07E+04   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+      356 5.47E+03   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+      234 4.62E+03   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+     1686 2.22E+04   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+      202 3.55E+03   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+       87 1.91E+03   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+      165  3622.08   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+     1001 1.76E+04   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+       54  1422.49   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+        2   65.856   gf180mcu_fd_sc_mcu7t5v0__oai222_1
+      112 2.46E+03   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       76 1.84E+03   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+       48 1.26E+03   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+        1   32.928   gf180mcu_fd_sc_mcu7t5v0__oai33_1
+      150  2634.24   gf180mcu_fd_sc_mcu7t5v0__or2_1
+       29  636.608   gf180mcu_fd_sc_mcu7t5v0__or3_1
+       18  474.163   gf180mcu_fd_sc_mcu7t5v0__or4_1
+      153 4.37E+03   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+        2   105.37   gf180mcu_fd_sc_mcu7t5v0__xnor3_1
+      405 1.07E+04   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+       26  1312.73   gf180mcu_fd_sc_mcu7t5v0__xor3_1
+
+   Chip area for module '\core': 332252.300800
+     of which used for sequential elements: 132107.136000 (39.76%)

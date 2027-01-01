@@ -6,7 +6,7 @@
 #   python docs/validation/logs/benchmarks-391/die.py <run>/browser/art/browser/signoff/piccolo64_cpu.gds piccolo64
 #   python docs/validation/logs/benchmarks-391/die.py <run>/browser/art/browser/signoff/VexRiscv.gds vexriscv
 #   python docs/validation/logs/benchmarks-391/die.py <run>/browser/art/browser/signoff/<top>.gds cva6-rv64i
-#   the same for: subservient, aes, verigpu, picosoc (the id is the column id in mktables.mjs)
+#   the same for: subservient, aes, verigpu-core, picosoc (the id is the column id in mktables.mjs)
 import os, sys
 
 LAYERS = (21, 22, 30, 34, 36, 42, 46, 81, 1046, 1081)   # gf180mcu nwell, diffusion, poly, metal1..5; 10xx = wide (>1 um) metal4/5 only

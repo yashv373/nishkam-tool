@@ -38,7 +38,7 @@ const dieShot = (c) => {
 };
 
 const n = (v) => Math.round(v).toLocaleString("en-US");
-const time = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x, i) => (i ? String(x).padStart(2, "0") : x)).join(":").replace(/^0:/, "");
+const time = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x, i) => (i ? String(x).padStart(2, "0") : x)).join(":").replace(/^0:0?/, "");
 const three = (v) => (v >= 100 ? v.toFixed(0) : v.toFixed(1));
 const soon = (why) => `<span class="soon">${why}</span>`;
 const big = (v, unit, more = "") => `<b>${v}</b>${unit ? ` <i>${unit}</i>` : ""}${more}`;
@@ -123,8 +123,18 @@ const rows64 = [
   ["Original design by", (c) => c.by],
 ];
 
+// ---- other designs. devices: "devices (layout / netlist)" in each Studio run's reports. stopped: the LibreLane runs'
+// synthesis__check_error__count (run A, Yosys pre_synth_chk.rpt) and error.log (run B).
+const STOPPED = (errors) => "Stopped" + small(`From Verilog: ${errors} synthesis check errors (wires with no driver)`) + small("From Studio's netlist: detailed routing found no way to connect to a clock buffer pin (DRT-0073)");
+const other = (id, name, cut, by, devices, librelane) => ({ id, name, cut, by, librelane, d: D[id], m: measured(id), fallback: { devices } });
+const OTHER = [
+  other("subservient", "Subservient", "Small system chip around the SERV core. Its RAM is outside the layout", "Olof Kindgren", 1056, "Finished" + small("compared below")),
+  other("aes", "AES", "AES-128/256 encryption and decryption block", "Joachim Strömbergson", 19333, STOPPED(201)),
+  other("verigpu-core", "VeriGPU core", "One compute core, not a whole GPU. Its instruction and data memory are outside", "Hugh Perkins", 14194, STOPPED(37)),
+];
+
 // ---- Studio against LibreLane from Studio's netlist (nativeB), only where nativeB finished
-const done = [...cores32, ...cores64].filter((c) => c.d?.librelane.nativeB?.ok);
+const done = [...cores32, ...cores64, ...OTHER].filter((c) => c.d?.librelane.nativeB?.ok);
 const signed = (v, f) => (f(Math.abs(v)) === f(0) ? "" : v > 0 ? "+" : "-") + f(Math.abs(v));
 const under = (v, unit, b, d) => big(v, unit, small("LibreLane " + b) + small(d));
 const num = (key, fmt, unit, pct) => (c) => {
@@ -147,11 +157,10 @@ const rowsCmp = [
 ];
 
 // ---- write between the markers
-const OTHER = []; // bigger designs: add columns shaped like cores64 ({id, name, cut, by, d}; d is its data.json entry) when they are ready
 const out = {
   cores32: table("Results for 32-bit RISC-V cores built in Nishkam Studio", cores32, rows32, "wide"),
   cores64: table("Results for 64-bit RISC-V cores built in Nishkam Studio", cores64, rows64, "narrow"),
-  other: table("Results for other designs", OTHER, rows64.filter(([label]) => label !== "Bits" && !label.startsWith("Architecture"))),
+  other: table("Results for other designs", OTHER, [...rows64.filter(([label]) => label !== "Bits" && !label.startsWith("Architecture")), ["LibreLane v3.0.2 <small>April 2026</small>", (c) => c.librelane, "LibreLane v3.0.2, April 2026"]]),
   compare: table("Studio against LibreLane on the same netlist", done, rowsCmp),
 };
 const page = here("../../../../web/benchmarks.html");

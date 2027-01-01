@@ -1,0 +1,48 @@
+170. Printing statistics.
+
+=== subservient ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      956        - wires
+      986        - wire bits
+      224        - public wires
+      254        - public wire bits
+        9        - ports
+       39        - port bits
+      976 2.65E+04 cells
+       25   439.04   gf180mcu_fd_sc_mcu7t5v0__and2_1
+        8  175.616   gf180mcu_fd_sc_mcu7t5v0__and3_1
+        3   72.442   gf180mcu_fd_sc_mcu7t5v0__and4_1
+        7  153.664   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+       75  1317.12   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+       12  289.766   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+       14  430.259   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+       66  1.3E+03   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+        2   26.342   gf180mcu_fd_sc_mcu7t5v0__buf_1
+      117 1.03E+03   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+      214 1.36E+04   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+       50   1646.4   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+        1   70.246   gf180mcu_fd_sc_mcu7t5v0__mux4_1
+      131 1.44E+03   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+       26  399.526   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+        4   79.027   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+       64  842.957   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+       18  316.109   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+        4   87.808   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+        8  175.616   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+       72 1.26E+03   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+        1   26.342   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+        9  197.568   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       17  410.502   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+        2   52.685   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+        5   87.808   gf180mcu_fd_sc_mcu7t5v0__or2_1
+        6  131.712   gf180mcu_fd_sc_mcu7t5v0__or3_1
+        2   52.685   gf180mcu_fd_sc_mcu7t5v0__or4_1
+        2   57.075   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+        1   52.685   gf180mcu_fd_sc_mcu7t5v0__xnor3_1
+       10  263.424   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+
+   Chip area for module '\subservient': 26511.430400
+     of which used for sequential elements: 13623.411200 (51.39%)

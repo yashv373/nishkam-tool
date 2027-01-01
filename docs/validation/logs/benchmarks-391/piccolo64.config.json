@@ -1,0 +1,27 @@
+{
+ "DESIGN_NAME": "piccolo64_cpu",
+ "VERILOG_FILES": "dir::piccolo64_cpu.v",
+ "CLOCK_PORT": "CLK",
+ "CLOCK_PERIOD": 130,
+ "PNR_SDC_FILE": "dir::pnr.sdc",
+ "SIGNOFF_SDC_FILE": "dir::signoff.sdc",
+ "FP_SIZING": "absolute",
+ "DIE_AREA": [
+  0,
+  0,
+  1222,
+  1222
+ ],
+ "PL_TARGET_DENSITY_PCT": 50,
+ "SYNTH_STRATEGY": "DELAY 0",
+ "ERROR_ON_LINTER_ERRORS": false,
+ "CTS_CLK_BUFFERS": [
+  "gf180mcu_fd_sc_mcu7t5v0__clkbuf_8",
+  "gf180mcu_fd_sc_mcu7t5v0__clkbuf_4",
+  "gf180mcu_fd_sc_mcu7t5v0__clkbuf_2"
+ ],
+ "CTS_ROOT_BUFFER": "gf180mcu_fd_sc_mcu7t5v0__clkbuf_8",
+ "GRT_THREADS": 4,
+ "DRT_THREADS": 4,
+ "STA_THREADS": 2
+}

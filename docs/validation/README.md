@@ -2838,6 +2838,8 @@ So synthesis is not the cause. The single-setting runs call LibreLane steps one 
 
 ## 39. Processor table on the landing page (issue #392)
 
+*Later runs: section 40 has LibreLane layout, timing and signoff results for TinyQV, SERV and FemtoRV32 Quark (from Studio's netlist), which the text below says did not exist yet.*
+
 Date: 2026-12-31. **Claimed:** the numbers in the table below are what the tools printed, or plain arithmetic on what they printed, for one Studio run of each core. All six layouts have 0 router DRC errors, 0 Magic DRC errors and a Netgen LVS match. **Ibex misses its 50 ns clock**, and **all six have max slew and max capacitance violations**. **Not claimed:** that LibreLane gets the same numbers (PicoRV32 has a partial comparison in sections 37 and 38; for the other five there are no LibreLane layout, timing, power or signoff numbers), that any core runs at the max clock shown, or that the layouts are ready to be made.
 
 **In short:**
@@ -2949,6 +2951,88 @@ Full values: `logs/processors-392/table.json` (made by `mktable.py` there), with
 - Power uses default switching activity, not a real workload.
 - No simulation or equivalence check of the synthesized or routed netlists; LVS compares the layout with the routed netlist only.
 - KLayout DRC (Studio does not run it). One run per core. The live site (these were local builds). Nothing is silicon.
+
+## 40. Benchmarks page (issue #391)
+
+Date: 2027-01-01. **Claimed:** the numbers on `benchmarks.html` are what the tools printed, or plain arithmetic on what they printed, for one Studio run of each design; and on TinyQV, SERV, FemtoRV32 Quark, VexRiscv and Piccolo, LibreLane laying out Studio's synthesis netlist ended with the router DRC, Magic DRC and LVS results shown, and with the slack and wire length shown. **Not claimed:** that the two layouts are the same (on VexRiscv setup slack and wire length differ clearly), that Studio's router is better than LibreLane's, or that any layout is ready to be made.
+
+### Design and setup
+
+- TinyQV, SERV, FemtoRV32 Quark, PicoRV32, Ibex, CV32E40P: section 39 (same table, `logs/processors-392/table.json`).
+- VexRiscv: `VexRiscv_Min.v` from [litex-hub/pythondata-cpu-vexriscv](https://github.com/litex-hub/pythondata-cpu-vexriscv) at `642ecfed` (core: MIT, Spinal HDL contributors), with three bits the file leaves undriven tied to 0. Top `VexRiscv`, clock `clk`, 66.667 ns, die 856 x 856 um, `AREA 0`. No multiply, divide or cache logic.
+- Piccolo: [bluespec/Piccolo](https://github.com/bluespec/Piccolo) at `8a80b63a` (Apache-2.0), RV64ACIMU build, flattened; **the caches and the multiply/divide unit are left out** (their connections are pins). 130 ns, die 1222 x 1222 um, `DELAY 0`.
+- CVA6: [openhwgroup/cva6](https://github.com/openhwgroup/cva6) at `2e664004` (Solderpad 0.51), `cva6_example_obi`, profile `rvi20u64` (RV64I, no caches, no FPU, no MMU), converted to Verilog with Yosys and slang. 130 ns, die 2070 x 2070 um, `DELAY 0`. Run not finished; no results are claimed.
+- The converted and edited sources of VexRiscv, Piccolo and CVA6 are not in this repository yet, and none of the three was simulated.
+- All: `gf180mcuD` 7-track cells, placement density 50 %.
+
+### How OUR browser flow was run
+
+Same as section 39: Studio's page in headless Microsoft Edge, recipe "LibreLane Classic", OpenROAD place and route, build `3399f17` (PicoRV32: `9beb5b7`), engine versions as listed there. One run each, on the CPU of a laptop.
+
+### How the TRADITIONAL flow was run
+
+Container image `hpretl/iic-osic-tools:chipathon26`, LibreLane `v3.0.2`, OpenROAD `26Q1-1024-gdcf36133a`, Yosys `0.64`, OpenSTA `3.1.0`, Magic `8.3.636`, Netgen `1.5.318`, open_pdks `7b70722e`. LibreLane started from Studio's synthesis netlist ("run B"), with the command of section 37:
+
+```sh
+librelane --manual-pdk --pdk-root /foss/pdks -p gf180mcuD -j 4 --run-tag B --from OpenROAD.CheckSDCFiles --with-initial-state studio_state.json config.json
+```
+
+Configs: `logs/benchmarks-391/<design>.config.json`. On Ibex and CV32E40P this run stopped in detailed routing, so they have no comparison. A newer LibreLane (3.1.1) has not been tried.
+
+### Screenshots
+
+Left: Studio's Layout view after detailed routing. Right: LibreLane run B's final KLayout render. The two viewers draw different layers and colours, so the pictures show the same design in the same size die, not a geometry match.
+
+| Design | Studio | LibreLane |
+|---|---|---|
+| TinyQV | ![](img/bench-391-tinyqv-studio.png) | ![](img/bench-391-tinyqv-librelane.png) |
+| SERV | ![](img/bench-391-serv-studio.png) | ![](img/bench-391-serv-librelane.png) |
+| FemtoRV32 Quark | ![](img/bench-391-femtorv32-quark-studio.png) | ![](img/bench-391-femtorv32-quark-librelane.png) |
+| VexRiscv | ![](img/bench-391-vexriscv-studio.png) | ![](img/bench-391-vexriscv-librelane.png) |
+| Piccolo | ![](img/bench-391-piccolo64-studio.png) | ![](img/bench-391-piccolo64-librelane.png) |
+
+### Numbers
+
+Studio / LibreLane run B. Setup slack at `max_ss_125C_4v50`, hold slack at `min_ff_n40C_5v50`.
+
+| Design | Setup slack, ns | Hold slack, ns | Wire length, um | Router DRC | Magic DRC | LVS | Verdict |
+|---|---|---|---|---|---|---|---|
+| TinyQV | 6.21 / 5.32 | 0.200 / 0.195 | 199,619 / 203,791 | 0 / 0 | 0 / 0 | match / match | DRC and LVS same; setup differs (+0.89 ns) |
+| SERV | 32.32 / 32.11 | 0.239 / 0.237 | 370,087 / 372,072 | 0 / 0 | 0 / 0 | match / match | close |
+| FemtoRV32 Quark | 18.53 / 16.83 | 0.423 / 0.423 | 431,308 / 431,090 | 0 / 0 | 0 / 0 | match / match | DRC, LVS, wire same or close; setup differs (+1.69 ns) |
+| VexRiscv | 12.75 / 20.35 | 0.273 / 0.244 | 743,284 / 670,918 | 0 / 0 | 0 / 0 | match / match | DRC and LVS same; setup (-7.61 ns) and wire (+10.8 %) differ |
+| Piccolo | -44.17 / -44.09 | 0.391 / 0.419 | 2,538,956 / 2,411,690 | 0 / 0 | 0 / 0 | pin match fails / pin match fails | DRC same, setup close at this corner; wire differs (+5.3 %). LVS is not a pass on either side |
+
+Piccolo, setup slack at all nine corners, ns, Studio / LibreLane: max ss -44.17 / -44.09, nom ss -36.25 / -35.59, min ss -29.66 / -28.47, max tt 10.27 / 11.87, nom tt 14.75 / 16.53, min tt 18.47 / 20.44, max ff 34.81 / 36.80, nom ff 36.43 / 37.53, min ff 36.44 / 37.54. Both flows miss the 130 ns clock at the three slow corners. Both LVS reports end with "Device classes ... are equivalent" and "Top level cell failed pin matching": the pins where the caches and the multiply unit were cut out have dots in their names.
+
+The causes of the differences have not been found. All values: `logs/benchmarks-391/data.json`. The page's tables are refilled with `node docs/validation/logs/benchmarks-391/mktables.mjs`.
+
+### Max clock, power and gate equivalents of VexRiscv and Piccolo
+
+Same method as section 39, on the saved routed netlist, wires and constraints of the Studio run: `node docs/validation/logs/processors-392/fmax.mjs <run folder> <top name> <out.json>` from the repo root (output kept as `logs/benchmarks-391/fmax.<id>.json`; cells and cell area from Yosys `stat`, `stat.<id>.txt`; gate equivalents = area / 10.976 um2). The method was first rerun on TinyQV and gave the same max clock and power as section 39. The table script stops if the recomputed slow-corner slack differs from the run's own.
+
+| | VexRiscv | Piccolo |
+|---|---|---|
+| Max clock, MHz: slowest of nine / ss / tt / ff | 20.0 / 20.0 / 35.6 / 54.9 | 6.0 / 6.0 / 11.0 / 17.5 |
+| Power, mW: highest of nine / ss / tt / ff | 61.2 / 39.0 / 48.7 / 61.2 | 46.4 / 29.3 / 36.7 / 46.4 |
+| Gate equivalents (cells) | 24,330 (10,394) | 53,049 (22,834) |
+
+PicoRV32's wire length (592,929 um) and peak memory (2,167 MB, highest stage) are from the reports of the run behind section 39.
+
+### Die pictures of VexRiscv and Piccolo
+
+`python docs/validation/logs/benchmarks-391/die.py <signoff GDS> <id>` (KLayout 0.30, no Docker): the scripts that drew the landing pictures, joined into one file; run on TinyQV's GDS it gives the landing page's two files byte for byte. The pictures show placement, coloured by kind of cell; they are not photographs and not a measurement.
+
+- Piccolo, from the Studio run's own reports: 26,476 devices, 0 router DRC and 0 Magic DRC errors, worst setup slack -44.17 ns at a 130 ns clock, 2:05:27, peak 4,160 MB. **LVS is not a pass:** devices and nets match, the top-level pin match fails; a rerun is planned.
+- Run times of VexRiscv and Piccolo, and all peak memory values, are the test script's measurement; the other run times are the page's own "Run ... in" line.
+
+### What is NOT validated
+
+- The two GDS files of each design were not compared shape by shape.
+- LibreLane for PicoRV32 here (see sections 37 and 38), Ibex, CV32E40P and CVA6.
+- LibreLane from the same RTL: not shown on the page and not claimed.
+- Max clock of VexRiscv and Piccolo: as in section 39, no run was made at that clock and paths through ports are not included.
+- One run each; no simulation or equivalence check of the netlists; no KLayout DRC; the live site (these were local builds). Nothing is silicon.
 
 ## Claims under review
 

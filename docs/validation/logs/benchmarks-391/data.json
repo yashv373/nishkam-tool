@@ -1,0 +1,1277 @@
+{
+ "tinyqv": {
+  "periodNs": 66.667,
+  "die_um": [
+   430,
+   430
+  ],
+  "strategy": "AREA 0",
+  "studio": {
+   "ok": true,
+   "why": null,
+   "seconds": 1042,
+   "peakMb": 1850
+  },
+  "librelane": {
+   "nativeA": {
+    "ok": false,
+    "why": "native flow did not reach signoff (exit 2, last step 08-checker-yosyssynthchecks)",
+    "seconds": 26,
+    "peakMb": 265
+   },
+   "nativeB": {
+    "ok": true,
+    "why": null,
+    "seconds": 377,
+    "peakMb": 732
+   }
+  },
+  "metrics": {
+   "cells": {
+    "studio": 3798,
+    "nativeB": null,
+    "nativeA": 3807,
+    "verdict": "close"
+   },
+   "cell area um2": {
+    "studio": 109331.936,
+    "nativeB": null,
+    "nativeA": 111145.1712,
+    "verdict": "differs"
+   },
+   "routed wirelength um": {
+    "studio": 199619,
+    "nativeB": 203791,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "vias": {
+    "studio": 28754,
+    "nativeB": 28852,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "router DRC errors": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": null,
+    "verdict": "identical"
+   },
+   "antenna violating nets": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": null,
+    "verdict": "identical"
+   },
+   "setup_ws nom_tt_025C_5v00": {
+    "studio": "28.0559",
+    "nativeB": 27.684255671491215,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws nom_tt_025C_5v00": {
+    "studio": "0.3972",
+    "nativeB": 0.39166471174890216,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws nom_ss_125C_4v50": {
+    "studio": "8.4975",
+    "nativeB": 7.806903788847121,
+    "nativeA": null,
+    "verdict": "differs"
+   },
+   "hold_ws nom_ss_125C_4v50": {
+    "studio": "0.8532",
+    "nativeB": 0.8484895248789329,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws nom_ff_n40C_5v50": {
+    "studio": "32.7447",
+    "nativeB": 33.339707049883096,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws nom_ff_n40C_5v50": {
+    "studio": "0.1970",
+    "nativeB": 0.19144542049087623,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws min_tt_025C_5v00": {
+    "studio": "29.1423",
+    "nativeB": 28.86207088352328,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws min_tt_025C_5v00": {
+    "studio": "0.4020",
+    "nativeB": 0.3975101471611763,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws min_ss_125C_4v50": {
+    "studio": "10.3793",
+    "nativeB": 9.848936167614372,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws min_ss_125C_4v50": {
+    "studio": "0.8610",
+    "nativeB": 0.8581839926041381,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws min_ff_n40C_5v50": {
+    "studio": "33.0096",
+    "nativeB": 33.59752393613153,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws min_ff_n40C_5v50": {
+    "studio": "0.2001",
+    "nativeB": 0.19530644321281232,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws max_tt_025C_5v00": {
+    "studio": "26.7335",
+    "nativeB": 26.25333091896826,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws max_tt_025C_5v00": {
+    "studio": "0.3917",
+    "nativeB": 0.38467730090120134,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws max_ss_125C_4v50": {
+    "studio": "6.2090",
+    "nativeB": 5.316529589276311,
+    "nativeA": null,
+    "verdict": "differs"
+   },
+   "hold_ws max_ss_125C_4v50": {
+    "studio": "0.8440",
+    "nativeB": 0.8366858553918927,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws max_ff_n40C_5v50": {
+    "studio": "32.4242",
+    "nativeB": 33.030077385877675,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws max_ff_n40C_5v50": {
+    "studio": "0.1932",
+    "nativeB": 0.18682755871164833,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "Magic DRC errors": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": null,
+    "verdict": "identical"
+   },
+   "LVS match (1 = yes)": {
+    "studio": 1,
+    "nativeB": 1,
+    "nativeA": null,
+    "verdict": "identical"
+   }
+  }
+ },
+ "serv": {
+  "periodNs": 66.667,
+  "die_um": [
+   510,
+   510
+  ],
+  "strategy": "AREA 0",
+  "studio": {
+   "ok": true,
+   "why": null,
+   "seconds": 1986,
+   "peakMb": 2044
+  },
+  "librelane": {
+   "nativeA": {
+    "ok": false,
+    "why": "native flow did not reach signoff (exit 2, last step 39-openroad-globalrouting)",
+    "seconds": 211,
+    "peakMb": 694
+   },
+   "nativeB": {
+    "ok": true,
+    "why": null,
+    "seconds": 733,
+    "peakMb": 1035
+   }
+  },
+  "metrics": {
+   "cells": {
+    "studio": 5865,
+    "nativeB": null,
+    "nativeA": 6039,
+    "verdict": "differs"
+   },
+   "cell area um2": {
+    "studio": 159942.272,
+    "nativeB": null,
+    "nativeA": 161158.4128,
+    "verdict": "close"
+   },
+   "routed wirelength um": {
+    "studio": 370087,
+    "nativeB": 372072,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "vias": {
+    "studio": 48955,
+    "nativeB": 48799,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "router DRC errors": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": null,
+    "verdict": "identical"
+   },
+   "antenna violating nets": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": null,
+    "verdict": "identical"
+   },
+   "setup_ws nom_tt_025C_5v00": {
+    "studio": "35.8765",
+    "nativeB": 35.785874831898354,
+    "nativeA": 35.9318,
+    "verdict": "close"
+   },
+   "hold_ws nom_tt_025C_5v00": {
+    "studio": "0.4672",
+    "nativeB": 0.4599915023527292,
+    "nativeA": 0.453808,
+    "verdict": "close"
+   },
+   "setup_ws nom_ss_125C_4v50": {
+    "studio": "32.5521",
+    "nativeB": 32.39178972286501,
+    "nativeA": -18.25621661073548,
+    "verdict": "close"
+   },
+   "hold_ws nom_ss_125C_4v50": {
+    "studio": "0.9782",
+    "nativeB": 0.9615974955144213,
+    "nativeA": 0.9316795376675924,
+    "verdict": "close"
+   },
+   "setup_ws nom_ff_n40C_5v50": {
+    "studio": "37.3587",
+    "nativeB": 37.29615122303837,
+    "nativeA": 38.142894367050175,
+    "verdict": "close"
+   },
+   "hold_ws nom_ff_n40C_5v50": {
+    "studio": "0.2417",
+    "nativeB": 0.23869162877382857,
+    "nativeA": 0.22941878213193692,
+    "verdict": "close"
+   },
+   "setup_ws min_tt_025C_5v00": {
+    "studio": "35.9770",
+    "nativeB": 35.92008214762436,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws min_tt_025C_5v00": {
+    "studio": "0.4621",
+    "nativeB": 0.4576201769273667,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws min_ss_125C_4v50": {
+    "studio": "32.7390",
+    "nativeB": 32.623327185288126,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws min_ss_125C_4v50": {
+    "studio": "0.9695",
+    "nativeB": 0.9577710007295276,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws min_ff_n40C_5v50": {
+    "studio": "37.4356",
+    "nativeB": 37.38752346872763,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws min_ff_n40C_5v50": {
+    "studio": "0.2386",
+    "nativeB": 0.23706215439450157,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws max_tt_025C_5v00": {
+    "studio": "35.7415",
+    "nativeB": 35.61770712515622,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws max_tt_025C_5v00": {
+    "studio": "0.4729",
+    "nativeB": 0.4628809688783383,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws max_ss_125C_4v50": {
+    "studio": "32.3234",
+    "nativeB": 32.11000267674779,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws max_ss_125C_4v50": {
+    "studio": "0.9883",
+    "nativeB": 0.9662990681120734,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "setup_ws max_ff_n40C_5v50": {
+    "studio": "37.2665",
+    "nativeB": 37.18366875207265,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "hold_ws max_ff_n40C_5v50": {
+    "studio": "0.2453",
+    "nativeB": 0.24068359098094758,
+    "nativeA": null,
+    "verdict": "close"
+   },
+   "Magic DRC errors": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": null,
+    "verdict": "identical"
+   },
+   "LVS match (1 = yes)": {
+    "studio": 1,
+    "nativeB": 1,
+    "nativeA": null,
+    "verdict": "identical"
+   }
+  }
+ },
+ "femtorv32-quark": {
+  "periodNs": 66.667,
+  "die_um": [
+   530,
+   530
+  ],
+  "strategy": "AREA 0",
+  "studio": {
+   "ok": true,
+   "why": null,
+   "seconds": 1894,
+   "peakMb": 2039
+  },
+  "librelane": {
+   "nativeA": {
+    "ok": true,
+    "why": null,
+    "seconds": 668,
+    "peakMb": 798
+   },
+   "nativeB": {
+    "ok": true,
+    "why": null,
+    "seconds": 673,
+    "peakMb": 869
+   }
+  },
+  "metrics": {
+   "cells": {
+    "studio": 6663,
+    "nativeB": null,
+    "nativeA": 6363,
+    "verdict": "differs"
+   },
+   "cell area um2": {
+    "studio": 169708.7168,
+    "nativeB": null,
+    "nativeA": 186820.3008,
+    "verdict": "differs"
+   },
+   "routed wirelength um": {
+    "studio": 431308,
+    "nativeB": 431090,
+    "nativeA": 418188,
+    "verdict": "close"
+   },
+   "vias": {
+    "studio": 57952,
+    "nativeB": 57191,
+    "nativeA": 52718,
+    "verdict": "close"
+   },
+   "router DRC errors": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": 0,
+    "verdict": "identical"
+   },
+   "antenna violating nets": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": 0,
+    "verdict": "identical"
+   },
+   "setup_ws nom_tt_025C_5v00": {
+    "studio": "34.7510",
+    "nativeB": 34.689461174334,
+    "nativeA": 38.12032042369665,
+    "verdict": "close"
+   },
+   "hold_ws nom_tt_025C_5v00": {
+    "studio": "0.7665",
+    "nativeB": 0.7518746948968265,
+    "nativeA": 0.7540384086107124,
+    "verdict": "close"
+   },
+   "setup_ws nom_ss_125C_4v50": {
+    "studio": "19.6195",
+    "nativeB": 18.702561806395085,
+    "nativeA": 25.385971376895302,
+    "verdict": "differs"
+   },
+   "hold_ws nom_ss_125C_4v50": {
+    "studio": "1.5159",
+    "nativeB": 1.4926393876720165,
+    "nativeA": 1.493038845927574,
+    "verdict": "close"
+   },
+   "setup_ws nom_ff_n40C_5v50": {
+    "studio": "41.4632",
+    "nativeB": 41.42968751994932,
+    "nativeA": 43.76029973357977,
+    "verdict": "close"
+   },
+   "hold_ws nom_ff_n40C_5v50": {
+    "studio": "0.4264",
+    "nativeB": 0.42502080835562756,
+    "nativeA": 0.42065840890159084,
+    "verdict": "close"
+   },
+   "setup_ws min_tt_025C_5v00": {
+    "studio": "35.2647",
+    "nativeB": 35.21026414537971,
+    "nativeA": 38.62363338480697,
+    "verdict": "close"
+   },
+   "hold_ws min_tt_025C_5v00": {
+    "studio": "0.7616",
+    "nativeB": 0.748861882589693,
+    "nativeA": 0.7513080370490316,
+    "verdict": "close"
+   },
+   "setup_ws min_ss_125C_4v50": {
+    "studio": "20.5191",
+    "nativeB": 20.249900107680535,
+    "nativeA": 26.288511667167562,
+    "verdict": "close"
+   },
+   "hold_ws min_ss_125C_4v50": {
+    "studio": "1.5082",
+    "nativeB": 1.4872674623931368,
+    "nativeA": 1.488404552847117,
+    "verdict": "close"
+   },
+   "setup_ws min_ff_n40C_5v50": {
+    "studio": "41.8014",
+    "nativeB": 41.77247821437053,
+    "nativeA": 44.085490283938434,
+    "verdict": "close"
+   },
+   "hold_ws min_ff_n40C_5v50": {
+    "studio": "0.4227",
+    "nativeB": 0.4230674819108582,
+    "nativeA": 0.41855731176806465,
+    "verdict": "close"
+   },
+   "setup_ws max_tt_025C_5v00": {
+    "studio": "34.1256",
+    "nativeB": 34.06133072001629,
+    "nativeA": 37.5148278615805,
+    "verdict": "close"
+   },
+   "hold_ws max_tt_025C_5v00": {
+    "studio": "0.7724",
+    "nativeB": 0.755626693714661,
+    "nativeA": 0.7573523134106397,
+    "verdict": "close"
+   },
+   "setup_ws max_ss_125C_4v50": {
+    "studio": "18.5270",
+    "nativeB": 16.834779380360086,
+    "nativeA": 24.303695743815585,
+    "verdict": "differs"
+   },
+   "hold_ws max_ss_125C_4v50": {
+    "studio": "1.5264",
+    "nativeB": 1.4993464671980712,
+    "nativeA": 1.498670119312341,
+    "verdict": "close"
+   },
+   "setup_ws max_ff_n40C_5v50": {
+    "studio": "41.0527",
+    "nativeB": 41.01750521999126,
+    "nativeA": 43.37225101832434,
+    "verdict": "close"
+   },
+   "hold_ws max_ff_n40C_5v50": {
+    "studio": "0.4310",
+    "nativeB": 0.42746307703427006,
+    "nativeA": 0.42462101703315314,
+    "verdict": "close"
+   },
+   "Magic DRC errors": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": 0,
+    "verdict": "identical"
+   },
+   "LVS match (1 = yes)": {
+    "studio": 1,
+    "nativeB": 1,
+    "nativeA": 1,
+    "verdict": "identical"
+   }
+  }
+ },
+ "vexriscv": {
+  "periodNs": 66.667,
+  "die_um": [
+   856,
+   856
+  ],
+  "strategy": "AREA 0",
+  "studio": {
+   "ok": true,
+   "why": null,
+   "seconds": 2773,
+   "peakMb": 2619
+  },
+  "librelane": {
+   "nativeA": {
+    "ok": true,
+    "why": null,
+    "seconds": 1165,
+    "peakMb": 1057
+   },
+   "nativeB": {
+    "ok": true,
+    "why": null,
+    "seconds": 1054,
+    "peakMb": 1037
+   }
+  },
+  "metrics": {
+   "cells": {
+    "studio": 10394,
+    "nativeB": null,
+    "nativeA": 10723,
+    "verdict": "differs"
+   },
+   "cell area um2": {
+    "studio": 267041.6896,
+    "nativeB": null,
+    "nativeA": 269291.7696,
+    "verdict": "close"
+   },
+   "routed wirelength um": {
+    "studio": 743284,
+    "nativeB": 670918,
+    "nativeA": 671691,
+    "verdict": "differs"
+   },
+   "vias": {
+    "studio": 82407,
+    "nativeB": 78437,
+    "nativeA": 79707,
+    "verdict": "differs"
+   },
+   "router DRC errors": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": 0,
+    "verdict": "identical"
+   },
+   "antenna violating nets": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": 0,
+    "verdict": "identical"
+   },
+   "setup_ws nom_tt_025C_5v00": {
+    "studio": "31.5571",
+    "nativeB": 39.19846957972173,
+    "nativeA": 38.94531030123793,
+    "verdict": "differs"
+   },
+   "hold_ws nom_tt_025C_5v00": {
+    "studio": "0.5134",
+    "nativeB": 0.4629883274478559,
+    "nativeA": 0.4846252425421044,
+    "verdict": "differs"
+   },
+   "setup_ws nom_ss_125C_4v50": {
+    "studio": "14.6819",
+    "nativeB": 22.23038527293557,
+    "nativeA": 27.553878181219268,
+    "verdict": "differs"
+   },
+   "hold_ws nom_ss_125C_4v50": {
+    "studio": "1.0581",
+    "nativeB": 0.9707848133476344,
+    "nativeA": 1.0057504003186784,
+    "verdict": "differs"
+   },
+   "setup_ws nom_ff_n40C_5v50": {
+    "studio": "39.1802",
+    "nativeB": 44.35010351164663,
+    "nativeA": 44.025914826573725,
+    "verdict": "differs"
+   },
+   "hold_ws nom_ff_n40C_5v50": {
+    "studio": "0.2735",
+    "nativeB": 0.24100611077872267,
+    "nativeA": 0.2566303908684598,
+    "verdict": "close"
+   },
+   "setup_ws min_tt_025C_5v00": {
+    "studio": "32.4834",
+    "nativeB": 39.65477303210465,
+    "nativeA": 39.394472798924504,
+    "verdict": "differs"
+   },
+   "hold_ws min_tt_025C_5v00": {
+    "studio": "0.5122",
+    "nativeB": 0.46697158572826025,
+    "nativeA": 0.48488481269260286,
+    "verdict": "close"
+   },
+   "setup_ws min_ss_125C_4v50": {
+    "studio": "16.2688",
+    "nativeB": 23.75187402876299,
+    "nativeA": 28.317644142202255,
+    "verdict": "differs"
+   },
+   "hold_ws min_ss_125C_4v50": {
+    "studio": "1.0558",
+    "nativeB": 0.9773371277796793,
+    "nativeA": 1.0063106188727484,
+    "verdict": "differs"
+   },
+   "setup_ws min_ff_n40C_5v50": {
+    "studio": "39.7850",
+    "nativeB": 44.64603035860538,
+    "nativeA": 44.33259218542857,
+    "verdict": "differs"
+   },
+   "hold_ws min_ff_n40C_5v50": {
+    "studio": "0.2728",
+    "nativeB": 0.24368530105752076,
+    "nativeA": 0.2565310259049456,
+    "verdict": "close"
+   },
+   "setup_ws max_tt_025C_5v00": {
+    "studio": "30.4449",
+    "nativeB": 38.65323459601592,
+    "nativeA": 38.407500489330815,
+    "verdict": "differs"
+   },
+   "hold_ws max_tt_025C_5v00": {
+    "studio": "0.5151",
+    "nativeB": 0.45817817503532454,
+    "nativeA": 0.4846267968543828,
+    "verdict": "differs"
+   },
+   "setup_ws max_ss_125C_4v50": {
+    "studio": "12.7468",
+    "nativeB": 20.35207970868635,
+    "nativeA": 26.638130677472542,
+    "verdict": "differs"
+   },
+   "hold_ws max_ss_125C_4v50": {
+    "studio": "1.0615",
+    "nativeB": 0.9628658143336236,
+    "nativeA": 1.0057004402811573,
+    "verdict": "differs"
+   },
+   "setup_ws max_ff_n40C_5v50": {
+    "studio": "38.4548",
+    "nativeB": 43.992899457422894,
+    "nativeA": 43.65760143636218,
+    "verdict": "differs"
+   },
+   "hold_ws max_ff_n40C_5v50": {
+    "studio": "0.2745",
+    "nativeB": 0.23761593365484654,
+    "nativeA": 0.2569557972461805,
+    "verdict": "close"
+   },
+   "Magic DRC errors": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": 0,
+    "verdict": "identical"
+   },
+   "LVS match (1 = yes)": {
+    "studio": 1,
+    "nativeB": 1,
+    "nativeA": 1,
+    "verdict": "identical"
+   }
+  }
+ },
+ "ibex": {
+  "periodNs": 50,
+  "die_um": [
+   1000,
+   1000
+  ],
+  "strategy": "AREA 0",
+  "studio": {
+   "ok": true,
+   "why": null,
+   "seconds": 5499,
+   "peakMb": 3179
+  },
+  "librelane": {
+   "nativeA": {
+    "ok": false,
+    "why": "native flow did not reach signoff (exit 2, last step 44-openroad-detailedrouting)",
+    "seconds": 1360,
+    "peakMb": 1080
+   },
+   "nativeB": {
+    "ok": false,
+    "why": "native flow did not reach signoff (exit 2, last step 35-openroad-detailedrouting)",
+    "seconds": 1712,
+    "peakMb": 1017
+   }
+  },
+  "metrics": {
+   "cells": {
+    "studio": 14353,
+    "nativeB": null,
+    "nativeA": 14907,
+    "verdict": "differs"
+   },
+   "cell area um2": {
+    "studio": 364703.9424,
+    "nativeB": null,
+    "nativeA": 374913.8176,
+    "verdict": "differs"
+   },
+   "routed wirelength um": {
+    "studio": 1236006,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "vias": {
+    "studio": 122745,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "router DRC errors": {
+    "studio": 0,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "antenna violating nets": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": 0,
+    "verdict": "identical"
+   },
+   "setup_ws nom_tt_025C_5v00": {
+    "studio": "10.5872",
+    "nativeB": 12.5579,
+    "nativeA": 12.5571,
+    "verdict": "differs"
+   },
+   "hold_ws nom_tt_025C_5v00": {
+    "studio": "0.5798",
+    "nativeB": 0.57603,
+    "nativeA": 0.6175,
+    "verdict": "close"
+   },
+   "setup_ws nom_ss_125C_4v50": {
+    "studio": "-16.4348",
+    "nativeB": -33.93320565028041,
+    "nativeA": -37.38917548063499,
+    "verdict": "differs"
+   },
+   "hold_ws nom_ss_125C_4v50": {
+    "studio": "1.2059",
+    "nativeB": 0.880595177257658,
+    "nativeA": 0.880595177257658,
+    "verdict": "differs"
+   },
+   "setup_ws nom_ff_n40C_5v50": {
+    "studio": "12.5010",
+    "nativeB": 12.750265204532507,
+    "nativeA": 12.768602536704252,
+    "verdict": "close"
+   },
+   "hold_ws nom_ff_n40C_5v50": {
+    "studio": "0.3135",
+    "nativeB": 0.21858782069764418,
+    "nativeA": 0.21858782069764418,
+    "verdict": "differs"
+   },
+   "setup_ws min_tt_025C_5v00": {
+    "studio": "11.2778",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws min_tt_025C_5v00": {
+    "studio": "0.5777",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws min_ss_125C_4v50": {
+    "studio": "-12.9189",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws min_ss_125C_4v50": {
+    "studio": "1.2023",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws min_ff_n40C_5v50": {
+    "studio": "12.7351",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws min_ff_n40C_5v50": {
+    "studio": "0.3119",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws max_tt_025C_5v00": {
+    "studio": "8.8514",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws max_tt_025C_5v00": {
+    "studio": "0.5825",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws max_ss_125C_4v50": {
+    "studio": "-20.6497",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws max_ss_125C_4v50": {
+    "studio": "1.2102",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws max_ff_n40C_5v50": {
+    "studio": "12.2201",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws max_ff_n40C_5v50": {
+    "studio": "0.3155",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "Magic DRC errors": {
+    "studio": 0,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "LVS match (1 = yes)": {
+    "studio": 1,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   }
+  }
+ },
+ "cv32e40p": {
+  "periodNs": 130,
+  "die_um": [
+   1166,
+   1166
+  ],
+  "strategy": "AREA 0",
+  "studio": {
+   "ok": true,
+   "why": null,
+   "seconds": 5757,
+   "peakMb": 3695
+  },
+  "librelane": {
+   "nativeA": {
+    "ok": false,
+    "why": "native flow did not reach signoff (exit 2, last step 44-openroad-detailedrouting)",
+    "seconds": 1456,
+    "peakMb": 1205
+   },
+   "nativeB": {
+    "ok": false,
+    "why": "native flow did not reach signoff (exit 2, last step 35-openroad-detailedrouting)",
+    "seconds": 1410,
+    "peakMb": 1203
+   }
+  },
+  "metrics": {
+   "cells": {
+    "studio": 20760,
+    "nativeB": null,
+    "nativeA": 21326,
+    "verdict": "differs"
+   },
+   "cell area um2": {
+    "studio": 495875.9232,
+    "nativeB": null,
+    "nativeA": 509413.7216,
+    "verdict": "differs"
+   },
+   "routed wirelength um": {
+    "studio": 1688664,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "vias": {
+    "studio": 176564,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "router DRC errors": {
+    "studio": 0,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "antenna violating nets": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": 0,
+    "verdict": "identical"
+   },
+   "setup_ws nom_tt_025C_5v00": {
+    "studio": "28.1838",
+    "nativeB": 32.3409,
+    "nativeA": 31.5995,
+    "verdict": "differs"
+   },
+   "hold_ws nom_tt_025C_5v00": {
+    "studio": "0.5386",
+    "nativeB": 0.547759,
+    "nativeA": 0.589778,
+    "verdict": "close"
+   },
+   "setup_ws nom_ss_125C_4v50": {
+    "studio": "19.0286",
+    "nativeB": -18.23387714649138,
+    "nativeA": -17.136074377839325,
+    "verdict": "differs"
+   },
+   "hold_ws nom_ss_125C_4v50": {
+    "studio": "1.1131",
+    "nativeB": 0.8805969536145477,
+    "nativeA": 0.8805969536145477,
+    "verdict": "differs"
+   },
+   "setup_ws nom_ff_n40C_5v50": {
+    "studio": "32.2827",
+    "nativeB": 35.72623187297183,
+    "nativeA": 35.38078374864372,
+    "verdict": "differs"
+   },
+   "hold_ws nom_ff_n40C_5v50": {
+    "studio": "0.2925",
+    "nativeB": 0.2185842679838649,
+    "nativeA": 0.2185842679838649,
+    "verdict": "differs"
+   },
+   "setup_ws min_tt_025C_5v00": {
+    "studio": "29.0522",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws min_tt_025C_5v00": {
+    "studio": "0.5353",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws min_ss_125C_4v50": {
+    "studio": "20.5997",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws min_ss_125C_4v50": {
+    "studio": "1.1077",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws min_ff_n40C_5v50": {
+    "studio": "32.8283",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws min_ff_n40C_5v50": {
+    "studio": "0.2901",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws max_tt_025C_5v00": {
+    "studio": "27.1521",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws max_tt_025C_5v00": {
+    "studio": "0.5425",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws max_ss_125C_4v50": {
+    "studio": "17.1390",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws max_ss_125C_4v50": {
+    "studio": "1.1196",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "setup_ws max_ff_n40C_5v50": {
+    "studio": "31.6368",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "hold_ws max_ff_n40C_5v50": {
+    "studio": "0.2954",
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "Magic DRC errors": {
+    "studio": 0,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   },
+   "LVS match (1 = yes)": {
+    "studio": 1,
+    "nativeB": null,
+    "nativeA": null,
+    "verdict": "missing"
+   }
+  }
+ },
+ "piccolo64": {
+  "periodNs": 130,
+  "die_um": [
+   1222,
+   1222
+  ],
+  "strategy": "DELAY 0",
+  "studio": {
+   "ok": true,
+   "why": null,
+   "seconds": 7527,
+   "peakMb": 4160
+  },
+  "librelane": {
+   "nativeA": {
+    "ok": false,
+    "why": "native flow did not reach signoff (last step 44-openroad-detailedrouting)",
+    "seconds": null,
+    "peakMb": null
+   },
+   "nativeB": {
+    "ok": true,
+    "why": null,
+    "seconds": null,
+    "peakMb": null
+   }
+  },
+  "metrics": {
+   "setup_ws nom_tt_025C_5v00": {
+    "studio": "14.7534",
+    "nativeB": 16.529469816310264,
+    "nativeA": null
+   },
+   "hold_ws nom_tt_025C_5v00": {
+    "studio": "0.7053",
+    "nativeB": 0.7491352195060862,
+    "nativeA": null
+   },
+   "setup_ws nom_ss_125C_4v50": {
+    "studio": "-36.2475",
+    "nativeB": -35.592834575987496,
+    "nativeA": null
+   },
+   "hold_ws nom_ss_125C_4v50": {
+    "studio": "1.4065",
+    "nativeB": 1.4797377075825682,
+    "nativeA": null
+   },
+   "setup_ws nom_ff_n40C_5v50": {
+    "studio": "36.4318",
+    "nativeB": 37.5250277028408,
+    "nativeA": null
+   },
+   "hold_ws nom_ff_n40C_5v50": {
+    "studio": "0.3941",
+    "nativeB": 0.42262050610850277,
+    "nativeA": null
+   },
+   "setup_ws min_tt_025C_5v00": {
+    "studio": "18.4711",
+    "nativeB": 20.436453108230427,
+    "nativeA": null
+   },
+   "hold_ws min_tt_025C_5v00": {
+    "studio": "0.7006",
+    "nativeB": 0.7394649546435024,
+    "nativeA": null
+   },
+   "setup_ws min_ss_125C_4v50": {
+    "studio": "-29.6562",
+    "nativeB": -28.469103436040438,
+    "nativeA": null
+   },
+   "hold_ws min_ss_125C_4v50": {
+    "studio": "1.3983",
+    "nativeB": 1.4621961832973824,
+    "nativeA": null
+   },
+   "setup_ws min_ff_n40C_5v50": {
+    "studio": "36.4392",
+    "nativeB": 37.5407164868901,
+    "nativeA": null
+   },
+   "hold_ws min_ff_n40C_5v50": {
+    "studio": "0.3911",
+    "nativeB": 0.4189344545401961,
+    "nativeA": null
+   },
+   "setup_ws max_tt_025C_5v00": {
+    "studio": "10.2739",
+    "nativeB": 11.865701645983396,
+    "nativeA": null
+   },
+   "hold_ws max_tt_025C_5v00": {
+    "studio": "0.7109",
+    "nativeB": 0.7544622917735025,
+    "nativeA": null
+   },
+   "setup_ws max_ss_125C_4v50": {
+    "studio": "-44.17",
+    "nativeB": -44.08610845613603,
+    "nativeA": null
+   },
+   "hold_ws max_ss_125C_4v50": {
+    "studio": "1.4164",
+    "nativeB": 1.4952861594375788,
+    "nativeA": null
+   },
+   "setup_ws max_ff_n40C_5v50": {
+    "studio": "34.8073",
+    "nativeB": 36.79750297512023,
+    "nativeA": null
+   },
+   "hold_ws max_ff_n40C_5v50": {
+    "studio": "0.3977",
+    "nativeB": 0.42616333890258223,
+    "nativeA": null
+   },
+   "routed wirelength um": {
+    "studio": 2538956,
+    "nativeB": 2411690,
+    "nativeA": null
+   },
+   "router DRC errors": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": null
+   },
+   "Magic DRC errors": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": null
+   },
+   "LVS match (1 = yes)": {
+    "studio": 0,
+    "nativeB": 0,
+    "nativeA": null
+   }
+  }
+ },
+ "cva6-rv64i": {
+  "periodNs": 130,
+  "die_um": [
+   2070,
+   2070
+  ],
+  "strategy": "DELAY 0",
+  "studio": {
+   "ok": null,
+   "why": null,
+   "seconds": null,
+   "peakMb": null
+  },
+  "librelane": {
+   "nativeA": null,
+   "nativeB": null
+  },
+  "metrics": {}
+ }
+}

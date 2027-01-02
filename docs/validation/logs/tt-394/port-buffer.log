@@ -1,0 +1,4 @@
+page: setup -0.2157 @max_ss_125C_3v00, hold 0.2512, slew nom_ss_125C_3v00:11/-0.02 max_ss_125C_3v00:11/-0.15, drc 0, 207 s
+  buffers {"buf_1":7,"clkbuf_8":3,"clkbuf_2":1,"clkbuf_1":1,"dlyb_1":18,"buf_2":1,"clkbuf_4":24}
+nopin: setup 3.3343 @max_ss_125C_3v00, hold 0.2514, slew clean, drc 0, 193 s
+  buffers {"buf_1":25,"clkbuf_8":3,"clkbuf_2":1,"buf_2":2,"clkbuf_4":24}

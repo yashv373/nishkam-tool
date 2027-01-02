@@ -48,6 +48,7 @@ Two place-and-route flows exist in Studio:
 | PicoRV32 from the same netlist (section 37) | Studio, LibreLane Classic recipe | LibreLane 3.0.2 (OpenROAD `26Q1-1024-gdcf36133a`) | both DRC 0 and LVS match; wire length and vias close; setup slack and buffers differ | signoff from the same RTL in LibreLane (its run failed in routing) |
 | Timing repair, one corner per timing library (section 38) | OpenROAD 6f3f28c with the LibreLane 3.0.2 scripts | LibreLane 3.0.2, and native OpenROAD 6f3f28c | same files as the same OpenROAD build on three small designs; PicoRV32 worst corner setup slack 23.40 ns against 22.87 ns, typical corner 31.03 against 35.08 (differs) | same layout or slack as LibreLane; repair within twice its time (not met) |
 | Processor table on the landing page (section 39) | Studio, LibreLane Classic recipe, six RISC-V cores | PicoRV32 only (sections 37, 38) | DRC 0 and LVS match on all six; Ibex misses its 50 ns clock; all six have slew and capacitance violations | LibreLane for FemtoRV32 Quark, SERV, Ibex, CV32E40P, TinyQV; max clock by a run at that clock; power with a workload; silicon |
+| Tiny Tapeout gf180 tile (section 41) | Studio tile target: OpenROAD 6f3f28c, Magic, Netgen, OpenSTA at 3.3 V | Tiny Tapeout's precheck, and their published factory test tile (LibreLane 3.0.14) | factory test 1x1 passes their GitHub check 13 of 13; port buffers, clock buffers and setup slack differ from their tile | a fuller design; a shuttle submission; silicon; IR drop for this target; native timing, DRC and LVS on our tile |
 
 **Scope.** Validated: single-clock digital designs on gf180mcuD (7-track cells), up to 48 flip-flops, 50% density, one corner (tt, 25 C, 5.00 V; multi-corner STA is in section 15); STA and place and route on two bigger gf180 designs, one with two clocks (section 25); small single-clock digital designs (tiny8 and smaller) on sky130A and ihp-sg13g2 (sections 28, 29; no analog on IHP); plus 13 small analog decks on gf180mcuD (sections 18 and 18B, incl. ss/ff on the 5T OTA and a -40 to 125 C sweep). LVS was compared with native Netgen on old-flow tiny8 (3,100 devices, 1,537 nets), on the OpenROAD-flow tiny8 layout with tap cells (3,148 devices, 1,558 nets, match) and on old-flow rmult20 (17,885 devices, 10,145 against 9,067 nets, both say mismatch); see section 2. Most runs were made in Node with the same WebAssembly files the page loads; where a real browser page was used, the section says so (section 8 browser run, a few checks in 12 and 13, all 8 Lab decks in Edge in section 18B, and single Edge page runs in sections 10, 18C, 23, 24, 25, 27, 28, 29 and 30).
 
@@ -3098,6 +3099,113 @@ Die picture: signoff saved no GDS, so it was rebuilt from Studio's routed DEF wi
 - CVA6, AES, the VeriGPU core and PicoSoC have no second tool's result at all: their Studio DRC, LVS and timing stand alone. CVA6 has no LVS result from any tool.
 - Max clock of VexRiscv, Piccolo, CVA6, Subservient, AES, the VeriGPU core and PicoSoC: as in section 39, no run was made at that clock and paths through ports are not included.
 - One run each; no simulation or equivalence check of the netlists; no KLayout DRC; the live site (these were local builds). Nothing is silicon.
+
+## 41. Tiny Tapeout gf180 tile: a tile made in Studio, checked by Tiny Tapeout's own precheck (issue #394)
+
+Date: 2027-01-02. **Claimed:** for one small design, Tiny Tapeout's factory test on a 1x1 gf180 tile, the files downloaded from the live Studio page passed Tiny Tapeout's own GitHub check, 13 of 13. The same design on 1x2 and 2x2 tiles passed the same precheck run on one laptop. **Not claimed:** that this works for any other design, that the layout equals the one Tiny Tapeout published, or that any of it was made in silicon.
+
+### Design and setup
+
+- `tt_um_factory_test.v` and `info.yaml` from [TinyTapeout/ttgf26c-factory-test](https://github.com/TinyTapeout/ttgf26c-factory-test) (Apache-2.0), with one comment line added to the Verilog. It is the example "Tiny Tapeout factory test (gf180 tile)" in Studio.
+- Tile 1x1, 346.64 x 160.72 um, with pin places from Tiny Tapeout's own template (`tt-support-tools` at `c32fff6a`, copy in `web/vendor/tinytapeout/c32fff6/`).
+- `gf180mcuD` 7-track cells at 3.3 V; nine timing corners (`tt_025C_3v30`, `ss_125C_3v00`, `ff_n40C_3v60`, each with min, nom and max wires).
+- Clock 20 ns, input and output delays 20 % of the period, clock uncertainty 0.25 ns, output load 0.07291 pF, placement density 60 %, wires up to Metal4, vertical power stripes at 38.87 um pitch.
+
+### How OUR browser flow was built
+
+- Engines, as WebAssembly: Yosys from `@yowasp/yosys@0.68.1207`; OpenROAD `6f3f28c` (floorplan, placement, clock tree, routing, wire extraction); OpenSTA `defec0b` (3.1.0, build `defec0b-eh`); Magic `bed8d4f`; Netgen `3cb047b`. Sources and build steps: each `web/vendor/<tool>/<version>/SOURCE.md`.
+- The steps follow LibreLane 3.0.2's Classic flow.
+- Cell files: open_pdks `7b70722e`; the three 3.3 V timing files are in `web/vendor/gf180mcu/lib-3v3-7b70722/`.
+- The tile settings are in `web/studio/target.js`, which names the Tiny Tapeout files they come from.
+
+The exact clicks on nishkam.world/studio (build `f5aa8bf`):
+
+1. Properties: set **Target** to "Tiny Tapeout gf180 tile (early)", tile size 1x1.
+2. **Examples**: "Tiny Tapeout factory test (gf180 tile)".
+3. **Run All** (4 min 21 s in that run).
+4. **Reports** tab: **Download for Tiny Tapeout**.
+
+The download was not edited. It was put into a test repository that also holds the other files of Tiny Tapeout's project template (`src/config.json`, `docs/info.md`, a README, a licence), and their unchanged actions `custom_gds` and `precheck` (branch `ttgf26c`) ran on it: [GitHub Actions run 53308265253](https://github.com/yashv373/nishkam-tt-gf180-test/actions/runs/53308265253). The download alone, without those template files, was not tried.
+
+That live run was not saved as a log. Its GDS is the same as the GDS from a run of the same page on one laptop in headless Microsoft Edge, except for the date records (`logs/tt-394/gds-compare.log`), and its LEF and netlist are the same byte for byte. The Studio numbers below come from that laptop run.
+
+### How the TRADITIONAL side was made and checked
+
+We did not build it. It is the factory test tile Tiny Tapeout published, made by their own GitHub flow. As their files record it (`logs/tt-394/published-commit_id.json`, `published-pdk.json`):
+
+- Repository commit `2194dea5`, their run 34945313693 of 2026-09-15 (it passed, precheck included).
+- LibreLane `3.0.14`, `gf180mcuD` from open_pdks `54435919`.
+- Numbers: their `metrics.csv` (the lines used here are in `logs/tt-394/published-metrics.csv`).
+
+Their precheck, on both sides:
+
+| Where | `tt-support-tools` | Tools | PDK files for the precheck |
+|---|---|---|---|
+| GitHub, our tile | `c32fff6a` | Magic 8.3 revision 568, KLayout 0.30.14 | `e8daeda7` |
+| One laptop, our tiles and theirs | `c32fff6a`, `precheck.py` unchanged | Magic 8.3 revision 636, in `hpretl/iic-osic-tools:chipathon26` | KLayout and Magic rule files `e8daeda7`; cell files open_pdks `7b70722e` |
+
+Versions for the GitHub run: `logs/tt-394/ci-versions.log`.
+
+### Screenshots
+
+The two die pictures were drawn from the GDS files by the same script (`logs/benchmarks-391/die.py`), on the same size die. Left: the GDS that passed the GitHub check. Right: their published layout. Colour shows the kind of cell; a picture is not a measurement.
+
+| Studio | Tiny Tapeout's published tile |
+|---|---|
+| ![](img/tt-394-studio.png) | ![](img/tt-394-published.png) |
+
+Studio's own result list, from the laptop run:
+
+![](img/tt-394-studio-run.png)
+
+### Numbers
+
+| What | Studio | Published tile | Verdict |
+|---|---|---|---|
+| Precheck when each was made | 13 of 13 (GitHub, 2027-01-02) | passed (their run, 2026-09-15) | match |
+| Precheck of `c32fff6a`, on the laptop | 13 of 13 | 12 of 13 | differs. "Magic LEF read" fails on theirs: LEF shapes reach outside the tile size. That rule was added on 2026-12-07 (`tt-support-tools` commit `79afbe4`), so it did not exist when their tile was made; this does not make ours the better tile |
+| Die size, um | 346.64 x 160.72 | 346.64 x 160.72 | match |
+| Tap and end cells | 348 and 78 | 348 and 78 | match |
+| Flip-flops | 9 | 9 | match |
+| Other logic and buffer cells (no fill, tap, end cells) | 112 | 109 | close |
+| All placed cells, fill included | 1419 | 1355 | differs (fill) |
+| Port buffers | 25 `buf_1`, no `dlyb_1` | 17 `dlyb_1`, no `buf_1` | differs, see below |
+| Clock buffers | 28 | 15 | differs; cause not looked into |
+| Worst setup slack, ns (`max_ss`) | +3.334 | -0.371 | differs, see below |
+| Worst hold slack, ns (`min_ff`) | +0.251 | +0.359 | close (both met) |
+| Slew and capacitance violations | 0 | 0 | match |
+| Router DRC, antenna nets | 0, 0 | 0, 0 | match |
+| Magic DRC errors | 0 | 0 | match |
+| LVS | match (117 devices, 132 nets) | 0 errors | match |
+| Netlist against RTL | proven, 33 of 33 points | not in their files | no comparison |
+
+Cell counts of both GDS files: `logs/tt-394/cells.log`. Studio timing, DRC and antenna: `logs/tt-394/page-run-1x1.log`. LVS counts: the console in the screenshot above. The screenshot also shows the netlist proven equal to the RTL; the count of 33 points is covered by a notice there. It was read in the console of the live run and not saved. Precheck tables: `logs/tt-394/ci-precheck-studio.md`, `local-precheck-studio-1x1.md`, `local-precheck-published.md`.
+
+**Port buffers and setup.** The cell library's do-not-use list allows `buf_1`. Tiny Tapeout's netlist still uses `dlyb_1`, a delay cell, on ports, and misses setup by 0.37 ns at the slow corner. The newer OpenROAD in the browser picks `buf_1` when it is allowed, and meets setup. Studio's normal 5 V setup does not allow `buf_1` here, to copy what LibreLane's OpenROAD does; with that same list on this tile, Studio also got `dlyb_1` (18 of them), setup -0.216 ns and 11 pins over the slew limit by up to 0.15 ns (`logs/tt-394/port-buffer.log`, lines "page" and "nopin"). The tile target therefore does not add the extra list. No clock or limit was relaxed.
+
+### 1x2 and 2x2 tiles: local precheck only
+
+The same design, only the tile size changed. The `tiles` line of `info.yaml` was set to the size by hand (the page does not download when they differ). **Not run through Tiny Tapeout's GitHub check.**
+
+| Tile | Local precheck | Worst setup, ns | Worst hold, ns |
+|---|---|---|---|
+| 1x2 | 13 of 13 | +3.195 | +0.249 |
+| 2x2 | 13 of 13 | +3.156 | +0.242 |
+
+Logs: `logs/tt-394/page-run-1x2.log`, `page-run-2x2.log`, `local-precheck-studio-1x2.md`, `local-precheck-studio-2x2.md`.
+
+### What is NOT validated
+
+- A fuller design. This one is small (64 synthesised cells) and the tile is mostly empty, so nothing here shows how a crowded tile routes or meets timing.
+- A submission to a shuttle. Nothing was submitted.
+- Silicon. Nothing was made.
+- IR drop for this target.
+- Timing, DRC and LVS of our tile with native tools. Apart from Tiny Tapeout's precheck, these numbers are from the browser tools only.
+- Wire length: not saved for the run above, so not compared.
+- Simulation of the netlist, before or after layout. The equivalence check is formal, not a simulation.
+- The two layouts were not compared shape by shape.
+- 1x2 and 2x2 through the GitHub check, and any other tile size.
+- One run each. The laptop runs used Microsoft Edge only.
 
 ## Claims under review
 

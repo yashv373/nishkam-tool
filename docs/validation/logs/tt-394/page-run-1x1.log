@@ -1,0 +1,73 @@
+target picked: pdk disabled=true locked rows=13
+run took 218 s
+states {"lint":"passed","sim":"unavailable: skipped: no testbench","synth":"passed","schematic":"passed","presta":"passed","floorplan":"passed: in placement","place":"warn: timing not met: setup WNS −0.63 ns in min_ss_125C_3v00 (estimated wires) before the clock tree; the ","cts":"passed","route":"passed","sta":"passed","signoff":"passed","files":"passed: ready"}
+card:
+Tiny Tapeout 1x1 tile: signoff readiness
+
+All checks run here pass
+
+Pass
+Setup timing
+worst +3.334 ns at max_ss_125C_3v00
+Pass
+Hold timing
+worst +0.251 ns at min_ff_n40C_3v60
+Pass
+Max slew
+no violations in 9 corners
+Pass
+Max capacitance
+no violations in 9 corners
+Pass
+Router violations (TritonRoute)
+0
+Pass
+Antenna nets (OpenROAD)
+0
+Pass
+Magic DRC errors
+0
+Pass
+LVS (Netgen)
+layout matches netlist
+Pass
+Netlist vs RTL
+proven equivalent
+Pass
+Top metal layer used
+Metal4 (limit Metal4)
+
+Tiny Tapeout's precheck (KLayout design rules, pins, boundary) is not run in the browser. It runs in their GitHub check.
+
+Download for Tiny Tapeout
+zip saved
+after clock change:
+Tiny Tapeout 1x1 tile: signoff readiness
+
+0 fail, 10 not run, 0 pass
+
+Not run
+Setup timing
+Not run
+Hold timing
+Not run
+Max slew
+Not run
+Max capacitance
+Not run
+Router violations (TritonRoute)
+Not run
+Antenna nets (OpenROAD)
+Not run
+Magic DRC errors
+Not run
+LVS (Netgen)
+Not run
+Netlist vs RTL
+Not run
+Top metal layer used
+
+Tiny Tapeout's precheck (KLayout design rules, pins, boundary) is not run in the browser. It runs in their GitHub check.
+
+Download for Tiny TapeoutRun All first: the download needs an up-to-date layout
+bare again: {"pdk":"gf180mcuD","target":"","dieW":170,"period":40,"before":false}

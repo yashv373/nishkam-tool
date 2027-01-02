@@ -1,0 +1,8 @@
+# grep from the log of GitHub Actions run 53308265253 (check of the Studio download)
+gds: klayout 0.30.12-1 (deb package)
+gds: c32fff6af67e5c959a4ffdd608e95bfa8bf3b199
+precheck:   pdk_version: e8daeda73ca8f5814dbc0b11d1d05802251a3750
+precheck: Downloading klayout-0.30.14-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (27.6 MB)
+precheck: Magic 8.3 revision 568 - Compiled on Sun Oct 26 09:32:50 UTC 2025.
+precheck: Successfully installed click-8.3.1 gdstk-0.9.52 iniconfig-2.0.0 klayout-0.30.14 numpy-1.26.4 packaging-24.1 platformdirs-4.9.4 pluggy-1.5.0 pytest-8.2.2 pyyaml-6.0.1 wasmtime-42.0.0 yowasp-runtime-1.88 yowasp-yosys-0.63.0.0.post1107
+precheck: c32fff6af67e5c959a4ffdd608e95bfa8bf3b199

@@ -1,0 +1,54 @@
+170. Printing statistics.
+
+=== cva6_rv64i ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    66140        - wires
+    68989        - wire bits
+     7989        - public wires
+    10838        - public wire bits
+       15        - ports
+     2864        - port bits
+    67825 1.57E+06 cells
+     1814 3.19E+04   gf180mcu_fd_sc_mcu7t5v0__and2_1
+      267 5.86E+03   gf180mcu_fd_sc_mcu7t5v0__and3_1
+       43  1038.33   gf180mcu_fd_sc_mcu7t5v0__and4_1
+      401  8.8E+03   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+     3822 6.71E+04   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+      827    2E+04   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+      347 1.07E+04   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+     2319 4.58E+04   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+        4   52.685   gf180mcu_fd_sc_mcu7t5v0__buf_1
+     2793 2.45E+04   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+     6603 4.93E+05   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+       13 1.03E+03   gf180mcu_fd_sc_mcu7t5v0__dffsnq_1
+     1026 3.38E+04   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+      343 2.41E+04   gf180mcu_fd_sc_mcu7t5v0__mux4_1
+    17785 1.95E+05   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+     1257 1.93E+04   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+      560 1.11E+04   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+     4663 6.14E+04   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+      327 5.74E+03   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+      112 2.46E+03   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+     1612 3.54E+04   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+     8532  1.5E+05   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+      238 6.27E+03   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+       56 1.84E+03   gf180mcu_fd_sc_mcu7t5v0__oai222_1
+      711 1.56E+04   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+      142 3.43E+03   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+      248 6.53E+03   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+        5   164.64   gf180mcu_fd_sc_mcu7t5v0__oai33_1
+     2203 3.87E+04   gf180mcu_fd_sc_mcu7t5v0__or2_1
+      104 2.28E+03   gf180mcu_fd_sc_mcu7t5v0__or3_1
+       20  526.848   gf180mcu_fd_sc_mcu7t5v0__or4_1
+       28  245.862   gf180mcu_fd_sc_mcu7t5v0__tieh
+     1415 1.24E+04   gf180mcu_fd_sc_mcu7t5v0__tiel
+     1196 3.41E+04   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+      594 3.13E+04   gf180mcu_fd_sc_mcu7t5v0__xnor3_1
+     4402 1.16E+05   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+      993 5.01E+04   gf180mcu_fd_sc_mcu7t5v0__xor3_1
+
+   Chip area for module '\cva6_rv64i': 1567405.728000
+     of which used for sequential elements: 493854.144000 (31.51%)

@@ -2954,14 +2954,14 @@ Full values: `logs/processors-392/table.json` (made by `mktable.py` there), with
 
 ## 40. Benchmarks page (issue #391)
 
-Date: 2027-01-01. **Claimed:** the numbers on `benchmarks.html` are what the tools printed, or plain arithmetic on what they printed, for one Studio run of each design; and on TinyQV, SERV, FemtoRV32 Quark, VexRiscv and Piccolo, LibreLane laying out Studio's synthesis netlist ended with the router DRC, Magic DRC and LVS results shown, and with the slack and wire length shown; the same holds for Subservient; and on AES, the VeriGPU core and PicoSoC, LibreLane v3.0.2 (April 2026) stopped before finishing, for the reasons shown. **Not claimed:** that the two layouts are the same (on VexRiscv setup slack and wire length differ clearly), that Studio's router is better than LibreLane's, or that any layout is ready to be made.
+Date: 2027-01-01. **Claimed:** the numbers on `benchmarks.html` are what the tools printed, or plain arithmetic on what they printed, for one Studio run of each design; and on TinyQV, SERV, FemtoRV32 Quark, VexRiscv and Piccolo, LibreLane laying out Studio's synthesis netlist ended with the router DRC, Magic DRC and LVS results shown, and with the slack and wire length shown; the same holds for Subservient; and on CVA6, AES, the VeriGPU core and PicoSoC, LibreLane v3.0.2 (April 2026) stopped before finishing, for the reasons shown. **Not claimed:** that the two layouts are the same (on VexRiscv setup slack and wire length differ clearly), that Studio's router is better than LibreLane's, or that any layout is ready to be made.
 
 ### Design and setup
 
 - TinyQV, SERV, FemtoRV32 Quark, PicoRV32, Ibex, CV32E40P: section 39 (same table, `logs/processors-392/table.json`).
 - VexRiscv: `VexRiscv_Min.v` from [litex-hub/pythondata-cpu-vexriscv](https://github.com/litex-hub/pythondata-cpu-vexriscv) at `642ecfed` (core: MIT, Spinal HDL contributors), with three bits the file leaves undriven tied to 0. Top `VexRiscv`, clock `clk`, 66.667 ns, die 856 x 856 um, `AREA 0`. No multiply, divide or cache logic.
 - Piccolo: [bluespec/Piccolo](https://github.com/bluespec/Piccolo) at `8a80b63a` (Apache-2.0), RV64ACIMU build, flattened; **the caches and the multiply/divide unit are left out** (their connections are pins). 130 ns, die 1222 x 1222 um, `DELAY 0`.
-- CVA6: [openhwgroup/cva6](https://github.com/openhwgroup/cva6) at `2e664004` (Solderpad 0.51), `cva6_example_obi`, profile `rvi20u64` (RV64I, no caches, no FPU, no MMU), converted to Verilog with Yosys and slang. 130 ns, die 2070 x 2070 um, `DELAY 0`. Run not finished; no results are claimed.
+- CVA6: [openhwgroup/cva6](https://github.com/openhwgroup/cva6) at `2e664004` (Solderpad 0.51), `cva6_example_obi`, profile `rvi20u64` (RV64I, no caches, no FPU, no MMU), converted to Verilog with Yosys and slang. 130 ns, die 2070 x 2070 um, `DELAY 0`. **LVS has no result**, see "CVA6" below.
 - The converted and edited sources of VexRiscv, Piccolo and CVA6 are not in this repository yet, and none of the three was simulated.
 - Subservient: a small system chip around the bit-serial SERV core, from [olofk/subservient](https://github.com/olofk/subservient) at `d96fc2a9` (Apache-2.0) with servile/SERV from [olofk/serv](https://github.com/olofk/serv) at `f200eb2e` (ISC), files joined without change. **Its 512-byte RAM is outside the layout** (its connections are pins). Top `subservient`, clock `i_clk`, 66.667 ns, die 300 x 300 um, `AREA 0`.
 - AES: the AES-128/256 block [secworks/aes](https://github.com/secworks/aes) at `953247a7` (BSD 2-clause), files joined without change. Top `aes`, clock `clk`, 100 ns, die 1164 x 1164 um, `AREA 0`.
@@ -2992,6 +2992,9 @@ Subservient, AES, the VeriGPU core and PicoSoC were also given to LibreLane from
 | AES | stopped at `Checker.YosysSynthChecks`: 201 check errors | stopped in detailed routing, `DRT-0073` on 4 clock buffer pins |
 | VeriGPU core | stopped at `Checker.YosysSynthChecks`: 37 check errors | stopped in detailed routing, `DRT-0073` on 1 clock buffer pin |
 | PicoSoC | stopped in detailed routing, `DRT-0073` on 3 clock buffer pins | stopped in detailed routing, `DRT-0073` on 1 clock buffer pin |
+| CVA6 | stopped in detailed routing, `DRT-0073` on 4 clock buffer pins | stopped in detailed routing, `DRT-0073` on 4 clock buffer pins |
+
+**LibreLane's first routing succeeded in every one of these `DRT-0073` stops.** The logs of all 11 runs (run B on AES and the VeriGPU core; runs A and B on PicoSoC, CVA6, Ibex and CV32E40P; run A on Piccolo) show the same order: detailed routing ends with 0 violations, antenna repair runs, and the router's second pass stops with `DRT-0073` on `clkbuf_8` pins. Section 37 saw the same on PicoRV32. Why the second pass fails was not found.
 
 One earlier attempt at the VeriGPU core's run A was cut off in its first steps and started again with the same settings.
 
@@ -3010,6 +3013,7 @@ Left: Studio's Layout view after detailed routing. Right: LibreLane run B's fina
 | FemtoRV32 Quark | ![](img/bench-391-femtorv32-quark-studio.png) | ![](img/bench-391-femtorv32-quark-librelane.png) |
 | VexRiscv | ![](img/bench-391-vexriscv-studio.png) | ![](img/bench-391-vexriscv-librelane.png) |
 | Piccolo | ![](img/bench-391-piccolo64-studio.png) | ![](img/bench-391-piccolo64-librelane.png) |
+| CVA6 | ![](img/bench-391-cva6-rv64i-studio.png) | stopped, no finished layout |
 | Subservient | ![](img/bench-391-subservient-studio.png) | ![](img/bench-391-subservient-librelane.png) |
 | AES | ![](img/bench-391-aes-studio.png) | stopped, no finished layout |
 | VeriGPU core | ![](img/bench-391-verigpu-core-studio.png) | stopped, no finished layout |
@@ -3026,6 +3030,7 @@ Studio / LibreLane run B. Setup slack at `max_ss_125C_4v50`, hold slack at `min_
 | FemtoRV32 Quark | 18.53 / 16.83 | 0.423 / 0.423 | 431,308 / 431,090 | 0 / 0 | 0 / 0 | match / match | DRC, LVS, wire same or close; setup differs (+1.69 ns) |
 | VexRiscv | 12.75 / 20.35 | 0.273 / 0.244 | 743,284 / 670,918 | 0 / 0 | 0 / 0 | match / match | DRC and LVS same; setup (-7.61 ns) and wire (+10.8 %) differ |
 | Piccolo | -44.17 / -44.09 | 0.391 / 0.419 | 2,538,956 / 2,411,690 | 0 / 0 | 0 / 0 | pin match fails / pin match fails | DRC same, setup close at this corner; wire differs (+5.3 %). LVS is not a pass on either side |
+| CVA6 | -17.41 / none | 0.316 / none | 5,553,804 / none | 0 / none | 0 / none | no result / none | no comparison |
 | Subservient | 24.06 / 23.77 | 0.264 / 0.265 | 41,657 / 41,379 | 0 / 0 | 0 / 0 | match / match | close |
 | AES | 41.15 / none | 0.321 / none | 1,525,866 / none | 0 / none | 0 / none | match / none | no comparison |
 | VeriGPU core | 14.46 / none | 0.392 / none | 1,036,365 / none | 0 / none | 0 / none | match / none | no comparison |
@@ -3063,6 +3068,21 @@ PicoSoC: before layout, Studio's timing estimate failed setup at the slow corner
 
 Die pictures: `die.py` as above, from each run's signoff GDS.
 
+### CVA6
+
+Studio passed every step up to LVS, then crashed in it: Magic stopped with `memory access out of bounds` while extracting the layout for LVS. So **there is no LVS result, no device count and no saved GDS**, and CVA6 is not a finished run. The browser build of Magic can use at most 2 GB of memory; whether that is the cause was not checked. The IR drop step also crashed (`Aborted()`), as on PicoSoC, so there is no IR drop result either.
+
+Before the crash: router DRC 0, Magic DRC 0, 0 nets with antenna violations. Setup misses the 130 ns clock at the three slow corners (max ss -17.41, nom ss -11.38, min ss -6.37 ns) and is met at the other six; hold is met at all nine. The worst path runs from a flip-flop to the output pin `noc_req_o[1082]`, with a 26 ns output delay; between flip-flops the slowest corner needs 124.8 ns, so the max clock below is above the clock the run missed.
+
+| | CVA6 |
+|---|---|
+| Max clock, MHz: slowest of nine / ss / tt / ff | 8.0 / 8.0 / 14.7 / 23.2 |
+| Power, mW: highest of nine / ss / tt / ff | 155 / 98.7 / 123 / 155 |
+| Gate equivalents (cells) | 142,803 (67,825) |
+| Studio run time up to the crash (test script) / peak memory, MB | 3:45:46 / 7,553 |
+
+Die picture: signoff saved no GDS, so it was rebuilt from Studio's routed DEF with the cell library in KLayout (`def2gds.py` in the same folder), then drawn with `die.py`. The same rebuild on Subservient gives the same area as Magic's GDS on each of the eight layers compared (wells, diffusion, poly, metal 1 to 5).
+
 ### Die pictures of VexRiscv and Piccolo
 
 `python docs/validation/logs/benchmarks-391/die.py <signoff GDS> <id>` (KLayout 0.30, no Docker): the scripts that drew the landing pictures, joined into one file; run on TinyQV's GDS it gives the landing page's two files byte for byte. The pictures show placement, coloured by kind of cell; they are not photographs and not a measurement.
@@ -3074,9 +3094,9 @@ Die pictures: `die.py` as above, from each run's signoff GDS.
 
 - The two GDS files of each design were not compared shape by shape.
 - LibreLane for PicoRV32 here (see sections 37 and 38), Ibex, CV32E40P and CVA6.
-- LibreLane from the same RTL: no numbers are shown or claimed; the page only says where it stopped on AES, the VeriGPU core and PicoSoC.
-- AES, the VeriGPU core and PicoSoC have no second tool's result at all: their Studio DRC, LVS and timing stand alone.
-- Max clock of VexRiscv, Piccolo, Subservient, AES, the VeriGPU core and PicoSoC: as in section 39, no run was made at that clock and paths through ports are not included.
+- LibreLane from the same RTL: no numbers are shown or claimed; the page only says where it stopped on CVA6, AES, the VeriGPU core and PicoSoC.
+- CVA6, AES, the VeriGPU core and PicoSoC have no second tool's result at all: their Studio DRC, LVS and timing stand alone. CVA6 has no LVS result from any tool.
+- Max clock of VexRiscv, Piccolo, CVA6, Subservient, AES, the VeriGPU core and PicoSoC: as in section 39, no run was made at that clock and paths through ports are not included.
 - One run each; no simulation or equivalence check of the netlists; no KLayout DRC; the live site (these were local builds). Nothing is silicon.
 
 ## Claims under review

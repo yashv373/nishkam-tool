@@ -96,13 +96,13 @@ const rows32 = [
 // ---- 64-bit cores. data.json wins; `fallback` fills what it does not hold yet (delete it once it does).
 const cores64 = [
   { id: "piccolo64", name: "Piccolo", isa: "RV64ACIMU" + small("upstream setting; multiply and divide left out"), cut: "Integer core only: no caches and no multiply or divide unit", by: "Bluespec", d: D.piccolo64, fallback: PICCOLO },
-  { id: "cva6-rv64i", name: "CVA6", isa: "RV64I", cut: "Integer core only: no caches, no FPU, no MMU", by: "OpenHW Group", d: D["cva6-rv64i"] },
+  { id: "cva6-rv64i", name: "CVA6", isa: "RV64I", cut: "Integer core only: no caches, no FPU, no MMU", by: "OpenHW Group", d: D["cva6-rv64i"], lvsNone: "the check crashed before it could compare" },
 ];
 const pending = (c) => soon(c.d.studio.ok === null ? "Not run yet" : "Not recorded");
 const val = (c, key, fb) => c.d.metrics[key]?.studio ?? c.fallback?.[fb];
 const slack = (c) => { const v = val(c, "setup_ws max_ss_125C_4v50", "slackNs"); return v == null ? pending(c) : big((+v).toFixed(1), "ns", small(+v < 0 ? "misses the clock" : "meets the clock")); };
 const drc64 = (c) => { const r = val(c, "router DRC errors", "drcRouter"), g = val(c, "Magic DRC errors", "drcMagic"); return r == null || g == null ? pending(c) : drc(r, g); };
-const lvs64 = (c) => { const v = val(c, "LVS match (1 = yes)"); return v === 1 ? "Match" : c.fallback?.lvsNote ? "Not a pass yet" + small(c.fallback.lvsNote) : v === 0 ? "Does not match" : pending(c); };
+const lvs64 = (c) => { const v = val(c, "LVS match (1 = yes)"); return v === 1 ? "Match" : c.lvsNone ? "No result" + small(c.lvsNone) : c.fallback?.lvsNote ? "Not a pass yet" + small(c.fallback.lvsNote) : v === 0 ? "Does not match" : pending(c); };
 for (const c of cores64) c.m = measured(c.id);
 const rows64 = [
   ["Die shot", dieShot],
@@ -118,20 +118,20 @@ const rows64 = [
   ["Devices", (c) => (c.fallback ? big(n(c.fallback.devices), "") : pending(c))],
   ["DRC", drc64],
   ["LVS", lvs64],
-  ["Nishkam Studio run time", (c) => (c.d.studio.seconds ? time(c.d.studio.seconds) : pending(c))],
+  ["Nishkam Studio run time", (c) => (c.d.studio.seconds ? time(c.d.studio.seconds) + (c.lvsNone ? small("up to the crash") : "") : pending(c))],
   ["Peak memory", (c) => (c.d.studio.peakMb ? big(n(c.d.studio.peakMb), "MB") : pending(c))],
   ["Original design by", (c) => c.by],
 ];
 
 // ---- other designs. devices: "devices (layout / netlist)" in each Studio run's reports. stopped: the LibreLane runs'
 // synthesis__check_error__count (run A, Yosys pre_synth_chk.rpt) and error.log (run B).
-const STOPPED = (errors) => "Stopped" + small(`From Verilog: ${errors} synthesis check errors (wires with no driver)`) + small("From Studio's netlist: detailed routing found no way to connect to a clock buffer pin (DRT-0073)");
+const STOPPED = (errors) => "Stopped" + small(`From Verilog: ${errors} synthesis check errors (wires with no driver)`) + small("From Studio's netlist: the first routing had 0 errors, the second one, after antenna repair, could not connect to a clock buffer pin (DRT-0073)");
 const other = (id, name, cut, by, devices, librelane) => ({ id, name, cut, by, librelane, d: D[id], m: measured(id), fallback: { devices } });
 const OTHER = [
   other("subservient", "Subservient", "Small system chip around the SERV core. Its RAM is outside the layout", "Olof Kindgren", 1056, "Finished" + small("compared below")),
   other("aes", "AES", "AES-128/256 encryption and decryption block", "Joachim Strömbergson", 19333, STOPPED(201)),
   other("verigpu-core", "VeriGPU core", "One compute core, not a whole GPU. Its instruction and data memory are outside", "Hugh Perkins", 14194, STOPPED(37)),
-  other("picosoc", "PicoSoC", "Small system chip around the PicoRV32 core. Its 1 KB RAM is inside, as flip-flops", "Claire Xenia Wolf (YosysHQ)", 44581, "Stopped" + small("From Verilog, and from Studio's netlist: detailed routing found no way to connect to a clock buffer pin (DRT-0073)")),
+  other("picosoc", "PicoSoC", "Small system chip around the PicoRV32 core. Its 1 KB RAM is inside, as flip-flops", "Claire Xenia Wolf (YosysHQ)", 44581, "Stopped" + small("From Verilog, and from Studio's netlist: the first routing had 0 errors, the second one, after antenna repair, could not connect to a clock buffer pin (DRT-0073)")),
 ];
 
 // ---- Studio against LibreLane from Studio's netlist (nativeB), only where nativeB finished
